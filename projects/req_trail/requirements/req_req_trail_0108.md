@@ -17,7 +17,7 @@ statement: >
 rationale: >
   An approval counts only when it comes from the person who holds the gate's role.
 acceptance:
-  - "Unit: a requirement pull request approved only by a tech lead fails."
+  - "Unit: a requirement pull request approved only by a project lead fails."
   - "Unit: a requirement pull request approved by the Principal Engineer passes."
 links:
   spec: null

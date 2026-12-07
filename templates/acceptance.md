@@ -1,6 +1,6 @@
 ---
-# The G3 record, at projects/<project>/acceptance/<requirement id>.md. The tech lead opens the pull request that adds it,
-# an owner approves it. The evidence is stored here, not linked, because links to CI runs expire.
+# The G3 record, at projects/<project>/acceptance/<requirement id>.md. The project lead opens the pull request that
+# adds it, an owner approves it. The evidence is stored here, not linked, because links to CI runs expire.
 requirement: req_<project>_<nnnn>@<version>
 code: ["<organisation>/<repo>#<pull request>"]
 tests: [<test file>]

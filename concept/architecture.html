@@ -55,7 +55,7 @@
         <li><b>Requirements owner:</b> decides at G0 and accepts at G3.</li>
         <li><b>Principal Engineer:</b> signs the requirement at G1.</li>
         <li><b>Architecture owner,</b> with privacy and security when tagged: approves the spec at G2.</li>
-        <li><b>Tech lead and developers:</b> build and link code and tests. <b>Requesters:</b> bring the needs.</li>
+        <li><b>Project lead and developers:</b> build and link code and tests. <b>Requesters:</b> bring the needs.</li>
       </ul></div>
     </div>
     <p class="gen" id="summary"></p>
@@ -75,7 +75,7 @@
     <div class="dia"><svg viewBox="0 0 900 400" role="img" aria-label="System context: requesters, owners and gatekeepers, and developers use reqTrail through GitHub. reqTrail reads test results from code repos, publishes the explorer on GitHub Pages and exports ReqIF to a requirements management tool.">
       <rect class="p" x="20" y="40" width="170" height="64" rx="8"/><text class="t" x="34" y="64">Requesters</text><text class="s" x="34" y="84">community, users, support</text>
       <rect class="p" x="20" y="168" width="170" height="64" rx="8"/><text class="t" x="34" y="192">Owners and gatekeepers</text><text class="s" x="34" y="212">G0 to G3, roles.yml</text>
-      <rect class="p" x="20" y="296" width="170" height="64" rx="8"/><text class="t" x="34" y="320">Developers</text><text class="s" x="34" y="340">tech lead, code repos</text>
+      <rect class="p" x="20" y="296" width="170" height="64" rx="8"/><text class="t" x="34" y="320">Developers</text><text class="s" x="34" y="340">project lead, code repos</text>
       <rect class="n" x="330" y="140" width="240" height="120" rx="10"/><text class="t" x="350" y="170">reqTrail</text><text class="s" x="350" y="192">files in projects/, model and schemas,</text><text class="s" x="350" y="210">checks, index builder, explorer,</text><text class="s" x="350" y="228">reusable workflows</text>
       <rect class="e" x="700" y="20" width="180" height="56" rx="8"/><text class="t" x="714" y="44">GitHub</text><text class="s" x="714" y="62">issues, pull requests, Actions</text>
       <rect class="e" x="700" y="108" width="180" height="56" rx="8"/><text class="t" x="714" y="132">GitHub Pages</text><text class="s" x="714" y="150">the published explorer</text>
@@ -146,7 +146,7 @@
         <li>A code repo pull request says <code>implements: req_recipe_box_0003@2</code>.</li>
         <li>Its CI runs the tests and keeps the JUnit XML report; a test names the requirement, for example <code>Describe 'req_recipe_box_0003 ConvertTo-RecipeText'</code>.</li>
         <li>The nightly <code>build_index</code> reads the last run per requirement and shows it as evidence; the open code pull request appears next to the status.</li>
-        <li>The tech lead opens the acceptance record; the owner accepts it (G3).</li>
+        <li>The project lead opens the acceptance record; the owner accepts it (G3).</li>
       </ol></div>
       <div class="card"><h3>The format changes</h3><ol class="steps">
         <li>The engine releases format 2 with <code>format_1_to_2.js</code>, only as a new major version.</li>

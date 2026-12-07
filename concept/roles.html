@@ -169,6 +169,7 @@ footer p{margin:0 0 8px}
       <div class="card"><h3 data-i="hwH"></h3><ol id="hwList"></ol></div>
       <div class="card"><h3 data-i="roleH"></h3><ul id="roleList"></ul></div>
     </div>
+    <div class="card" style="margin-top:16px"><h3 data-i="combH"></h3><ul id="combList"></ul></div>
   </section>
 
   <section id="v-assignments" data-view="assignments" hidden>
@@ -290,21 +291,21 @@ footer p{margin:0 0 8px}
     tPrj:"projects", tFeat:"features", tPpl:"people with a role", tWarn:"need attention", tChg:"changes in 30 days",
     oAttH:"Needs attention", oAttNone:"Nothing needs attention.",
     oMatH:"Roles by project and feature", oMatSub:"One row per scope, one column per role. Amber marks a list that breaks a rule.",
-    oMatNote:"Nobody approves what they wrote: GitHub does not let the author of a pull request approve it. The owner writes requirements and the Principal Engineer approves them. The tech lead writes the spec and the architecture owner approves it. The page warns where one person holds both sides alone.",
+    oMatNote:"Nobody approves what they wrote: GitHub does not let the author of a pull request approve it. The owner writes requirements and the Principal Engineer approves them. The project lead writes the spec and the architecture owner approves it. The page warns where one person holds both sides alone.",
     oPplH:"People and their roles",
     cMin:"{0}: {1} has {2} name(s) and needs {3}. The author of a pull request cannot approve it, so a gate can get stuck.",
     cVac:"{0}: nobody holds {1}.",
     cOne:"{0}: only one person holds {1}. Nobody covers when they are away.",
     cPe:"{0}: @{1} writes as owner and is the only Principal Engineer. Nobody else can approve G1 for what they write.",
-    cArch:"{0}: @{1} is a tech lead and the only architecture owner. Nobody else can approve a spec they write.",
+    cArch:"{0}: @{1} is a project lead and the only architecture owner. Nobody else can approve a spec they write.",
     cTd:"{0}: every tester also develops it, so nobody can show independent evidence.",
-    cTlDev:"{0}: every tech lead also develops it, so nobody can confirm the evidence independently.",
+    cPlDev:"{0}: every project lead also develops it, so nobody can confirm the evidence independently.",
     hwH:"How this page is fed",
     hw1:"<code>projects/&lt;p&gt;/roles.yml</code> is the single source: roles per project, and per feature where it differs.",
     hw2:"A script generates <code>CODEOWNERS</code> from it. A check fails when the two differ.",
     hw3:"Every change is a pull request. The project lead and the organisation admin are the code owners of roles.yml; the approver is not the author. A change to the project lead's role needs the admin, and gate_check enforces that, because CODEOWNERS knows paths, not lines.",
     hw4:"The index builder walks the git history of <code>roles.yml</code> and writes <code>roles_history.json</code>. This page only reads it.",
-    hw5:"Checks read the roles: nobody approves what they wrote, neither the tester nor the tech lead who confirms the evidence developed the change, and whoever accepts a feature did not build it.",
+    hw5:"Checks read the roles: nobody approves what they wrote, neither the tester nor the project lead who confirms the evidence developed the change, and whoever accepts a feature did not build it.",
     roleH:"The roles",
     aEye:"Assignments", aH2:"Who holds which role, on a given day",
     aSub:"Pick a project or feature and a date. The list is rebuilt from the history, so you can ask who was owner on any day.",
@@ -330,11 +331,17 @@ footer p{margin:0 0 8px}
     ag4:"<b>It keeps the trace:</b> request, feature, requirement, spec, work issue, pull request, test, release, KPI.",
     ag5:"<b>It shows who waits where,</b> since when, and what is missing.",
     ag6:"<b>No sensitive data:</b> no names, internal data, secrets or customer data in issues, pull requests or pages.",
-    notH:"Not roles in v1",
-    not4:"<b>Moderator:</b> the requirements owner marks a community post with #request and replies in the thread.",
+    notH:"Not roles in v1, and when to add one",
+    combH:"One person, several roles",
+    comb1:"<b>May be one person:</b> Principal Engineer with architecture owner, or with project lead, but not with both; project lead with tester or developer, except at G3 for a change they built; requirements owner with architecture owner; data protection officer or security reviewer with anyone who did not write the spec.",
+    comb2:"<b>Only with a second name:</b> requirements owner and Principal Engineer (G1), project lead and architecture owner (G2), project lead and requirements owner (G3), project lead and admin (roles.yml). GitHub does not let the author of a pull request approve it, so with one name the gate would wait for nobody.",
+    comb3:"<b>Already merged:</b> team lead, tech lead and project lead are the project lead; product owner and requirements owner are the requirements owner.",
+    not4:"<b>Moderator:</b> the requirements owner marks a community post with #request and replies in the thread. Add one when the posts outgrow the owner.",
+    not5:"<b>Tech lead of its own:</b> the project lead does the technical work, and a feature may name its own project lead. Split the role again when planning the people and leading the build need two people.",
+    not6:"<b>Product owner of its own:</b> one role with the requirements owner. Split it when the product job and the requirements job part ways.",
     not1:"<b>Requester:</b> anyone, so nobody is assigned.",
-    not2:"<b>Business owner:</b> the requester's representative confirms the intent at G1 as a person.",
-    not3:"<b>Operations, release manager:</b> the tools run on user PCs. A release is a tag and a ZIP, and the tech lead cuts it.",
+    not2:"<b>Business owner:</b> the requester's representative confirms the intent at G1 as a person. Add the role when a sponsor must sign off before G1.",
+    not3:"<b>Operations, release manager:</b> the tools run on user PCs. A release is a tag and a ZIP, and the project lead cuts it. Add them when a tool becomes a hosted service.",
     cEye:"Propose a change", cH2:"Try a role change before it is real",
     cSub:"This simulates the pull request on roles.yml and the checks that would run on it. Nothing is saved: a reload brings back the example data.",
     cAct:"Action", cAdd:"add a name", cRem:"remove a name", cRepl:"replace a name",
@@ -366,9 +373,8 @@ footer p{margin:0 0 8px}
   var ROLES=[
     {id:"RO",n:"Requirements owner",g:"G0 G3",min:1,lv:["project"],y:"requirements_owner"},
     {id:"PE",n:"Principal Engineer",g:"G1",min:1,lv:["project"],y:"principal_engineer"},
-    {id:"PL",n:"Project lead",g:"",min:1,lv:["project"],y:"project_lead"},
+    {id:"PL",n:"Project lead",g:"G3",min:1,lv:["project","feature"],y:"project_lead"},
     {id:"ARCH",n:"Architecture owner",g:"G2",min:1,lv:["project"],y:"architecture_owner"},
-    {id:"TL",n:"Tech lead",g:"G3",min:1,lv:["project","feature"],y:"tech_lead"},
     {id:"TEST",n:"Tester",g:"",min:1,lv:["project","feature"],y:"tester"},
     {id:"DEV",n:"Developer",g:"",min:1,lv:["project","feature"],y:"developer"},
     {id:"DPO",n:"Data protection officer",g:"G2 (privacy)",min:1,lv:["project"],y:"data_protection_officer"},
@@ -377,11 +383,10 @@ footer p{margin:0 0 8px}
   ];
   var RM={}; ROLES.forEach(function(h){RM[h.id]=h});
   var ROLED={RO:"Decides at G0, accepts at G3. Writes the requirement sentence and marks community posts.",
-    TL:"Writes the spec, reviews code and confirms the evidence at G3.",
     PE:"Decides at G1: is the requirement clear, buildable and testable? Confirms the review tags and approves feature files and KPI entries. Never approves a requirement they wrote. May also hold the architecture owner role.",
-    PL:"Coordinates and holds no gate: plans the people after G1, owns the process rules, the waiting limits and roles.yml, and is mentioned when a gate waits past red. Team lead and project lead are one role.",
+    PL:"Leads the work: plans the people after G1, owns the process rules, the waiting limits and roles.yml, writes the feature concept and the specs with the agent, reviews code and confirms the evidence at G3. Team lead, tech lead and project lead are one role; a feature may name its own.",
     ARCH:"Decides at G2 in the design review. Never approves a spec they wrote.",
-    TEST:"Shows the evidence at G3. Never for a change they developed. The tech lead may take this role for changes they did not develop.",
+    TEST:"Shows the evidence at G3. Never for a change they developed. The project lead may take this role for changes they did not develop.",
     DEV:"Builds the change, writes the work issue, the pull request and the tests.",
     DPO:"Joins G2 only for requests tagged privacy. The merge waits for the answer.",
     SEC:"Named per case for requests tagged security. Same mechanism as privacy.",
@@ -402,14 +407,14 @@ footer p{margin:0 0 8px}
   var SEED=[
     {id:1,d:"2026-09-01",by:"admin1",ok:"",setup:1,why:"Repository set-up with the first owners.",c:[
       {s:"repo",r:"ADM",op:"+",w:"admin1"},
-      {s:"recipe_box",r:"RO",op:"+",w:"owner1"},{s:"recipe_box",r:"TL",op:"+",w:"lead1"},{s:"recipe_box",r:"TEST",op:"+",w:"lead1"},{s:"recipe_box",r:"DEV",op:"+",w:"dev1"},
-      {s:"project_management",r:"RO",op:"+",w:"owner1"},{s:"project_management",r:"TL",op:"+",w:"lead1"},{s:"project_management",r:"TEST",op:"+",w:"lead1"}]},
+      {s:"recipe_box",r:"RO",op:"+",w:"owner1"},{s:"recipe_box",r:"PL",op:"+",w:"lead1"},{s:"recipe_box",r:"TEST",op:"+",w:"lead1"},{s:"recipe_box",r:"DEV",op:"+",w:"dev1"},
+      {s:"project_management",r:"RO",op:"+",w:"owner1"},{s:"project_management",r:"PL",op:"+",w:"lead1"},{s:"project_management",r:"TEST",op:"+",w:"lead1"}]},
     {id:12,d:"2026-09-24",by:"owner1",ok:"lead1",why:"@lead1 now develops in this feature, and a tester never tests their own change.",c:[
       {s:"recipe_box",r:"TEST",op:"+",w:"owner2"},{s:"recipe_box",r:"TEST",op:"-",w:"lead1"}]},
     {id:19,d:"2026-10-06",by:"owner1",ok:"lead1",why:"A second owner, so a requirement pull request has an approver other than its author.",c:[
       {s:"recipe_box",r:"RO",op:"+",w:"owner2"}]},
-    {id:23,d:"2026-10-12",by:"lead1",ok:"owner1",why:"Second tech lead for holiday cover, and a second developer.",c:[
-      {s:"recipe_box",r:"TL",op:"+",w:"lead2"},{s:"recipe_box",r:"DEV",op:"+",w:"lead2"}]},
+    {id:23,d:"2026-10-12",by:"lead1",ok:"admin1",why:"Second project lead for holiday cover, and a second developer.",c:[
+      {s:"recipe_box",r:"PL",op:"+",w:"lead2"},{s:"recipe_box",r:"DEV",op:"+",w:"lead2"}]},
     {id:27,d:"2026-10-20",by:"owner1",ok:"lead1",why:"Review tags are introduced. The data protection officer joins G2 for requests tagged privacy.",c:[
       {s:"recipe_box",r:"DPO",op:"+",w:"privacy1"}]},
     {id:31,d:"2026-10-27",by:"lead2",ok:"owner1",why:"The sign-in change is tagged security. A reviewer is named for this feature.",c:[
@@ -418,10 +423,10 @@ footer p{margin:0 0 8px}
       {s:"feature_recipe_box_01",r:"DEV",op:"+",w:"dev1"}]},
     {id:37,d:"2026-11-09",by:"owner2",ok:"lead1",why:"A developer also tests changes made by others.",c:[
       {s:"recipe_box",r:"TEST",op:"+",w:"dev1"}]},
-    {id:38,d:"2026-11-12",by:"lead1",ok:"lead2",why:"The explorer pilot starts: developer, second tech lead and privacy officer.",c:[
-      {s:"project_management",r:"DEV",op:"+",w:"lead2"},{s:"project_management",r:"TL",op:"+",w:"lead2"},{s:"project_management",r:"DPO",op:"+",w:"privacy1"}]},
-    {id:39,d:"2026-11-14",by:"lead1",ok:"owner1",why:"G1 goes to the Principal Engineer and G2 to the architecture owner, so nobody approves what they wrote. The project lead coordinates: from now on they approve changes to roles.yml, and a change to the project lead's role needs the organisation admin.",c:[
-      {s:"recipe_box",r:"PE",op:"+",w:"principal1"},{s:"recipe_box",r:"PL",op:"+",w:"coord1"},{s:"recipe_box",r:"ARCH",op:"+",w:"arch1"},{s:"project_management",r:"PE",op:"+",w:"principal1"},{s:"project_management",r:"PL",op:"+",w:"coord1"},{s:"project_management",r:"ARCH",op:"+",w:"arch1"}]}
+    {id:38,d:"2026-11-12",by:"lead1",ok:"admin1",why:"The explorer pilot starts: developer, second project lead and privacy officer.",c:[
+      {s:"project_management",r:"DEV",op:"+",w:"lead2"},{s:"project_management",r:"PL",op:"+",w:"lead2"},{s:"project_management",r:"DPO",op:"+",w:"privacy1"}]},
+    {id:39,d:"2026-11-14",by:"lead1",ok:"owner1",why:"G1 goes to the Principal Engineer and G2 to the architecture owner, so nobody approves what they wrote. From now on the project lead approves changes to roles.yml, and a change to the project lead's role needs the organisation admin.",c:[
+      {s:"recipe_box",r:"PE",op:"+",w:"principal1"},{s:"recipe_box",r:"ARCH",op:"+",w:"arch1"},{s:"project_management",r:"PE",op:"+",w:"principal1"},{s:"project_management",r:"ARCH",op:"+",w:"arch1"}]}
   ];
   var PRS=[], nextPr=40;
   function seed(){PRS=JSON.parse(JSON.stringify(SEED)); nextPr=40}
@@ -460,16 +465,16 @@ footer p{margin:0 0 8px}
         else if(n===1&&(h.id==="DPO"||h.id==="ADM"||h.id==="RO"||h.id==="PE"||h.id==="PL"||h.id==="ARCH")) out.push({sev:"info",k:"cOne",s:sc.id,r:h.id});
       });
       if(sc.lv==="project"){
-        var ro=names(ent(st,sc.id,"RO")), pe=names(ent(st,sc.id,"PE")), ar=names(ent(st,sc.id,"ARCH")), tl=names(ent(st,sc.id,"TL"));
+        var ro=names(ent(st,sc.id,"RO")), pe=names(ent(st,sc.id,"PE")), ar=names(ent(st,sc.id,"ARCH")), pl=names(ent(st,sc.id,"PL"));
         ro.forEach(function(o){ if(pe.length===1&&pe[0]===o) out.push({sev:"warn",k:"cPe",s:sc.id,r:"PE",w:o}); });
-        tl.forEach(function(x){ if(ar.length===1&&ar[0]===x) out.push({sev:"warn",k:"cArch",s:sc.id,r:"ARCH",w:x}); });
+        pl.forEach(function(x){ if(ar.length===1&&ar[0]===x) out.push({sev:"warn",k:"cArch",s:sc.id,r:"ARCH",w:x}); });
       }
       if(sc.lv==="feature"){
         var t=names(eff(st,sc,RM.TEST).l), d=names(eff(st,sc,RM.DEV).l);
         var ind=t.filter(function(x){return d.indexOf(x)<0});
         if(t.length&&!ind.length) out.push({sev:"warn",k:"cTd",s:sc.id,r:"TEST"});
-        var tl2=names(eff(st,sc,RM.TL).l), ind2=tl2.filter(function(x){return d.indexOf(x)<0});
-        if(tl2.length&&!ind2.length) out.push({sev:"warn",k:"cTlDev",s:sc.id,r:"TL"});
+        var pl2=names(eff(st,sc,RM.PL).l), ind2=pl2.filter(function(x){return d.indexOf(x)<0});
+        if(pl2.length&&!ind2.length) out.push({sev:"warn",k:"cPlDev",s:sc.id,r:"PL"});
       }
     });
     return out;
@@ -503,34 +508,33 @@ footer p{margin:0 0 8px}
     ["P1","CHK","check","Validate the fields, link source and project, set the label triage, start the waiting clock."],
     ["P1","RO","decides","G0: set accepted, duplicate, needs_info or declined. Write the reason, set priority and review tags."],
     ["P2","RO","does","Create the feature file by pull request: goal, scope, non-scope, origin, outcome metric with baseline and target."],
-    ["P2","TL","asked","Name yourself as tech lead. Judge feasibility and rough effort."],
+    ["P2","PL","asked","Judge feasibility and rough effort. Name another project lead for the feature if someone else leads it."],
     ["P2","PE","decides","Approve the pull request of the feature file. The owner wrote it."],
     ["P2","CHK","check","Validate required fields and the links to the requests it comes from."],
     ["P3","RO","does","Write one testable «shall» sentence with acceptance criteria and open the pull request."],
     ["P3","PE","decides","G1: judge whether the requirement is clear, buildable and testable, confirm the privacy and security tags, and approve the requirement pull request. The owner wrote it, so the owner cannot approve it."],
-    ["P3","PL","does","After G1: plan the people for the approved requirement. Coordinates; approves nothing at G1."],
-    ["P3","TL","asked","Judge feasibility and rough effort when the Principal Engineer asks."],
+    ["P3","PL","does","After G1: plan the people for the approved requirement, and judge feasibility and rough effort when the Principal Engineer asks. Approves nothing at G1."],
     ["P3","REQ","asked","The requester's representative confirms the intent. The pull request links the answer."],
     ["P3","TEST","asked","Say whether the acceptance criteria can be tested (Ready list)."],
     ["P3","CHK","check","Schema, unique ID, version, acceptance criteria, pinned dependencies without a cycle, Ready list."],
-    ["P4","TL","does","Write the feature concept: user flow, design, architecture and test approach. Write one spec per requirement: interfaces, estimate, decisions, risks, alternative rejected."],
+    ["P4","PL","does","With the agent, write the feature concept: user flow, design, architecture and test approach. Write one spec per requirement: interfaces, estimate, decisions as ADRs, risks."],
     ["P4","DEV","asked","Contribute feasibility, effort and alternatives."],
-    ["P4","ARCH","decides","G2: design review. Approve the pull request of the feature concept and its specs. The tech lead wrote it, so the tech lead cannot approve it."],
+    ["P4","ARCH","decides","G2: design review. Approve the pull request of the feature concept and its specs. The project lead wrote it, so the project lead cannot approve it."],
     ["P4","DPO","decides","Only when tagged privacy: answer the review section. The merge waits for the answer."],
     ["P4","SEC","decides","Only when tagged security: same as the data protection officer."],
     ["P4","RO","told","Read the spec. The check confirms that every requirement is covered."],
     ["P4","CHK","check","Coverage of every approved requirement at its current version, links, request the reviewer, set the baseline tag."],
     ["P5","DEV","does","Write the work issue with the create-issue skill: requirement rows with ID and version. Label to_be_reviewed."],
-    ["P5","TL","decides","Accept the issue description (label review_accepted). Never the author."],
+    ["P5","PL","decides","Accept the issue description (label review_accepted). Never the author."],
     ["P5","DEV","does","Build it. Tests carry the requirement ID in their names. The pull request says implements: req_…@n or no_req:, and Closes #N."],
-    ["P5","TL","does","Review the code for quality and fit with the spec."],
+    ["P5","PL","does","Review the code for quality and fit with the spec."],
     ["P5","AI","does","May write issue and code. Never accepts or approves its own work."],
     ["P5","CHK","check","Check IDs and versions in the pull request, warn on Draft, comment the link, collect CI results with commit and run ID."],
     ["P6","TEST","does","Show the evidence: tests passed, or a test record for integration, smoke and manual tests; no open critical defect. Never for a change you developed."],
-    ["P6","TL","decides","G3, first key: open the acceptance pull request with the evidence stored in it. Never for a change you developed."],
+    ["P6","PL","decides","G3, first key: open the acceptance pull request with the evidence stored in it. Never for a change you developed."],
     ["P6","RO","decides","G3, second key: approve the acceptance pull request. The solution meets the need and the acceptance criteria. A developer of the feature cannot accept it."],
-    ["P6","CHK","check","Done list: code and test linked, evidence stored in the acceptance record, whoever opened it holds the tech lead role of the project, and neither they nor the acceptor built the feature."],
-    ["P7","TL","does","Tag the release and build the ZIP. Check that the notes list what shipped."],
+    ["P6","CHK","check","Done list: code and test linked, evidence stored in the acceptance record, whoever opened it holds the project lead role of the feature or its project, and neither they nor the acceptor built the feature."],
+    ["P7","PL","does","Tag the release and build the ZIP. Check that the notes list what shipped."],
     ["P7","RO","told","Is told what ships."],
     ["P7","CHK","check","Write release notes from the implements lines and link the tag to the requirements."],
     ["P8","CHK","check","Open the value review issue six weeks after the release tag."],
@@ -539,15 +543,15 @@ footer p{margin:0 0 8px}
     ["P8","RO","does","Tell the community thread what came out."],
     ["P9","REQ","does","Name the requirement ID, the change wanted and the reason."],
     ["P9","RO","decides","Triage: accept or reject. Mark it substantive or editorial. A substantive change raises the version."],
-    ["P9","TL","asked","Judge the effect on specs and tests."],
+    ["P9","PL","asked","Judge the effect on specs and tests."],
     ["P9","PE","decides","A substantive change is a new version: approve its pull request, as at G1."],
     ["P9","CHK","check","Build the diff, mark suspect links, list the affected specs, tests, issues and pull requests."],
     ["P0","RO","does","Propose changes to roles.yml of your project by pull request. The project lead approves them."],
     ["P0","PL","decides","Approve changes to roles.yml of your project. The author cannot approve. A change to your own role needs the organisation admin."],
-    ["P0","PL","does","Own the gate rules, the waiting limits and the templates. Watch the Gates view. When a gate waits past red you are mentioned: ask the gatekeeper or name another one. Decide nothing about content."],
+    ["P0","PL","does","Own the gate rules, the waiting limits and the templates. Watch the Gates view. When a gate waits past red you are mentioned, and the requirements owner too when the gate waits for you: ask the gatekeeper or name another one."],
     ["P0","PL","does","Look back once after the pilot, then only when the Gates view shows lasting waits."],
     ["P0","ADM","does","Organisation and repository settings, branch protection and the OAuth app policy. CODEOWNERS is generated from roles.yml. Second code owner of roles.yml and CODEOWNERS: approve a change the project lead wrote and every change to the project lead's role."],
-    ["P0","CHK","check","Warn when a gate role has only one name. Warn when an author has no approver but themselves: an owner who is the only Principal Engineer, a tech lead who is the only architecture owner. Flag a tester or a confirming tech lead who is the only developer of the change. Write every change to the history."]
+    ["P0","CHK","check","Warn when a gate role has only one name. Warn when an author has no approver but themselves: an owner who is the only Principal Engineer, a project lead who is the only architecture owner. Flag a tester or a confirming project lead who is the only developer of the change. Write every change to the history."]
   ];
 
   /* ---------- proposal mapping ---------- */
@@ -555,16 +559,16 @@ footer p{margin:0 0 8px}
     ["Requester (R)","Requester: anyone, not a role","pTook","Anyone can ask. Nobody is assigned."],
     ["Product owner (PO) and requirements owner (RO)","Requirements owner","pMerged","One role. The team is small. The owner writes and the Principal Engineer approves, so one owner is enough. Split them if the product job and the requirements job part ways."],
     ["Business owner (BO)","No role","pLeft","The requester's representative confirms the intent at G1 as a person. A third approver would only add waiting."],
-    ["Tech lead (TL)","Tech lead and architecture owner","pSplit","The tech lead writes the spec and confirms the evidence at G3. The architecture owner approves G2, so a spec never goes past its author."],
-    ["Project lead / delivery lead (second input)","Project lead (team lead and process owner)","pTook","One role for both, because team lead and project lead are one person here. Coordinates: plans the people, owns the process rules and roles.yml, is mentioned at red. Holds no gate."],
+    ["Tech lead (TL)","Project lead and architecture owner","pSplit","The project lead writes the spec with the agent and confirms the evidence at G3. The architecture owner approves G2, so a spec never goes past its author."],
+    ["Project lead / delivery lead (second input)","Project lead (team lead, tech lead and process owner)","pMerged","One role, because the team is small: plans the people, owns the process rules and roles.yml, writes the specs, reviews code and opens G3. A gate past red mentions them, and the requirements owner too when it waits for them."],
     ["Engineer (ENG)","Developer","pTook","Builds. Cannot accept their own work."],
-    ["QA / test owner","Tester","pTook","Shows the evidence, never for a change they developed. The tech lead may take it on for changes they did not develop."],
+    ["QA / test owner","Tester","pTook","Shows the evidence, never for a change they developed. The project lead may take it on for changes they did not develop."],
     ["Security / privacy (SEC)","Data protection officer and security reviewer","pSplit","Two roles, both on demand: they join G2 only when a request is tagged."],
     ["Operations / SRE (OPS)","No role","pLeft","The tools run on user PCs: no monitoring, alerts or runbooks. Look again if a tool becomes a hosted service."],
-    ["Release manager (RM)","No role","pLeft","A release is a tag and a ZIP. The tech lead cuts it."],
+    ["Release manager (RM)","No role","pLeft","A release is a tag and a ZIP. The project lead cuts it."],
     ["GitHub agent (AGENT)","Checks and AI assistant","pSplit","Two non-human actors with different jobs. The six base rules of the proposal stay."],
     ["Moderator (this repo's own idea)","No role: the owner marks community posts","pLeft","Marking a post decides nothing, so the requirements owner does it and replies in the thread. A role can come back with one line in roles.yml."],
-    ["(not in the proposal)","Principal Engineer","pAdded","approves G1 (clear, buildable, testable), confirms the review tags and approves feature files and KPI entries, so the project lead only coordinates."],
+    ["(not in the proposal)","Principal Engineer","pAdded","approves G1 (clear, buildable, testable), confirms the review tags and approves feature files and KPI entries, so the lead who builds never judges G1."],
     ["(not in the proposal)","Admin","pAdded","The admin owns repository settings and branch protection."]
   ];
   var MAPP=[
@@ -597,7 +601,8 @@ footer p{margin:0 0 8px}
     $("hwList").innerHTML=["hw1","hw2","hw3","hw4","hw5"].map(function(k){return "<li>"+u(k)+"</li>"}).join("");
     $("roleList").innerHTML=ROLES.map(function(h){return "<li><b>"+esc(tr(h.n))+"</b>"+(h.g?' <span class="tagx gr">'+esc(h.g)+"</span>":"")+" "+esc(tr(ROLED[h.id]))+"</li>"}).join("");
     $("agList").innerHTML=["ag1","ag2","ag3","ag4","ag5","ag6"].map(function(k){return "<li>"+u(k)+"</li>"}).join("");
-    $("notList").innerHTML=["not1","not2","not3","not4"].map(function(k){return "<li>"+u(k)+"</li>"}).join("");
+    $("notList").innerHTML=["not1","not2","not3","not4","not5","not6"].map(function(k){return "<li>"+u(k)+"</li>"}).join("");
+    $("combList").innerHTML=["comb1","comb2","comb3"].map(function(k){return "<li>"+u(k)+"</li>"}).join("");
   }
 
   function scopeOptions(withAll){
