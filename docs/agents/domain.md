@@ -27,12 +27,14 @@ optional lines _Avoid_ and _Rules_. A rule belongs in a requirement, never in th
 
 ## Record decisions in specs
 
-This repo records every decision in the section Decisions of the spec it belongs to, with what was rejected and why.
-A decision that holds for the whole project becomes a constraint requirement, and the spec that covers it holds the
-record; section 9 of `concept/architecture.html` is generated from those specs (`req_req_trail_0207`).
+This repo records every decision as an ADR in the section Decisions of the spec it belongs to, in the form of
+`templates/spec.md`: a heading `ADR <n>: <title>`, a short text and a line Rejected (`req_req_trail_0217`). A
+decision that holds for the whole project becomes a constraint requirement, and the spec that covers it holds the
+ADR; section 9 of `concept/architecture.html` is generated from those specs (`req_req_trail_0207`).
 
-When a skill such as domain-modeling offers to write an ADR, write the decision into the spec instead. There is no
-`docs/adr/`: validate fails a pull request that adds one (`req_req_trail_0206`).
+When a skill such as domain-modeling offers to write an ADR, write it into the spec, and keep the skill's three
+tests: hard to reverse, surprising without context, the result of a real trade-off. There is no `docs/adr/`:
+validate fails a pull request that adds one (`req_req_trail_0206`).
 
 ## Flag conflicts
 

@@ -21,13 +21,26 @@ reaches the maintainers through a pull request that changes `ref`.
 
 ## Decisions
 
-- Install from the marketplace `mattpocock/skills` itself, pinned to a release tag. Rejected: its copy in the official
-  plugin directory, at version 1.2.3, which still writes CONTEXT.md instead of GLOSSARY.md and has no implement-spec;
-  rejected: copying the skills into `.claude/skills/`, a copy that drifts and hides its origin; rejected: no ref,
-  which hands every new release to every maintainer unreviewed.
-- Keep a copy of the settings schema in `tests/schemas/` with its source and the date it was taken, and refresh it
-  when the pin changes. Rejected: fetching it in every run, since the published schema has no version.
-- The process stays reqTrail's: the plugin's skills help inside a gate step and own no files of their own.
+### ADR 1: The plugin's own marketplace, pinned to a tag
+
+Install from the marketplace `mattpocock/skills` itself, pinned to a release tag.
+
+- Rejected: its copy in the official plugin directory, at version 1.2.3, which still writes CONTEXT.md instead of
+  GLOSSARY.md and has no implement-spec; copying the skills into `.claude/skills/`, a copy that drifts and hides its
+  origin; no ref, which hands every new release to every maintainer unreviewed.
+
+### ADR 2: A dated copy of the settings schema
+
+Keep a copy of the settings schema in `tests/schemas/` with its source and the date it was taken, and refresh it when
+the pin changes.
+
+- Rejected: fetching it in every run, since the published schema has no version.
+
+### ADR 3: reqTrail owns the process
+
+The plugin's skills help inside a gate step and own no files of their own.
+
+- Rejected: github/spec-kit, whose own phases and folders would run a second process beside the gates.
 
 ## Libraries considered
 

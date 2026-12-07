@@ -18,9 +18,17 @@ No new interface: the rule joins the path rules of validate.
 
 ## Decisions
 
-- Decisions live only in the section Decisions of a spec. Rejected: an ADR folder beside the specs, a second home for
-  the same decisions.
-- The rule sits in validate with the other path rules. Rejected: a workflow of its own.
+### ADR 1: Decisions only in the specs
+
+Every ADR lives in the section Decisions of a spec.
+
+- Rejected: an ADR folder beside the specs, a second home for the same decisions.
+
+### ADR 2: The rule in validate
+
+The rule sits in validate with the other path rules.
+
+- Rejected: a workflow of its own.
 
 ## Libraries considered
 

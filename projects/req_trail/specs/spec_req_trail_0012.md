@@ -18,8 +18,11 @@ No new interface: the check is part of `node tools/agent_docs_check.js`.
 
 ## Decisions
 
-- The check follows the IDs, not the words around them. Rejected: copying the text of the rules into `CLAUDE.md`, a
-  second home that drifts from the requirements.
+### ADR 1: The check follows the IDs
+
+The check follows the IDs, not the words around them.
+
+- Rejected: copying the text of the rules into `CLAUDE.md`, a second home that drifts from the requirements.
 
 ## Libraries considered
 

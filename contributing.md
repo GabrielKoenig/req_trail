@@ -16,7 +16,7 @@ behind the rules. The rules themselves are requirements in `projects/req_trail/r
   wide use, an organisation or more than one maintainer behind it, and a licence compatible with MIT; a library that
   misses one needs a reason.
 - **One home per kind of content.** Words go in `GLOSSARY.md`, rules in requirements, the why in the concept pages,
-  and decisions in the section Decisions of a spec. A decision that holds for the whole project is a constraint
+  and decisions as ADRs in the section Decisions of a spec. A decision that holds for the whole project is a constraint
   requirement whose spec records it.
 
 ## From request to verified

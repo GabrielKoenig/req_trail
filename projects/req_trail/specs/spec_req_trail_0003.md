@@ -20,10 +20,17 @@ The skills of the plugin read the section Agent skills of `CLAUDE.md` to find `d
 
 ## Decisions
 
-- The files that the plugin's setup skill would write are written by hand, with snake case names and decisions in
-  specs. Rejected: running setup-matt-pocock-skills, which writes `issue-tracker.md` and a layout with `docs/adr/`.
-- The skills find the files through the section, so their names follow this repo. Rejected: the plugin's file names as
-  a tool exception.
+### ADR 1: Setup files written by hand
+
+The files that the plugin's setup skill would write are written by hand, with snake case names and decisions in specs.
+
+- Rejected: running setup-matt-pocock-skills, which writes `issue-tracker.md` and a layout with `docs/adr/`.
+
+### ADR 2: File names follow this repo
+
+The skills find the files through the section, so their names follow this repo.
+
+- Rejected: the plugin's file names as a tool exception.
 
 ## Libraries considered
 

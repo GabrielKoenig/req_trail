@@ -20,8 +20,17 @@ origin/main`.
 
 ## Decisions
 
-- All gaps are listed in one run. Rejected: stopping at the first gap, which needs one run per gap.
-- A spec in an open pull request does not count: building starts after G2.
+### ADR 1: All gaps in one run
+
+The script lists every requirement without a spec before it stops.
+
+- Rejected: stopping at the first gap, which needs one run per gap.
+
+### ADR 2: Only merged specs count
+
+A spec in an open pull request does not count, because building starts after G2.
+
+- Rejected: counting specs in open pull requests, which would let the build start before G2.
 
 ## Libraries considered
 

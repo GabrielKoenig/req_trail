@@ -11,7 +11,7 @@ scope:
   - Glossary of the domain terms
   - Skills that write the feature file, the requirements, the feature concept, the specs and the acceptance record
   - Work package issue generated from the files
-  - Decisions only in the specs, with section 9 of the architecture generated from them
+  - Decisions as ADRs in the specs, with section 9 of the architecture generated from them
 non_scope:
   - Approving a gate; a person always approves
   - Choosing or running the AI model
@@ -30,7 +30,7 @@ depends_on:
 target_release: "1.0"
 ---
 
-Built in work package 20. It holds 12 requirements. The baseline is an estimate; the value review after the release
+Built in work package 20. It holds 13 requirements. The baseline is an estimate; the value review after the release
 measures it.
 
 The guide, the glossary, the settings and the three skills are written before the gates that will check them, in the

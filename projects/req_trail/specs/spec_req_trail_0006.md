@@ -20,10 +20,18 @@ It reads the feature, its requirements on `main`, `GLOSSARY.md` and the overview
 
 ## Decisions
 
-- The concept page comes first and fixes the seams once for the whole feature. Rejected: specs first, each with its
-  own test boundaries.
-- The requirement files stay as G1 approved them; the spec's `covers` is the link. Rejected: setting `links.spec` in
-  the requirement from a G2 pull request, which would mix gates (`req_req_trail_0190`).
+### ADR 1: The concept page first
+
+The concept page comes first and fixes the seams once for the whole feature.
+
+- Rejected: specs first, each with its own test boundaries.
+
+### ADR 2: Requirement files stay as G1 approved them
+
+The spec's `covers` is the link between a spec and its requirement.
+
+- Rejected: setting `links.spec` in the requirement from a G2 pull request, which would mix gates
+  (`req_req_trail_0190`).
 
 ## Libraries considered
 

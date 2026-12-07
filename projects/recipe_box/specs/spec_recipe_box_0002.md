@@ -18,7 +18,11 @@ http and https links through; any other link is printed as text.
 
 ## Decisions
 
-Version 2 follows `req_recipe_box_0003@2`: links other than http and https are no longer clickable.
+### ADR 1: Only http and https links are clickable
+
+Version 2 follows `req_recipe_box_0003@2`: a link is clickable only when `System.Uri` reads its scheme as http or https.
+
+- Rejected: every scheme, which would let a `javascript:` link run when the recipe is opened.
 
 ## Libraries considered
 

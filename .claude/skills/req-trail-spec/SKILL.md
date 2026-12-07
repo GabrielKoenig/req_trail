@@ -30,7 +30,8 @@ which fixes the seams, then one spec per requirement. Fill
 4. **Write one spec per requirement**, numbered from the next `spec_<project>_<nnnn>` that no file has ever held, with
    `covers` pinned to the requirement's current version (`req_req_trail_0178`):
    - Architecture and Interfaces follow the concept page and its seams;
-   - Decisions holds every choice with what was rejected and why; this is the only place for decisions
+   - Decisions holds one ADR per choice that is hard to reverse, surprising without context and the result of a
+     real trade-off, in the form of the template (`req_req_trail_0217`); this is the only place for decisions
      (`req_req_trail_0206`), and the spec of a constraint holds the decision for the whole project
      (`req_req_trail_0207`);
    - Libraries considered holds the table from step 2;

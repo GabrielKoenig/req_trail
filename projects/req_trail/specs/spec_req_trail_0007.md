@@ -21,9 +21,17 @@ It reads the requirement, its spec, the implementing pull requests and their CI 
 
 ## Decisions
 
-- The agent ends at an open pull request with a review requested. Rejected: an agent that approves, since G3 is a
-  person's decision.
-- The evidence is stored in the record (`req_req_trail_0112`). Rejected: links to CI runs, which expire.
+### ADR 1: The agent stops at the pull request
+
+The agent ends at an open pull request with a review requested, since G3 is a person's decision.
+
+- Rejected: an agent that approves.
+
+### ADR 2: Evidence stored in the record
+
+The evidence is stored in the record (`req_req_trail_0112`).
+
+- Rejected: links to CI runs, which expire.
 
 ## Libraries considered
 

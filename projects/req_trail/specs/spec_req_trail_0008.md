@@ -21,12 +21,23 @@ standard output with exit code 0; problems go to standard error with exit code 1
 
 ## Decisions
 
-- The script prints the body, and a person creates the issue, so every write to GitHub stays a person's step.
-  Rejected: a workflow that creates the issue when the last spec merges; it may follow with the board of work package
-  7.
-- It reads the files at the ref with `git ls-tree` and `git show`, not the working tree, so local edits never leak
-  into the issue.
-- The same files give the same body: lines sorted by ID, no dates.
+### ADR 1: A person creates the issue
+
+The script prints the body, and a person creates the issue, so every write to GitHub stays a person's step.
+
+- Rejected: a workflow that creates the issue when the last spec merges; it may follow with the board of work package 7.
+
+### ADR 2: Files read at the ref
+
+The script reads the files at the ref with `git ls-tree` and `git show`, so local edits never leak into the issue.
+
+- Rejected: reading the working tree.
+
+### ADR 3: The same files give the same body
+
+The lines are sorted by ID, and the body holds no dates.
+
+- Rejected: a date in the body, which would make every run differ.
 
 ## Libraries considered
 

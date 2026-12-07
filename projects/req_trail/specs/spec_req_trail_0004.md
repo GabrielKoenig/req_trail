@@ -20,10 +20,19 @@ and `_Rules_:` with requirement IDs in code spans.
 
 ## Decisions
 
-- The glossary follows the format of the plugin's domain-modeling skill, with an added `_Rules_` line that points to
-  the requirements. Rejected: the term table in section 12 of `concept/architecture.html` as the glossary, a second
-  home; that section now points to `GLOSSARY.md`.
-- A rule never goes into an entry; the entry names the requirement that holds it.
+### ADR 1: The plugin's glossary format, with a line Rules
+
+The glossary follows the format of the plugin's domain-modeling skill, with an added `_Rules_` line that points to the
+requirements.
+
+- Rejected: the term table in section 12 of `concept/architecture.html` as the glossary, a second home; that section now
+  points to `GLOSSARY.md`.
+
+### ADR 2: No rules in an entry
+
+A rule never goes into an entry; the entry names the requirement that holds it.
+
+- Rejected: rules written into the entries, which would say each rule twice.
 
 ## Libraries considered
 

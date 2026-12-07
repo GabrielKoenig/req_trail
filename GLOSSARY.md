@@ -61,9 +61,10 @@ _Avoid_: design doc, technical specification, plan
 _Rules_: `req_req_trail_0178`, `req_req_trail_0149`
 
 **Decision**:
-A choice recorded in the section Decisions of a spec, with what was rejected and why.
-_Avoid_: ADR, decision record
-_Rules_: `req_req_trail_0206`, `req_req_trail_0207`
+A choice recorded as an ADR (architecture decision record) in the section Decisions of a spec: its context, what
+was decided and why, and what was rejected.
+_Avoid_: decision file
+_Rules_: `req_req_trail_0206`, `req_req_trail_0207`, `req_req_trail_0217`
 
 **Overview concept**:
 The pages that say what a whole project is for, its context and its architecture, along arc42. For reqTrail it is the
@@ -141,7 +142,9 @@ The decision that the requirements of a feature are clear, buildable and testabl
 _Rules_: `req_req_trail_0190`, `req_req_trail_0191`
 
 **G2**:
-The decision that a feature concept and the specs of its requirements are sound and fit the estimate.
+Design approved: the decision, in the design review, that a feature concept and the specs of its
+requirements are sound and fit the estimate.
+_Avoid_: architecture design review, technical concept
 _Rules_: `req_req_trail_0059`, `req_req_trail_0060`
 
 **G3**:

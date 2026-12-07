@@ -22,10 +22,17 @@ line per problem, each naming the file and the requirement. It reads the plugin'
 
 ## Decisions
 
-- One tool checks every agent document: the guide, the settings, the Agent skills section, the glossary and the
-  pointers. Rejected: one script per check, five readers of the same files.
-- The skill names of the plugin come from its `plugin.json` at the pinned ref. Rejected: a list of those names kept in
-  this repo, a second list that drifts from the plugin.
+### ADR 1: One check for all agent documents
+
+One tool checks every agent document: the guide, the settings, the Agent skills section, the glossary and the pointers.
+
+- Rejected: one script per check, five readers of the same files.
+
+### ADR 2: Skill names from the plugin
+
+The skill names of the plugin come from its `plugin.json` at the pinned ref.
+
+- Rejected: a list of those names kept in this repo, a second list that drifts from the plugin.
 
 ## Libraries considered
 

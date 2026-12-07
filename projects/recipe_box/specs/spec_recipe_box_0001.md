@@ -19,7 +19,11 @@ renders one HTML page per recipe with `ConvertTo-RecipePrintHtml` and prints the
 
 ## Decisions
 
-Print HTML to PDF with the system's print engine.
+### ADR 1: PDF from the print engine
+
+The recipe is already HTML, so the system's print engine turns it into a PDF.
+
+- Rejected: a PDF library, which adds a dependency and a licence to check for a layout that HTML already handles.
 
 ## Libraries considered
 
