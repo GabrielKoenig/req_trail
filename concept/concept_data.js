@@ -284,6 +284,7 @@ window.CONCEPT_HISTORY = {
 "projects/recipe_box/requirements/req_recipe_box_0003.md": {"added":"2026-11-18","commit":"f961173"},
 "projects/recipe_box/specs/spec_recipe_box_0001.md": {"added":"2026-11-18","commit":"f961173"},
 "projects/recipe_box/specs/spec_recipe_box_0002.md": {"added":"2026-11-18","commit":"f961173"},
+"projects/req_trail/concepts/feature_req_trail_20.html": {"added":"2026-12-07","commit":"6427718"},
 "projects/req_trail/features/feature_req_trail_01.md": {"added":"2026-11-18","commit":"40bcb4d"},
 "projects/req_trail/features/feature_req_trail_02.md": {"added":"2026-11-18","commit":"40bcb4d"},
 "projects/req_trail/features/feature_req_trail_03.md": {"added":"2026-11-18","commit":"40bcb4d"},
@@ -520,5 +521,17 @@ window.CONCEPT_HISTORY = {
 "projects/req_trail/requirements/req_req_trail_0213.md": {"added":"2026-12-07","commit":"904da3f"},
 "projects/req_trail/requirements/req_req_trail_0214.md": {"added":"2026-12-07","commit":"904da3f"},
 "projects/req_trail/requirements/req_req_trail_0215.md": {"added":"2026-12-07","commit":"904da3f"},
-"projects/req_trail/requirements/req_req_trail_0216.md": {"added":"2026-12-07","commit":"904da3f"}
+"projects/req_trail/requirements/req_req_trail_0216.md": {"added":"2026-12-07","commit":"904da3f"},
+"projects/req_trail/specs/spec_req_trail_0001.md": {"added":"2026-12-07","commit":"6427718"},
+"projects/req_trail/specs/spec_req_trail_0002.md": {"added":"2026-12-07","commit":"6427718"},
+"projects/req_trail/specs/spec_req_trail_0003.md": {"added":"2026-12-07","commit":"6427718"},
+"projects/req_trail/specs/spec_req_trail_0004.md": {"added":"2026-12-07","commit":"6427718"},
+"projects/req_trail/specs/spec_req_trail_0005.md": {"added":"2026-12-07","commit":"6427718"},
+"projects/req_trail/specs/spec_req_trail_0006.md": {"added":"2026-12-07","commit":"6427718"},
+"projects/req_trail/specs/spec_req_trail_0007.md": {"added":"2026-12-07","commit":"6427718"},
+"projects/req_trail/specs/spec_req_trail_0008.md": {"added":"2026-12-07","commit":"6427718"},
+"projects/req_trail/specs/spec_req_trail_0009.md": {"added":"2026-12-07","commit":"6427718"},
+"projects/req_trail/specs/spec_req_trail_0010.md": {"added":"2026-12-07","commit":"6427718"},
+"projects/req_trail/specs/spec_req_trail_0011.md": {"added":"2026-12-07","commit":"6427718"},
+"projects/req_trail/specs/spec_req_trail_0012.md": {"added":"2026-12-07","commit":"6427718"}
 };

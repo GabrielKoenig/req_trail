@@ -1,5 +1,5 @@
 // Helpers that the concept pages and concept/build_concept_data.js share, so each of these rules exists once: the test
-// kinds of conventions.md, how text is escaped for HTML, how a feature ID carries its number, and how test kinds are
+// kinds of req_req_trail_0167, how text is escaped for HTML, how a feature ID carries its number, and how test kinds are
 // counted. Plain JavaScript without a build step: the pages load it with a script tag, Node loads it with require.
 (function (root, factory) {
   "use strict";
@@ -9,7 +9,7 @@
 })(this, function () {
   "use strict";
 
-  // The test kinds of conventions.md, in the order the pages list them.
+  // The test kinds of req_req_trail_0167, in the order the pages list them.
   var testKinds = ["Unit", "Integration", "Smoke", "Static", "Manual"];
   var criterionStart = new RegExp("^(" + testKinds.join("|") + "):\\s*([\\s\\S]*)$");
 

@@ -1,0 +1,49 @@
+---
+name: req-trail-spec
+description: Write the feature concept page with its test seams, then one spec per requirement of the feature, ready for the G2 pull request.
+disable-model-invocation: true
+---
+
+# reqTrail spec
+
+Turn the approved requirements of one feature into the files of one G2 pull request: first the feature concept page,
+which fixes the seams, then one spec per requirement. Fill
+[`templates/feature_concept.html`](../../../templates/feature_concept.html) and
+[`templates/spec.md`](../../../templates/spec.md), keeping their sections and keys.
+
+## Steps
+
+1. **Read what G1 approved.** Read the feature file and every requirement of the feature as they are on `main`; each
+   must have passed G1. Read `GLOSSARY.md`, the overview concept of the project (`concept/` for reqTrail) and the
+   specs of the features this one depends on. Done when you can name, for every acceptance criterion of the feature,
+   what has to exist for it to pass.
+
+2. **Research the parts.** For every part the feature builds, look for an established open-source library or standard
+   first, with the research skill for anything you cannot settle from what you know (`req_req_trail_0149`). Done when
+   each part has a library, a standard, or a written reason why none fits.
+
+3. **Write the feature concept page** at `projects/<project>/concepts/<feature id>.html` with its five sections
+   (`req_req_trail_0177`). Design the modules with codebase-design: few, deep modules with small interfaces. In the
+   section tests, name the seams: for each, what a test replaces or watches there, and which criteria use it. Done when
+   every Unit, Integration and Smoke criterion of the feature runs at a named seam.
+
+4. **Write one spec per requirement**, numbered from the next `spec_<project>_<nnnn>` that no file has ever held, with
+   `covers` pinned to the requirement's current version (`req_req_trail_0178`):
+   - Architecture and Interfaces follow the concept page and its seams;
+   - Decisions holds every choice with what was rejected and why; this is the only place for decisions
+     (`req_req_trail_0206`), and the spec of a constraint holds the decision for the whole project
+     (`req_req_trail_0207`);
+   - Libraries considered holds the table from step 2;
+   - Review is filled when the requirement carries reviews: the data flow, the least permissions, secrets, logging and
+     rollback.
+
+   The spec's `covers` is the link; the requirement files stay as G1 approved them, since a G2 pull request carries
+   only G2 files (`req_req_trail_0190`).
+
+5. **Check.** Run `npm run concept_data`, which writes the table of requirements to specs, then
+   `npm run check_concept_data`, and validate once the project has it. Add up `estimate_days` of the specs and compare
+   the sum with the feature's estimate. Done when all checks pass and the user has seen the comparison.
+
+6. **Hand over.** Show the user the seams and, for each spec, its ID, the requirement it covers and its decisions.
+   Propose the branch `concept/<project>/<feature>_<topic>`. Commit and open the pull request after the user's yes; the
+   architecture owner reviews it at G2, with the privacy or security reviewer where a requirement asks for one.

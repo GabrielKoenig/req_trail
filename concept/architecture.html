@@ -106,12 +106,12 @@
     <div class="eyebrow">4 &middot; Solution strategy</div>
     <h2>Six choices that shape everything else</h2>
     <div class="three">
-      <div class="card"><h3>Files are the truth</h3><p class="crumb">One Markdown file per item, in Git. Statuses, matrices, release notes and dashboards are derived and never typed in.</p></div>
-      <div class="card"><h3>Gates are merges</h3><p class="crumb">G1 to G3 are pull request reviews with CODEOWNERS and required checks. G0 is a label on the request issue.</p></div>
-      <div class="card"><h3>Formats are code</h3><p class="crumb">One class per object type loads a file only through the JSON Schema of its format version. Each format change comes with a migration.</p></div>
-      <div class="card"><h3>One language, no build</h3><p class="crumb">JavaScript on Node for every check and tool, run from source. Tests with <code>node --test</code>.</p></div>
-      <div class="card"><h3>Static views</h3><p class="crumb">The explorer reads <code>index.json</code> on GitHub Pages. No server, no database, no login of its own.</p></div>
-      <div class="card"><h3>Reuse before building</h3><p class="crumb">Established libraries and standards first: yaml, Ajv, markdown-it, JUnit XML, ReqIF, arc42. Each spec records what was considered.</p></div>
+      <div class="card"><h3>Files are the truth</h3><p class="crumb">One Markdown file per item, in Git. Statuses, matrices, release notes and dashboards are derived and never typed in. <code>req_req_trail_0209</code></p></div>
+      <div class="card"><h3>Gates are merges</h3><p class="crumb">G1 to G3 are pull request reviews with CODEOWNERS and required checks. G0 is a label on the request issue. <code>req_req_trail_0210</code></p></div>
+      <div class="card"><h3>Formats are code</h3><p class="crumb">One class per object type loads a file only through the JSON Schema of its format version. Each format change comes with a migration. <code>req_req_trail_0140</code>, <code>req_req_trail_0144</code></p></div>
+      <div class="card"><h3>One language, no build</h3><p class="crumb">JavaScript on Node for every check and tool, run from source. Tests with <code>node --test</code>. <code>req_req_trail_0040</code>, <code>req_req_trail_0042</code>, <code>req_req_trail_0043</code></p></div>
+      <div class="card"><h3>Static views</h3><p class="crumb">The explorer reads <code>index.json</code> on GitHub Pages. No server, no database, no login of its own. <code>req_req_trail_0062</code></p></div>
+      <div class="card"><h3>Reuse before building</h3><p class="crumb">Established libraries and standards first: yaml, Ajv, markdown-it, JUnit XML, ReqIF, arc42. Each spec records what was considered. <code>req_req_trail_0149</code></p></div>
     </div>
   </section>
 
@@ -191,7 +191,8 @@
       </ul></div>
       <div class="card"><h3>Formats</h3><ul>
         <li>Every project names its <code>format_version</code>; released formats are frozen by checksum.</li>
-        <li>The schemas are the single source of fields and values; <code>conventions.md</code> explains them.</li>
+        <li>The schemas are the single source of fields and values; <code>GLOSSARY.md</code> explains the words.</li>
+        <li>A project folder holds one folder per kind of file: features, concepts, requirements, specs and acceptance records.</li>
       </ul></div>
       <div class="card"><h3>Security</h3><ul>
         <li>Workflows get the least permissions they need; a private code repo is read with a read-only token.</li>
@@ -211,21 +212,24 @@
   <section id="decisions">
     <div class="eyebrow">9 &middot; Architecture decisions</div>
     <h2>What was decided, and what was rejected</h2>
+    <p class="sub">This table is moving into the specs: once a constraint has its spec, its rows are generated from the section Decisions of that spec, and a decision is recorded only there (<code>req_req_trail_0207</code>).</p>
     <div class="tw"><table class="mt">
       <thead><tr><th>Decision</th><th>Rejected</th><th>Why</th><th>Where</th></tr></thead>
       <tbody>
-        <tr><td>Markdown files in Git are the truth</td><td>a database or an RM tool as master</td><td>Review, history and blame come with Git; no second master to keep in sync</td><td>concept, Architecture</td></tr>
-        <tr><td>JavaScript on Node, no build step</td><td>PowerShell, Python</td><td>The explorer needs JavaScript anyway; Node is on every GitHub runner; one toolchain</td><td>concept, C10</td></tr>
-        <tr><td>JSON Schema with Ajv, one class per object type</td><td>rules written only in <code>conventions.md</code></td><td>A wrong file must never become an object; prose cannot enforce that</td><td>concept, C16</td></tr>
-        <tr><td>Format versions with one migration per change</td><td>changing the format in place</td><td>Older projects stay readable, and a migration cannot change content</td><td>concept, C16</td></tr>
-        <tr><td>The YAML library yaml</td><td>js-yaml</td><td><code>migrate</code> and the propose_change workflow write files back and must keep comments and layout</td><td>concept, C10</td></tr>
-        <tr><td>Static explorer on GitHub Pages</td><td>a server with a database</td><td>Nothing to run or patch; filters on <code>index.json</code> answer the questions</td><td>concept, B8</td></tr>
-        <tr><td>Test evidence as JUnit XML</td><td>a test tool per language</td><td>Every common test tool writes it, so code repos keep their own tools</td><td>conventions</td></tr>
+        <tr><td>Markdown files in Git are the truth</td><td>a database or an RM tool as master</td><td>Review, history and blame come with Git; no second master to keep in sync</td><td><code>req_req_trail_0209</code></td></tr>
+        <tr><td>JavaScript on Node, no build step</td><td>PowerShell, Python</td><td>The explorer needs JavaScript anyway; Node is on every GitHub runner; one toolchain</td><td><code>req_req_trail_0039</code>, <code>req_req_trail_0040</code>, <code>req_req_trail_0043</code></td></tr>
+        <tr><td>JSON Schema with Ajv, one class per object type</td><td>rules written only in prose</td><td>A wrong file must never become an object; prose cannot enforce that</td><td><code>req_req_trail_0140</code>, <code>req_req_trail_0141</code></td></tr>
+        <tr><td>Format versions with one migration per change</td><td>changing the format in place</td><td>Older projects stay readable, and a migration cannot change content</td><td><code>req_req_trail_0144</code>, <code>req_req_trail_0145</code></td></tr>
+        <tr><td>The YAML library yaml</td><td>js-yaml</td><td><code>migrate</code> and the propose_change workflow write files back and must keep comments and layout</td><td><code>req_req_trail_0041</code></td></tr>
+        <tr><td>Static explorer on GitHub Pages</td><td>a server with a database</td><td>Nothing to run or patch; filters on <code>index.json</code> answer the questions</td><td><code>req_req_trail_0062</code></td></tr>
+        <tr><td>Test evidence as JUnit XML</td><td>a test tool per language</td><td>Every common test tool writes it, so code repos keep their own tools</td><td><code>req_req_trail_0087</code></td></tr>
         <tr><td>Branches <code>&lt;phase&gt;/&lt;project&gt;/&lt;topic&gt;</code>, with <code>&lt;feature&gt;_</code> before the topic when the change belongs to a feature</td><td><code>&lt;step&gt;/&lt;type&gt;/&lt;name&gt;</code> with the types of Conventional Branch, <code>issue&lt;n&gt;_feature_&lt;name&gt;</code>, the filler <code>no_feature</code> for changes without a feature</td><td>The branch list reads like the process: the phase shows which gate reviews a change, and project and feature show what it belongs to; a feature is recognized by its ID form, so a topic never starts with <code>feature_</code></td><td><code>req_req_trail_0150</code></td></tr>
         <tr><td>The index is built on <code>main</code>, also when a pull request changes; a plain <code>pull_request</code> job only starts the build</td><td><code>pull_request_target</code>; a rebuild every 30 minutes; the explorer asking GitHub directly</td><td>The build never runs in the context of a pull request, so zizmor needs no exception and forks start nothing; minutes are spent only when something changes; only <code>build_index</code> decides which pull request touches which requirement</td><td><code>req_req_trail_0052</code></td></tr>
         <tr><td>One gate and one feature per pull request, read from <code>gates.yml</code></td><td>pull requests that mix gates; a list of paths in every tool</td><td>Each open pull request maps to one gate and is reviewed in the context of one work package; one file that every tool reads cannot disagree with itself</td><td><code>req_req_trail_0189</code>, <code>req_req_trail_0190</code></td></tr>
         <tr><td>Code names in each language's style</td><td>snake case inside code</td><td>Code reads like its libraries, and the usual linters check it without our own rules</td><td><code>req_req_trail_0151</code></td></tr>
-        <tr><td>This page follows arc42, diagrams follow C4</td><td>a structure of our own</td><td>Reuse before building; reviewers know both</td><td>this page</td></tr>
+        <tr><td>This page follows arc42, diagrams follow C4</td><td>a structure of our own</td><td>Reuse before building; reviewers know both</td><td><code>req_req_trail_0211</code></td></tr>
+        <tr><td>Agent skills of the plugin <code>mattpocock-skills</code>, pinned in <code>.claude/settings.json</code>, plus three reqTrail skills that fill the templates</td><td>github/spec-kit, BMAD-METHOD and other agent processes with files of their own; the plugin's copy in the official directory; no pin</td><td>reqTrail keeps the process and the files; a skill helps inside one gate step, and a new version arrives by pull request</td><td><code>req_req_trail_0198</code>, <code>req_req_trail_0201</code></td></tr>
+        <tr><td>Each kind of content has one home: words in <code>GLOSSARY.md</code>, rules in requirements, the why in the concept pages, decisions in the section Decisions of a spec</td><td><code>conventions.md</code> beside the requirements; decision records in <code>docs/adr/</code>; the term table of section 12</td><td>Two places for one meaning drift apart; a check can only enforce a rule that has one home</td><td><code>req_req_trail_0200</code>, <code>req_req_trail_0206</code>, <code>req_req_trail_0207</code></td></tr>
       </tbody>
     </table></div>
   </section>
@@ -258,20 +262,7 @@
   <section id="glossary">
     <div class="eyebrow">12 &middot; Glossary</div>
     <h2>Terms</h2>
-    <div class="tw"><table class="mt">
-      <thead><tr><th>Term</th><th>Meaning</th></tr></thead>
-      <tbody>
-        <tr><td>Gate</td><td>A decision point, G0 to G3, with a named gatekeeper; G1 to G3 are pull request merges.</td></tr>
-        <tr><td>Hat</td><td>A role at a gate, such as Principal Engineer; <code>roles.yml</code> says who wears it.</td></tr>
-        <tr><td>Pinned reference</td><td>A reference with the version it was made against, such as <code>req_recipe_box_0001@1</code>.</td></tr>
-        <tr><td>Suspect link</td><td>A pinned reference whose target has a newer version; it needs a confirmation.</td></tr>
-        <tr><td>Format version</td><td>The version of the file format a project follows, in <code>project.yml</code>.</td></tr>
-        <tr><td>Migration</td><td>Code that turns files of one format version into the next, without changing their content.</td></tr>
-        <tr><td>Index</td><td><code>index.json</code>, built from the files, Git and the test reports; every view reads it.</td></tr>
-        <tr><td>Explorer</td><td>The static page on GitHub Pages that shows the index; the tracker on the concept page is its demo.</td></tr>
-        <tr><td>Work package</td><td>A unit of the estimate; each is one feature of the project <code>req_trail</code>.</td></tr>
-      </tbody>
-    </table></div>
+    <p class="sub">The terms live in one place, <code>GLOSSARY.md</code> at the root of the repo: each entry says in one or two sentences what a word means, which words to avoid, and which requirements hold its rules (<code>req_req_trail_0200</code>). People, this page and the agent skills read the same file.</p>
   </section>
 
   <footer>
@@ -341,7 +332,8 @@
   // Section 5: building blocks with the requirements of their work packages.
   var layers = [
     ["Files", [
-      { kind: "new", name: "Projects, templates and conventions", text: "One Markdown file per item, the templates and the rules they follow.", files: "projects/, templates/, conventions.md", wps: [1] },
+      { kind: "new", name: "Projects and templates", text: "One Markdown file per item, and the templates they are written from.", files: "projects/, templates/", wps: [1] },
+      { kind: "new", name: "Guide, glossary and agent skills", text: "Which skill to use at which gate, the words of the domain, and the skills that fill the templates.", files: "contributing.md, GLOSSARY.md, docs/agents/, .claude/", wps: [20] },
       { kind: "ext", name: "Issue forms and pull request template", text: "Request and change request forms, Ready and Done lists.", files: ".github/ISSUE_TEMPLATE/, pull_request_template.md", wps: [2] },
       { kind: "new", name: "Roles", text: "Who wears which hat; CODEOWNERS is generated from it.", files: "roles.yml, CODEOWNERS", wps: [16] }
     ]],

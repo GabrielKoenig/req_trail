@@ -20,7 +20,8 @@ explorer follow in later work packages; the concept page lists them under "Estim
 
 ```
 req_trail/
-├─ conventions.md     # names, IDs, versions, statuses, gates, links to code and tests
+├─ contributing.md    # how a change moves through the gates, and which agent skill helps at each
+├─ GLOSSARY.md        # the words of the domain, each with the requirements that hold its rules
 ├─ templates/         # one template per file type
 ├─ projects/
 │  ├─ recipe_box/     # example project with made-up data
@@ -30,14 +31,16 @@ req_trail/
 ├─ setup/             # the one-click setup of a maintainer's PC on Windows
 ├─ install_prerequisites.cmd
 ├─ package.json       # the tools' npm packages and scripts
-├─ CLAUDE.md          # rules for AI assistants working in this repository
+├─ CLAUDE.md          # pointers for AI assistants: which requirement to read before which task
 ├─ readme.md
 └─ license
 ```
 
 | Path | What it is |
 | ---- | ---------- |
-| [`conventions.md`](conventions.md) | The rules every file follows: lower snake case names, the ID formats, versions and pinned references, the seven statuses and what sets them, the gates, and how code and tests point back to a requirement |
+| [`contributing.md`](contributing.md) | How a change moves from a request to a verified requirement, which agent skill helps at each gate, the principles, and the writing rules |
+| [`GLOSSARY.md`](GLOSSARY.md) | The words of the domain, each in one or two sentences, with the words to avoid and the requirements that hold its rules |
+| `docs/agents/`, `.claude/` | Where the agent skills find the issue tracker and the domain docs, the pinned plugin `mattpocock-skills`, and the three reqTrail skills |
 | `templates/` | `project.yml`, `feature.md`, `feature_concept.html`, `requirement.md`, `spec.md`, `acceptance.md` and `metrics.yml`, each with placeholders and short comments |
 | `projects/recipe_box/` | The example project `recipe_box`: one feature with its concept, two requirements with one spec each, an acceptance record and a measured outcome, the same data as the demo on the concept page |
 | `projects/req_trail/` | reqTrail's own requirements: one feature per work package, and for each requirement its rationale and the acceptance criteria that say how it is tested. The dry run takes them through the gates like any project |
@@ -46,7 +49,7 @@ req_trail/
 | `concept/concept_data.js` | Generated from the files in `projects/` by `npm run concept_data`; the concept and architecture pages read it. `npm run check_concept_data` fails when it is out of date |
 | `concept/roles.html` | The roles dashboard: hats instead of people, duties per phase and gate, a simulated history of who held which hat, and the checks that read the roles |
 | `logo/` | The logo as SVG, one file for dark and one for light backgrounds (see [Logo](#logo)) |
-| `CLAUDE.md` | Rules for AI assistants working in this repository: lower snake case outside code and each language's own style inside it, names written out in full, generic English content |
+| `CLAUDE.md` | Pointers for AI assistants: which requirements to read before naming, building or opening a pull request, the names that a tool forces, and where the agent skills find their files |
 
 Open the HTML files in a browser; they need no server, and the concept pages link to each other. After a change in
 `projects/`, run `npm ci` once and then `npm run concept_data`, so the pages show the new state.
@@ -65,7 +68,7 @@ other systems, install Git and Node.js LTS by hand. The concept pages need neith
 
 All example data is made up. The example code repo is `recipe_box`, a fictional PowerShell tool set with a PDF export of
 recipe collections and an import checker. People appear only as role handles such as `@owner1` or `@lead1`. Every name
-outside code is in lower snake case, except where a tool needs another spelling; names inside code follow their language (see `CLAUDE.md`).
+outside code is in lower snake case, except where a tool needs another spelling; names inside code follow their language (`req_req_trail_0002`, `req_req_trail_0151`).
 
 ## Logo
 
