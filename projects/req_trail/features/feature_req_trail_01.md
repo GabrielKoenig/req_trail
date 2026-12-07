@@ -13,7 +13,7 @@ scope:
   - Files as the only master, and the structure of the overview concept
 non_scope:
   - Checks that enforce these rules (feature_req_trail_03)
-  - Hats and CODEOWNERS (feature_req_trail_16)
+  - Roles and CODEOWNERS (feature_req_trail_16)
 origin: ["concept/concept.html#estimate"]
 metric:
   name: Minutes to write a first requirement file

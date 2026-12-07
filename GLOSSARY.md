@@ -149,14 +149,18 @@ The decision, based on evidence, that a requirement does what it says.
 _Rules_: `req_req_trail_0109`, `req_req_trail_0112`
 
 **Gatekeeper**:
-The hat that approves a gate.
+The role that approves a gate.
 _Avoid_: approver
 _Rules_: `req_req_trail_0055`, `req_req_trail_0056`
 
-**Hat**:
-A role at a gate, such as Principal Engineer; `roles.yml` says who wears it.
-_Avoid_: role holder
+**Role**:
+A duty in a project, such as Principal Engineer or project lead; `roles.yml` says who holds it.
+_Avoid_: hat
 _Rules_: `req_req_trail_0107`, `req_req_trail_0108`
+
+**Access level**:
+What GitHub lets an account do in a repo: Read, Triage, Write, Maintain or Admin.
+_Avoid_: role
 
 **Bundle**:
 Several files of one gate and one feature in one pull request.

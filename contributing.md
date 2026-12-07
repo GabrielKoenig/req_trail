@@ -66,7 +66,7 @@ feature, as in `concept/req_trail/concept_review` or `idea/recipe_box/feature_re
   made-up code repos `recipe_box` and `bike_rental` and handles such as `@owner1`. The one exception is reqTrail's own
   project: `projects/req_trail/` names the real repo and the maintainers' GitHub handles, and later `roles.yml` and
   `CODEOWNERS` do the same.
-- **Prose stays prose.** Headings, sentences, gate names (G0 to G3), statuses and hat names are written normally; lower
+- **Prose stays prose.** Headings, sentences, gate names (G0 to G3), statuses and role names are written normally; lower
   snake case is for names (`req_req_trail_0002`).
 - **Handles.** GitHub user and organisation names cannot contain `_`, so example handles and organisations are one
   lower-case word, with a number where needed: `@owner1`, `@lead2`, `yourorg`.

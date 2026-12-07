@@ -14,7 +14,7 @@ source: "concept/concept.html#estimate"
 statement: >
   The engine shall write CODEOWNERS from roles.yml with one line per path.
 rationale: >
-  Writing CODEOWNERS by hand next to roles.yml creates two lists of hats that drift apart.
+  Writing CODEOWNERS by hand next to roles.yml creates two lists of roles that drift apart.
 acceptance:
   - "Unit: the example roles.yml produces the expected CODEOWNERS."
   - "Unit: validate fails when the committed CODEOWNERS differs from the generated one."

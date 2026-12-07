@@ -1,5 +1,5 @@
 ---
-# One file per feature, at projects/<project>/features/<id>.md. Hats live in roles.yml, not here.
+# One file per feature, at projects/<project>/features/<id>.md. Roles live in roles.yml, not here.
 id: feature_<project>_<nn>
 title: <short name>
 project: <project>

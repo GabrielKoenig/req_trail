@@ -12,7 +12,7 @@ reviews: []
 reviews_reason: "Checks approvals that GitHub already records; stores no new personal data."
 source: "concept/concept.html#estimate"
 statement: >
-  The engine shall remove the label accepted when someone without the requirements owner hat sets it, and say
+  The engine shall remove the label accepted when someone without the requirements owner role sets it, and say
   why in a comment.
 rationale: >
   Anyone with write access can set a label, so the G0 decision needs a guard.

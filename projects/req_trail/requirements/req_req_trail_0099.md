@@ -30,4 +30,4 @@ links:
 2. Read the description of each one.
 3. Find each one in the explorer.
 
-**Passes when:** Each description names the reason, for example that two people cannot hold the three hats of G3, and the explorer marks each one as an exception.
+**Passes when:** Each description names the reason, for example that two people cannot hold the three roles of G3, and the explorer marks each one as an exception.

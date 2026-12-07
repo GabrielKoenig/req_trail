@@ -12,15 +12,15 @@ reviews: []
 reviews_reason: "Configures GitHub's own review rules; stores no new data."
 source: "concept/concept.html#estimate"
 statement: >
-  CODEOWNERS shall name the gatekeeper hat for requirements, feature concepts, specs, acceptance records, features
+  CODEOWNERS shall name the gatekeeper role for requirements, feature concepts, specs, acceptance records, features
   and metrics.yml.
 rationale: >
   Each kind of file has its own gate, so each needs its own gatekeeper.
 acceptance:
-  - "Integration: a pull request that changes a requirement requests a review from the Principal Engineer hat."
-  - "Integration: a pull request that changes a spec requests a review from the architecture owner hat."
-  - "Integration: a pull request that changes a feature concept requests a review from the architecture owner hat."
-  - "Static: for each gate and each path of no gate in gates.yml, CODEOWNERS names its hat on each of its path patterns."
+  - "Integration: a pull request that changes a requirement requests a review from the Principal Engineer."
+  - "Integration: a pull request that changes a spec requests a review from the architecture owner."
+  - "Integration: a pull request that changes a feature concept requests a review from the architecture owner."
+  - "Static: for each gate and each path of no gate in gates.yml, CODEOWNERS names the holders of its role on each of its path patterns."
 links:
   spec: null
 ---

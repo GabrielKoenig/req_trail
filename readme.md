@@ -47,7 +47,7 @@ req_trail/
 | `concept/concept.html` | The concept page: the process from request to technical spec, the gates, repos and issues, community intake, a working demo of the requirements tracker with the example project and reqTrail's own requirements, Obsidian as a viewer, the architecture, options, an effort estimate and a review list |
 | `concept/architecture.html` | The architecture along the twelve sections of the arc42 template: goals, constraints, context, building blocks, runtime and deployment, decisions, quality requirements and risks. Constraints, quality requirements and dependencies are read from the files |
 | `concept/concept_data.js` | Generated from the files in `projects/` by `npm run concept_data`; the concept and architecture pages read it. `npm run check_concept_data` fails when it is out of date |
-| `concept/roles.html` | The roles dashboard: hats instead of people, duties per phase and gate, a simulated history of who held which hat, and the checks that read the roles |
+| `concept/roles.html` | The roles dashboard: roles instead of people, duties per phase and gate, a simulated history of who held which role, and the checks that read the roles |
 | `logo/` | The logo as SVG, one file for dark and one for light backgrounds (see [Logo](#logo)) |
 | `CLAUDE.md` | Pointers for AI assistants: which requirements to read before naming, building or opening a pull request, the names that a tool forces, and where the agent skills find their files |
 

@@ -12,10 +12,10 @@ reviews: []
 reviews_reason: "Checks approvals that GitHub already records; stores no new personal data."
 source: "concept/concept.html#estimate"
 statement: >
-  gate_check shall fail a change to the project lead hat in roles.yml that the organisation admin has not
+  gate_check shall fail a change to the project lead role in roles.yml that the organisation admin has not
   approved.
 rationale: >
-  The project lead hat controls roles.yml, so changing it needs someone above the project.
+  The project lead role controls roles.yml, so changing it needs someone above the project.
 acceptance:
   - "Unit: a change of the project lead approved only by the project lead fails."
 links:

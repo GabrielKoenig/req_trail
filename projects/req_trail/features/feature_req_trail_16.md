@@ -3,7 +3,7 @@ id: feature_req_trail_16
 title: Roles, evidence and the return path
 project: req_trail
 goal: >
-  Every gate is held by a named hat, and every decision shows who made it and on what evidence.
+  Every gate is held by a named role, and every decision shows who made it and on what evidence.
 scope:
   - roles.yml and the CODEOWNERS generator
   - Role checks in gate_check
@@ -16,7 +16,7 @@ non_scope:
   - Managing GitHub accounts or teams
 origin: ["concept/concept.html#estimate"]
 metric:
-  name: Gate approvals by someone without the hat
+  name: Gate approvals by someone without the role
   unit: "per month"
   baseline: 2
   target: 0

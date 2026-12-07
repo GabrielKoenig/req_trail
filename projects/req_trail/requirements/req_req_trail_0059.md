@@ -17,7 +17,7 @@ statement: >
 rationale: >
   A privacy or security review is easy to forget when nobody is asked for it automatically.
 acceptance:
-  - "Integration: a spec that covers a requirement with reviews: [privacy] requests the data protection officer hat."
+  - "Integration: a spec that covers a requirement with reviews: [privacy] requests a review from the data protection officer."
   - "Integration: a spec that covers an untagged requirement requests neither."
 links:
   spec: null
