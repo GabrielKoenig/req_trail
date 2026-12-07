@@ -23,10 +23,16 @@ metric:
   target: 2
   direction: at_most
 estimate: 1
+planner_figures:
+  kind: code
+  low: 0.75
+  high: 1.5
+  agent_hours: 13
+  needs_person: Reviews only
+  reuses: Validator parser from WP3
 depends_on:
   - feature_req_trail_03
 target_release: "1.0"
 ---
 
-Built in work package 4. It holds 19 requirements. The baseline is an estimate; the value review after
-the release measures it.
+Built in work package 4. The baseline is an estimate; the value review after the release measures it.

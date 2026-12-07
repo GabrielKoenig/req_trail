@@ -18,7 +18,7 @@ No new interface: the check is part of `node tools/agent_docs_check.js`.
 
 ## Decisions
 
-None.
+None
 
 ## Libraries considered
 

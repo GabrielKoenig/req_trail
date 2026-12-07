@@ -19,10 +19,16 @@ metric:
   target: 1
   direction: at_most
 estimate: 0.5
+planner_figures:
+  kind: setup
+  low: 0.25
+  high: 0.75
+  agent_hours: 2
+  needs_person: Follow the runbook as a new maintainer would
+  reuses: Templates from WP1, the guide and the glossary from WP20
 depends_on:
   - feature_req_trail_14
 target_release: "1.0"
 ---
 
-Built in work package 15. It holds 1 requirement. The baseline is an estimate; the value review after
-the release measures it.
+Built in work package 15. The baseline is an estimate; the value review after the release measures it.

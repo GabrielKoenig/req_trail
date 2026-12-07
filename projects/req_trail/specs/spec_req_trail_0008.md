@@ -23,7 +23,7 @@ standard output with exit code 0; problems go to standard error with exit code 1
 
 ## Decisions
 
-None.
+None
 
 ## Libraries considered
 

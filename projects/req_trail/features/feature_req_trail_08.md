@@ -18,11 +18,17 @@ metric:
   target: 5
   direction: at_most
 estimate: 0.75
+planner_figures:
+  kind: code
+  low: 0.5
+  high: 1.25
+  agent_hours: 5
+  needs_person: A test code repo and its token
+  reuses: An existing pipeline check
 depends_on:
   - feature_req_trail_04
   - feature_req_trail_05
 target_release: "1.0"
 ---
 
-Built in work package 8. It holds 8 requirements. The baseline is an estimate; the value review after
-the release measures it.
+Built in work package 8. The baseline is an estimate; the value review after the release measures it.

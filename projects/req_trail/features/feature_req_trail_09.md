@@ -18,10 +18,16 @@ metric:
   target: 80
   direction: at_least
 estimate: 0.25
+planner_figures:
+  kind: code
+  low: 0.25
+  high: 0.5
+  agent_hours: 3
+  needs_person: Reviews only
+  reuses: Index from WP4, explorer from WP6
 depends_on:
   - feature_req_trail_06
 target_release: "1.0"
 ---
 
-Built in work package 9. It holds 3 requirements. The baseline is an estimate; the value review after
-the release measures it.
+Built in work package 9. The baseline is an estimate; the value review after the release measures it.

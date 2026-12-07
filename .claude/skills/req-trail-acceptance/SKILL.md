@@ -18,10 +18,12 @@ Fill [`templates/acceptance.md`](../../../templates/acceptance.md), keeping its 
 
 2. **Check who opens the pull request.** The developer of the change neither opens nor approves its acceptance pull
    request (`req_req_trail_0109`). Compare `gh api user --jq .login` with the authors and approvers of the implementing
-   pull requests. If the current user is one of them, tell the user so and go on only after their explicit yes; in solo
-   mode (`solo_mode: true` in `project.yml`) the index then marks the merge as solo (`req_req_trail_0165`).
+   pull requests. If the current user is one of them and `project.yml` does not set `solo_mode: true`, stop: tell the
+   user that someone who did not develop the change opens this pull request. In solo mode, tell the user so and go on
+   only after their explicit yes; the index then marks the merge as solo (`req_req_trail_0165`).
 
-3. **Collect the evidence**, one entry per criterion, from the commit that merged the implementing pull request:
+3. **Collect the evidence** from the commit that merged the implementing pull request, one entry per kind of check,
+   each naming in `criteria` the numbers of the acceptance criteria it covers:
    - Unit, Static and Integration criteria that run in CI: the CI run on that commit, with its run ID, the commit and the
      counts from its JUnit XML report. The test names carry the requirement ID (`req_req_trail_0086`). The record's
      evidence kind is `ci_run`.
@@ -30,7 +32,8 @@ Fill [`templates/acceptance.md`](../../../templates/acceptance.md), keeping its 
      states the result. The evidence kind is `test_record`.
    - Where the project has no CI yet, every criterion takes a test record.
 
-   Done when every criterion has evidence that passed, and every G2 condition is listed with how it was checked.
+   Done when every criterion is in exactly one entry with evidence that passed, and every G2 condition is listed with
+   how it was checked.
 
 4. **Write the record** at `projects/<project>/acceptance/<requirement id>.md`, with the requirement pinned to its
    current version and the evidence stored in the file (`req_req_trail_0112`).

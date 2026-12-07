@@ -23,7 +23,7 @@ line per problem, each naming the file and the requirement. It reads the plugin'
 
 ## Decisions
 
-None.
+None
 
 ## Libraries considered
 

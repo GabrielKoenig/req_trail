@@ -26,5 +26,5 @@ acceptance:
 ---
 
 The form follows the ADR format of the plugin's domain-modeling skill, with Rejected required and no status
-(adr_req_trail_0011, adr_req_trail_0012). A decision earns an ADR when it is hard to reverse, surprising without context
-and the result of a real trade-off; the check sees only the form.
+(adr_req_trail_0011, adr_req_trail_0012). Whether a choice is a decision, as GLOSSARY.md defines it, stays with the
+review; the check sees only the form.

@@ -41,7 +41,7 @@ req_trail/
 | [`contributing.md`](contributing.md) | How a change moves from a request to a verified requirement, which agent skill helps at each gate, the principles, and the writing rules |
 | [`GLOSSARY.md`](GLOSSARY.md) | The words of the domain, each in one or two sentences, with the words to avoid and the requirements that hold its rules |
 | `docs/agents/`, `.claude/` | Where the agent skills find the issue tracker and the domain docs, the pinned plugin `mattpocock-skills`, and the three reqTrail skills |
-| `templates/` | `project.yml`, `feature.md`, `feature_concept.html`, `requirement.md`, `spec.md`, `acceptance.md` and `metrics.yml`, each with placeholders and short comments |
+| `templates/` | `project.yml`, `feature.md`, `feature_concept.html`, `requirement.md`, `spec.md`, `adr.md`, `acceptance.md` and `metrics.yml`, each with placeholders and short comments |
 | `projects/recipe_box/` | The example project `recipe_box`: one feature with its concept, two requirements with one spec each, an acceptance record and a measured outcome, the same data as the demo on the concept page |
 | `projects/req_trail/` | reqTrail's own requirements: one feature per work package, and for each requirement its rationale and the acceptance criteria that say how it is tested. The dry run takes them through the gates like any project |
 | `concept/concept.html` | The concept page: the process from request to technical spec, the gates, repos and issues, community intake, a working demo of the requirements tracker with the example project and reqTrail's own requirements, Obsidian as a viewer, the architecture, options, an effort estimate and a review list |

@@ -16,6 +16,13 @@ metric:                        # the outcome the value review measures after a r
   target: <value the feature aims for>
   direction: at_most           # at_most or at_least: which side of the target counts as reached
 estimate: <person-days>        # the time of people, in person-days, while agents write the files, code and tests
+planner_figures:               # only where the planner of concept/concept.html shows the project, as for req_trail
+  kind: code                   # code or setup
+  low: <person-days>           # the range around the estimate: low <= estimate <= high
+  high: <person-days>
+  agent_hours: <hours>         # how long the agents work on it, a whole number
+  needs_person: <what only a person can do, or Reviews only>
+  reuses: <what it builds on, or ->
 depends_on: []                 # the features that must be finished before this one starts
 target_release: "<release>"
 ---

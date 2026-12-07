@@ -26,14 +26,10 @@ per testable behaviour. The format lives in the templates and the schemas: fill
 3. **Write the feature file** from the template: the goal in one sentence, scope and non_scope, the request as origin
    (`#<issue>`), a metric with baseline, target and direction, the estimate in person-days of people's time while
    agents do the writing, code and tests, and depends_on as feature IDs that form no cycle (`req_req_trail_0183`).
-   The body follows the other feature files of the project: the work package, the number of requirements, then
-   background and risks.
+   The body follows the other feature files of the project: the work package, then background and risks.
 
-4. **Write the planner figures**, for the project `req_trail` only: one entry in the JSON block `planner_figures` of
-   `concept/concept.html`, with kind, low and high around the estimate, agent_hours, person and reuses
-   (`req_req_trail_0185`). `concept.html` belongs to no gate, so this entry breaks one gate per pull request
-   (`req_req_trail_0190`): tell the user, and keep it in the G1 pull request as a named exception until that conflict
-   is settled.
+4. **Write the planner figures**, for the project `req_trail` only: the key `planner_figures` of the feature file, with
+   kind, low and high around the estimate, agent_hours, needs_person and reuses (`req_req_trail_0185`).
 
 5. **Write the requirements**, one file per testable behaviour, numbered from the next `req_<project>_<nnnn>` that no
    file has ever held. Each one passes these rules:

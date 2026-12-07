@@ -7,7 +7,7 @@ version: 1
 priority: must
 type: functional
 category: ""
-depends_on: []
+depends_on: [req_req_trail_0186@1]
 reviews: []
 reviews_reason: "Text and settings in the repository; no personal data, credentials or permissions."
 source: "projects/req_trail/features/feature_req_trail_20.md"

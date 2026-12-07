@@ -12,12 +12,10 @@ behind the rules. The rules themselves are requirements in `projects/req_trail/r
 - **Make the wrong thing impossible** rather than detecting it later: fixed value lists over free text, generated files
   over hand-kept copies, one source of truth over two lists that must agree.
 - **Reuse before building.** Search for an established open-source library or standard before building a tool, parser,
-  format, check or pattern (`req_req_trail_0149`). Signs of an established library: a release in the last 12 months,
-  wide use, an organisation or more than one maintainer behind it, and a licence compatible with MIT; a library that
-  misses one needs a reason.
+  format, check or pattern; `req_req_trail_0149` names the signs of an established one.
 - **One home per kind of content.** Words go in `GLOSSARY.md`, rules in requirements, the why in the concept pages,
   and decisions as ADRs in `projects/<project>/adr/`, linked from the specs. A decision that holds for the
-  whole project is a constraint requirement whose spec links its ADR.
+  whole project is a constraint requirement whose spec links its ADR (`req_req_trail_0218`).
 
 ## From request to verified
 
@@ -62,12 +60,12 @@ feature, as in `concept/req_trail/concept_review` or `idea/recipe_box/feature_re
 
 ## Writing
 
-- **English only.**
-- **Generic content.** No real people, organisations, employers, internal systems or customers. Examples use the
-  made-up code repos `recipe_box` and `bike_rental` and handles such as `@owner1`. The one exception is reqTrail's own
-  project: `projects/req_trail/` names the real repo and the maintainers' GitHub handles, and later `roles.yml` and
-  `CODEOWNERS` do the same.
+- **English only** (`req_req_trail_0221`).
+- **Generic content** (`req_req_trail_0221`). No real people, organisations, employers, internal systems or customers.
+  Examples use the made-up code repos `recipe_box` and `bike_rental` and handles such as `@owner1`. The one exception is
+  reqTrail's own project: `projects/req_trail/` names the real repo and the maintainers' GitHub handles, and later
+  `roles.yml` and `CODEOWNERS` do the same.
 - **Prose stays prose.** Headings, sentences, gate names (G0 to G3), statuses and role names are written normally; lower
   snake case is for names (`req_req_trail_0002`).
 - **Handles.** GitHub user and organisation names cannot contain `_`, so example handles and organisations are one
-  lower-case word, with a number where needed: `@owner1`, `@lead2`, `yourorg`.
+  lower-case word, with a number where needed: `@owner1`, `@lead2`, `yourorg` (`req_req_trail_0221`).

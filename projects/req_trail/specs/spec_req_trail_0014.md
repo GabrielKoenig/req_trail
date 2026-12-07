@@ -12,7 +12,8 @@ validate reads the section Decisions of each spec in the pull request with the M
 section says None, or holds only list items of the form `[<adr id>](../adr/<adr id>.md): <title>`. Each ID must name an
 ADR of the spec's project on the branch, the link must point to its file, and the text after the link must equal the
 title of that ADR. A heading such as `### ADR 1` fails with the hint that a decision is written from `templates/adr.md`
-into the folder adr of the project.
+into the folder adr of the project. When the requirement that the spec covers has the type constraint, None fails too:
+a constraint is a decision for the whole project, and its ADR records it.
 
 ## Interfaces
 

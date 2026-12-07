@@ -1757,34 +1757,12 @@ Closes #31</pre>
 })();
 </script>
 
-<!-- Planner figures that the feature files do not hold, keyed by feature ID: the kind of work, the range of the
-     estimate, the agent hours, what needs a person and what a work package reuses, plus the milestones.
-     npm run check_concept_data compares them with the features of the project (req_req_trail_0185). -->
-<script type="application/json" id="planner_figures">
+<!-- The planner shows the features of one project as work packages, with the figures of their feature files
+     (req_req_trail_0185). Only the milestones belong to the plan rather than to one feature, so they stay here.
+     npm run check_concept_data checks that each milestone waits for features of the project. -->
+<script type="application/json" id="planner_milestones">
 {
 "project": "req_trail",
-"work_packages": {
-"feature_req_trail_01": {"kind":"setup","low":0.5,"high":1.25,"agent_hours":5,"person":"Reviews only","reuses":"Markdown with YAML front matter"},
-"feature_req_trail_02": {"kind":"setup","low":0.5,"high":1.25,"agent_hours":5,"person":"Try the forms from a second GitHub account","reuses":"Ticket structure of the issue template"},
-"feature_req_trail_03": {"kind":"code","low":1.5,"high":3.5,"agent_hours":24,"person":"Reviews only","reuses":"-"},
-"feature_req_trail_04": {"kind":"code","low":0.75,"high":1.5,"agent_hours":13,"person":"Reviews only","reuses":"Validator parser from WP3"},
-"feature_req_trail_05": {"kind":"code","low":0.75,"high":2.0,"agent_hours":13,"person":"Branch protection, rulesets and required checks; an approval from a second account","reuses":"CODEOWNERS and branch protection of GitHub"},
-"feature_req_trail_06": {"kind":"code","low":0.75,"high":2.0,"agent_hours":9,"person":"Pages settings; the manual checks in two browsers","reuses":"Styles and mock of this page"},
-"feature_req_trail_07": {"kind":"setup","low":0.25,"high":0.75,"agent_hours":3,"person":"Create the project board and its token","reuses":"GitHub Projects"},
-"feature_req_trail_08": {"kind":"code","low":0.5,"high":1.25,"agent_hours":5,"person":"A test code repo and its token","reuses":"An existing pipeline check"},
-"feature_req_trail_09": {"kind":"code","low":0.25,"high":0.5,"agent_hours":3,"person":"Reviews only","reuses":"Index from WP4, explorer from WP6"},
-"feature_req_trail_10": {"kind":"setup","low":0.5,"high":1.25,"agent_hours":3,"person":"The intake identity, the automation tool, the OAuth app approval and the forum spike","reuses":"Request form from WP2, an automation tool"},
-"feature_req_trail_11": {"kind":"code","low":0.25,"high":0.75,"agent_hours":4,"person":"Reviews only","reuses":"JUnit XML, run artifacts of GitHub Actions"},
-"feature_req_trail_12": {"kind":"code","low":0.25,"high":0.75,"agent_hours":4,"person":"Hold the first value review","reuses":"Release tags in Git, implements lines from WP8"},
-"feature_req_trail_13": {"kind":"code","low":0.25,"high":0.5,"agent_hours":3,"person":"Reviews only","reuses":"Index from WP4"},
-"feature_req_trail_14": {"kind":"setup","low":0.75,"high":2.0,"agent_hours":4,"person":"Take one change through all gates again and decide the findings","reuses":"The engine's own repo"},
-"feature_req_trail_15": {"kind":"setup","low":0.25,"high":0.75,"agent_hours":2,"person":"Follow the runbook as a new maintainer would","reuses":"Templates from WP1, the guide and the glossary from WP20"},
-"feature_req_trail_16": {"kind":"code","low":0.75,"high":1.5,"agent_hours":6,"person":"Real handles with consent in roles.yml; approvals from second accounts and the admin","reuses":"Index from WP4, review rules from WP5"},
-"feature_req_trail_17": {"kind":"setup","low":0.75,"high":2.0,"agent_hours":11,"person":"Create the engine and template repos and the organisation settings","reuses":"Reusable workflows from WP5 and WP8"},
-"feature_req_trail_18": {"kind":"code","low":0.5,"high":1.25,"agent_hours":7,"person":"Store the key of the AI review as a secret","reuses":"Validator from WP3, index from WP4"},
-"feature_req_trail_19": {"kind":"code","low":0.25,"high":0.75,"agent_hours":4,"person":"Edit a file from the explorer with a real account","reuses":"Explorer from WP6, forms from WP2"},
-"feature_req_trail_20": {"kind":"setup","low":0.75,"high":1.5,"agent_hours":10,"person":"Trust the folder, install the plugin and run each skill once","reuses":"Agent skills of the mattpocock marketplace, templates from WP1, validator from WP3"}
-},
 "milestones": [
 {"name":"M1 Checks run on every PR","after":["feature_req_trail_03","feature_req_trail_05"]},
 {"name":"M2 Explorer reads the real index","after":["feature_req_trail_06"]},
@@ -1796,20 +1774,20 @@ Closes #31</pre>
 <script id="planner">
 (function(){
   "use strict";
-  // Work packages are the features of the project named in planner_figures, read from their files through
-  // concept_data.js: title, scope, estimate and depends_on. They feed the table, the schedule, the KPIs and the
-  // verdict text; planner_figures adds only what the feature files do not hold (req_req_trail_0185).
-  var figures=JSON.parse(document.getElementById("planner_figures").textContent);
-  var conceptData=window.CONCEPT_DATA||{projects:[]},project=conceptData.projects.filter(function(p){return p.name===figures.project})[0];
+  // Work packages are the features of the project named in planner_milestones, read from their files through
+  // concept_data.js: title, scope, estimate, depends_on and planner_figures. They feed the table, the schedule, the
+  // KPIs and the verdict text (req_req_trail_0185).
+  var plan=JSON.parse(document.getElementById("planner_milestones").textContent);
+  var conceptData=window.CONCEPT_DATA||{projects:[]},project=conceptData.projects.filter(function(p){return p.name===plan.project})[0];
   var esc=window.conceptShared.escapeHtml,featureNumber=window.conceptShared.featureNumber;
   var E=function(id){return document.getElementById(id)};
   function wp(id){return"WP"+featureNumber(id)}
   var WP=(project?project.features:[]).map(function(f){
-    var g=figures.work_packages[f.id]||{},d=f.estimate||0;
-    return{id:wp(f.id),featureId:f.id,title:f.title,kind:g.kind||"code",low:g.low!=null?g.low:d,days:d,high:g.high!=null?g.high:d,agentHours:g.agent_hours||0,person:g.person||"-",needs:f.dependsOn.map(wp),scope:f.scope.join("; "),reuses:g.reuses||"-"};
+    var g=f.plannerFigures||{},d=f.estimate||0;
+    return{id:wp(f.id),featureId:f.id,title:f.title,kind:g.kind||"code",low:g.low!=null?g.low:d,days:d,high:g.high!=null?g.high:d,agentHours:g.agentHours||0,person:g.needsPerson||"-",needs:f.dependsOn.map(wp),scope:f.scope.join("; "),reuses:g.reuses||"-"};
   });
   if(!WP.length){
-    var none="The feature files in projects/"+figures.project+" are missing, so there is nothing to plan.";
+    var none="The feature files in projects/"+plan.project+" are missing, so there is nothing to plan.";
     E("k-days").textContent="-";E("k-weeks").textContent=none;E("k-agent").textContent="-";
     E("wpTable").innerHTML="<tbody><tr><td>"+esc(none)+"</td></tr></tbody>";E("gantt").textContent=none;
     return;
@@ -1825,7 +1803,7 @@ Closes #31</pre>
   }
   WP.forEach(function(w){stageOf(w,[]);w.span=Math.max(w.days,w.agentHours/8)});
   WP.sort(function(a,b){return a.stage-b.stage||featureNumber(a.featureId)-featureNumber(b.featureId)});
-  var MS=(figures.milestones||[]).map(function(m){return{name:m.name,after:m.after.map(wp).filter(function(id){return byId[id]})}});
+  var MS=(plan.milestones||[]).map(function(m){return{name:m.name,after:m.after.map(wp).filter(function(id){return byId[id]})}});
   function sum(f){return WP.reduce(function(a,w){return a+f(w)},0)}
   function schedule(n){
     var free=[],i,out={};for(i=0;i<n;i++)free.push(0);

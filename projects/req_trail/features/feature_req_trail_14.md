@@ -21,6 +21,13 @@ metric:
   target: 80
   direction: at_least
 estimate: 1.25
+planner_figures:
+  kind: setup
+  low: 0.75
+  high: 2
+  agent_hours: 4
+  needs_person: Take one change through all gates again and decide the findings
+  reuses: The engine's own repo
 depends_on:
   - feature_req_trail_06
   - feature_req_trail_07
@@ -37,5 +44,4 @@ depends_on:
 target_release: "1.0"
 ---
 
-Built in work package 14. It holds 9 requirements. The baseline is an estimate; the value review after
-the release measures it.
+Built in work package 14. The baseline is an estimate; the value review after the release measures it.

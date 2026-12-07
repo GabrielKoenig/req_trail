@@ -18,19 +18,17 @@ covers: req_<project>_<nnnn>@1   # the one requirement it builds, pinned to the 
 
 ## Decisions
 
-<The ADRs this spec follows, each a link followed by its title, or None. An ADR records a decision that is hard to
-reverse, would surprise a reader without context and came from a real trade-off; write it from templates/adr.md
-into projects/<project>/adr/. The spec of a constraint always links one. A smaller choice belongs in the
-architecture above.>
+<The ADRs this spec follows, each a link followed by its title, or None; the spec of a constraint links at least one
+(req_req_trail_0218). An ADR records a decision as GLOSSARY.md defines it; write it from templates/adr.md into
+projects/<project>/adr/. A smaller choice belongs in the architecture above.>
 
 - [adr_<project>_<nnnn>](../adr/adr_<project>_<nnnn>.md): <the title of the ADR>
 
 ## Libraries considered
 
 <For every part this spec builds: the established open-source libraries or standards that could do the job, and why
-one is used or none fits. Signs of an established library: a release in the last 12 months, wide use, an organisation
-or more than one maintainer behind it, and a licence compatible with the code repo's. If nothing fits, say what was
-searched.>
+one is used or none fits; req_req_trail_0149 names the signs of an established library. If nothing fits, say what
+was searched.>
 
 | Part | Library | Release, licence, use | Decision |
 |---|---|---|---|

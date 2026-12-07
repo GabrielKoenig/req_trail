@@ -22,9 +22,15 @@ metric:
   target: 10
   direction: at_most
 estimate: 0.75
+planner_figures:
+  kind: setup
+  low: 0.5
+  high: 1.25
+  agent_hours: 5
+  needs_person: Reviews only
+  reuses: Markdown with YAML front matter
 depends_on: []
 target_release: "1.0"
 ---
 
-Built in work package 1. It holds 11 requirements. The baseline is an estimate; the value review after
-the release measures it.
+Built in work package 1. The baseline is an estimate; the value review after the release measures it.

@@ -9,10 +9,10 @@ covers: req_req_trail_0203@1
 ## Architecture
 
 `.claude/skills/req-trail-acceptance/SKILL.md` is a skill that the maintainer starts by name. Its six steps check that
-the requirement is ready, check who opens the pull request (`req_req_trail_0109`), collect the evidence per criterion
-as a CI run or a test record, write the acceptance record, run the checks, and open the G3 pull request with a review
-requested from the gatekeeper. The evidence is stored in the record itself (`req_req_trail_0112`), since links to CI
-runs expire.
+the requirement is ready, check who opens the pull request (`req_req_trail_0109`), collect the evidence as one CI run or
+test record per kind of check, each naming the criteria it covers, write the acceptance record, run the checks, and open
+the G3 pull request with a review requested from the gatekeeper. The evidence is stored in the record itself
+(`req_req_trail_0112`), since links to CI runs expire.
 
 ## Interfaces
 

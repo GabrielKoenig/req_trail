@@ -18,7 +18,7 @@ http and https links through; any other link is printed as text. It reads the sc
 
 ## Decisions
 
-None.
+None
 
 ## Libraries considered
 

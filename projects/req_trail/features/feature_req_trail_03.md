@@ -22,11 +22,17 @@ metric:
   target: 0
   direction: at_most
 estimate: 2.25
+planner_figures:
+  kind: code
+  low: 1.5
+  high: 3.5
+  agent_hours: 24
+  needs_person: Reviews only
+  reuses: "-"
 depends_on:
   - feature_req_trail_01
   - feature_req_trail_02
 target_release: "1.0"
 ---
 
-Built in work package 3. It holds 50 requirements. The baseline is an estimate; the value review after
-the release measures it.
+Built in work package 3. The baseline is an estimate; the value review after the release measures it.

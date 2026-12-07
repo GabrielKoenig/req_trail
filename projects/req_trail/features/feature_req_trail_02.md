@@ -21,10 +21,16 @@ metric:
   target: 90
   direction: at_least
 estimate: 0.75
+planner_figures:
+  kind: setup
+  low: 0.5
+  high: 1.25
+  agent_hours: 5
+  needs_person: Try the forms from a second GitHub account
+  reuses: Ticket structure of the issue template
 depends_on:
   - feature_req_trail_01
 target_release: "1.0"
 ---
 
-Built in work package 2. It holds 10 requirements. The baseline is an estimate; the value review after
-the release measures it.
+Built in work package 2. The baseline is an estimate; the value review after the release measures it.

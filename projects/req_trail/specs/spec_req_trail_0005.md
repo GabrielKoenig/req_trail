@@ -15,13 +15,13 @@ instead of listing the fields, so the schemas stay the one list of fields (`req_
 
 ## Interfaces
 
-It reads the request issue as `docs/agents/issue_tracker.md` says, writes `features/`, `requirements/` and, for
-`req_trail`, the planner figures, and runs `npm run concept_data` and `npm run check_concept_data`.
+It reads the request issue as `docs/agents/issue_tracker.md` says, writes `features/`, with the planner figures for
+`req_trail`, and `requirements/`, and runs `npm run concept_data` and `npm run check_concept_data`.
 
 ## Decisions
 
 - [adr_req_trail_0005](../adr/adr_req_trail_0005.md): The reqTrail skills start only by name
-- [adr_req_trail_0006](../adr/adr_req_trail_0006.md): Planner figures travel in the G1 pull request
+- [adr_req_trail_0006](../adr/adr_req_trail_0006.md): Planner figures in the feature file
 - [adr_req_trail_0008](../adr/adr_req_trail_0008.md): Agents never approve a gate
 
 ## Libraries considered

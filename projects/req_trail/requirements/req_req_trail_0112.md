@@ -19,4 +19,5 @@ rationale: >
 acceptance:
   - "Unit: the acceptance schema fails a record without a commit."
   - "Unit: the acceptance schema fails a record without test counts or manual checks."
+  - "Unit: a record whose evidence entries leave out an acceptance criterion of its requirement fails."
 ---

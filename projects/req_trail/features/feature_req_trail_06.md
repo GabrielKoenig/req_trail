@@ -22,10 +22,16 @@ metric:
   target: 1
   direction: at_most
 estimate: 1.25
+planner_figures:
+  kind: code
+  low: 0.75
+  high: 2
+  agent_hours: 9
+  needs_person: Pages settings; the manual checks in two browsers
+  reuses: Styles and mock of this page
 depends_on:
   - feature_req_trail_04
 target_release: "1.0"
 ---
 
-Built in work package 6. It holds 16 requirements. The baseline is an estimate; the value review after
-the release measures it.
+Built in work package 6. The baseline is an estimate; the value review after the release measures it.

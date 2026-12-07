@@ -20,7 +20,7 @@ origin/main`.
 
 ## Decisions
 
-None.
+None
 
 ## Libraries considered
 

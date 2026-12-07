@@ -10,7 +10,8 @@ concept pages; decisions are ADRs in `projects/<project>/adr/`. A new rule becom
 ## Read first
 
 - **Before naming anything** (a file, folder, ID, key, label, branch or example): read `req_req_trail_0002`,
-  `req_req_trail_0008`, `req_req_trail_0150`, `req_req_trail_0151` and `req_req_trail_0176`.
+  `req_req_trail_0008`, `req_req_trail_0150`, `req_req_trail_0151`, `req_req_trail_0176`, `req_req_trail_0213` and
+  `req_req_trail_0221`.
 - **Before building a tool, parser, format or check**: read `req_req_trail_0149`, and record the search in the
   section Libraries considered of the spec.
 - **Before writing a feature, requirement, feature concept, spec or ADR**: start from its template in `templates/`,
@@ -26,8 +27,9 @@ concept pages; decisions are ADRs in `projects/<project>/adr/`. A new rule becom
 
 ## Tool exceptions
 
-Every name outside code is lower snake case (`req_req_trail_0002`), except where a tool forces another spelling. The
-name then keeps exactly the spelling the tool needs:
+Every name outside code is lower snake case: files, folders, labels and npm scripts (`req_req_trail_0002`), IDs
+(`req_req_trail_0008`), branches (`req_req_trail_0150`) and the keys and values of the schemas (`req_req_trail_0213`).
+Where a tool forces another spelling, the name keeps exactly the spelling the tool needs:
 
 - `CLAUDE.md`, `.claude/` and the keys of `.claude/settings.json` (Claude Code)
 - `SKILL.md` and the skill folders `req-trail-requirements`, `req-trail-spec` and `req-trail-acceptance` in

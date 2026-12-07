@@ -18,11 +18,17 @@ metric:
   target: 5
   direction: at_most
 estimate: 0.5
+planner_figures:
+  kind: code
+  low: 0.25
+  high: 0.75
+  agent_hours: 4
+  needs_person: Hold the first value review
+  reuses: Release tags in Git, implements lines from WP8
 depends_on:
   - feature_req_trail_06
   - feature_req_trail_11
 target_release: "1.0"
 ---
 
-Built in work package 12. It holds 5 requirements. The baseline is an estimate; the value review after
-the release measures it.
+Built in work package 12. The baseline is an estimate; the value review after the release measures it.

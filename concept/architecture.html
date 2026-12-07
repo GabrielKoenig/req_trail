@@ -192,7 +192,7 @@
       <div class="card"><h3>Formats</h3><ul>
         <li>Every project names its <code>format_version</code>; released formats are frozen by checksum.</li>
         <li>The schemas are the single source of fields and values; <code>GLOSSARY.md</code> explains the words.</li>
-        <li>A project folder holds one folder per kind of file: features, concepts, requirements, specs and acceptance records.</li>
+        <li>A project folder holds one folder per kind of file: features, concepts, requirements, specs, ADRs and acceptance records.</li>
       </ul></div>
       <div class="card"><h3>Security</h3><ul>
         <li>Workflows get the least permissions they need; a private code repo is read with a read-only token.</li>
@@ -212,7 +212,7 @@
   <section id="decisions">
     <div class="eyebrow">9 &middot; Architecture decisions</div>
     <h2>What was decided, and what was rejected</h2>
-    <p class="sub">This table is moving into the ADRs: each decision becomes an ADR of its own in <code>projects/req_trail/adr/</code>, the rows are then generated from the ADRs that no later ADR supersedes, and a decision is recorded only there (<code>req_req_trail_0207</code>).</p>
+    <p class="sub">This table is moving into the ADRs: each decision becomes an ADR of its own in <code>projects/req_trail/adr/</code>, the rows are then generated from the ADRs that no later ADR supersedes, and a decision is recorded only there (<code>req_req_trail_0207</code>). A decision that already has its ADR, such as the agent skills of the plugin or one home per kind of content, has left the table.</p>
     <div class="tw"><table class="mt">
       <thead><tr><th>Decision</th><th>Rejected</th><th>Why</th><th>Where</th></tr></thead>
       <tbody>
@@ -228,8 +228,6 @@
         <tr><td>One gate and one feature per pull request, read from <code>gates.yml</code></td><td>pull requests that mix gates; a list of paths in every tool</td><td>Each open pull request maps to one gate and is reviewed in the context of one work package; one file that every tool reads cannot disagree with itself</td><td><code>req_req_trail_0189</code>, <code>req_req_trail_0190</code></td></tr>
         <tr><td>Code names in each language's style</td><td>snake case inside code</td><td>Code reads like its libraries, and the usual linters check it without our own rules</td><td><code>req_req_trail_0151</code></td></tr>
         <tr><td>This page follows arc42, diagrams follow C4</td><td>a structure of our own</td><td>Reuse before building; reviewers know both</td><td><code>req_req_trail_0211</code></td></tr>
-        <tr><td>Agent skills of the plugin <code>mattpocock-skills</code>, pinned in <code>.claude/settings.json</code>, plus three reqTrail skills that fill the templates</td><td>github/spec-kit, BMAD-METHOD and other agent processes with files of their own; the plugin's copy in the official directory; no pin</td><td>reqTrail keeps the process and the files; a skill helps inside one gate step, and a new version arrives by pull request</td><td><code>req_req_trail_0198</code>, <code>req_req_trail_0201</code></td></tr>
-        <tr><td>Each kind of content has one home: words in <code>GLOSSARY.md</code>, rules in requirements, the why in the concept pages, decisions in ADRs in <code>projects/&lt;project&gt;/adr/</code></td><td><code>conventions.md</code> beside the requirements; decisions inside the specs or in <code>docs/adr/</code>; the term table of section 12</td><td>Two places for one meaning drift apart; a check can only enforce a rule that has one home</td><td><code>req_req_trail_0200</code>, <code>req_req_trail_0206</code>, <code>req_req_trail_0207</code></td></tr>
       </tbody>
     </table></div>
   </section>

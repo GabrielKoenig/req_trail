@@ -2,7 +2,7 @@
 // so the pages show the files as they are and never a copy kept by hand. It also writes the table of the section
 // requirements_to_specs in each feature concept, projects/<project>/concepts/<feature id>.html (req_req_trail_0179).
 // Both commands stop when the order of the features breaks its rules (req_req_trail_0183, req_req_trail_0184), or
-// when the planner figures on concept.html do not fit the features of their project (req_req_trail_0185).
+// when the planner figures of the features or the milestones on concept.html do not fit (req_req_trail_0185).
 //
 //   npm run concept_data         writes concept/concept_data.js and the tables
 //   npm run check_concept_data   fails when concept/concept_data.js or a table differs from the files
@@ -25,6 +25,9 @@ const outputFile = path.join(__dirname, "concept_data.js");
 const conceptPage = path.join(__dirname, "concept.html");
 const plannerKinds = ["code", "setup"];
 
+// A file that breaks a rule. main prints its message, which names the file and the rule, without a stack trace.
+class FileError extends Error {}
+
 function readText(file) {
   return fs.readFileSync(file, "utf8").replace(/\r\n/g, "\n");
 }
@@ -36,7 +39,7 @@ function relative(file) {
 // A Markdown file is front matter between two --- lines, then a body.
 function readMarkdown(file) {
   const match = /^---\n([\s\S]*?)\n---\n?([\s\S]*)$/.exec(readText(file));
-  if (!match) throw new Error(relative(file) + ": no front matter between two --- lines");
+  if (!match) throw new FileError(relative(file) + ": no front matter between two --- lines");
   return { fields: YAML.parse(match[1]) || {}, body: match[2] };
 }
 
@@ -62,30 +65,74 @@ function trimmed(value) {
   return value === undefined || value === null ? "" : String(value).trim();
 }
 
+// The planner figures of a feature: what the planner on concept.html shows beside the estimate (req_req_trail_0185).
+// Returns one message per problem.
+function figureProblems(figures, estimate) {
+  const known = ["kind", "low", "high", "agent_hours", "needs_person", "reuses"];
+  const problems = [];
+  const unknown = Object.keys(figures).filter((key) => !known.includes(key));
+  if (unknown.length) problems.push("unknown keys: " + unknown.join(", "));
+  if (!plannerKinds.includes(figures.kind)) problems.push("kind must be code or setup");
+  if (!(typeof figures.low === "number" && typeof figures.high === "number" && figures.low <= estimate &&
+    estimate <= figures.high)) {
+    problems.push("low and high must enclose the estimate " + estimate);
+  }
+  if (!(Number.isInteger(figures.agent_hours) && figures.agent_hours > 0)) {
+    problems.push("agent_hours must be a whole number of hours above 0");
+  }
+  if (typeof figures.needs_person !== "string" || !figures.needs_person.trim()) {
+    problems.push("needs_person must say what needs a person, or Reviews only");
+  }
+  if (typeof figures.reuses !== "string" || !figures.reuses.trim()) problems.push("reuses is empty");
+  return problems;
+}
+
 function readFeature(file, folder) {
   const { fields } = readMarkdown(file);
   const metric = fields.metric || {};
   const concept = path.join(folder, "concepts", fields.id + ".html");
   const dependsOn = fields.depends_on;
   if (!Array.isArray(dependsOn) || !dependsOn.every((id) => typeof id === "string")) {
-    throw new Error(relative(file) + ": depends_on must be a list of feature IDs, [] when the feature needs none " +
+    throw new FileError(relative(file) + ": depends_on must be a list of feature IDs, [] when the feature needs none " +
       "(req_req_trail_0183)");
+  }
+  const scope = fields.scope || [];
+  if (!scope.every((item) => typeof item === "string")) {
+    throw new FileError(relative(file) + ": every scope item must be text; quote an item that holds a colon.");
+  }
+  const figures = fields.planner_figures;
+  if (figures !== undefined) {
+    const problems = figures && typeof figures === "object" ? figureProblems(figures, fields.estimate) :
+      ["it must be a mapping"];
+    if (problems.length) {
+      throw new FileError(relative(file) + ": planner_figures: " + problems.join("; ") + " (req_req_trail_0185)");
+    }
   }
   return {
     id: fields.id,
     concept: fs.existsSync(concept) ? relative(concept) : null,
     title: trimmed(fields.title),
-    scope: fields.scope || [],
+    scope,
     nonScope: fields.non_scope || [],
     metric: { name: trimmed(metric.name), unit: trimmed(metric.unit), baseline: metric.baseline ?? null,
       target: metric.target ?? null, direction: trimmed(metric.direction) },
     estimate: fields.estimate ?? null,
+    plannerFigures: figures ? { kind: figures.kind, low: figures.low, high: figures.high,
+      agentHours: figures.agent_hours, needsPerson: trimmed(figures.needs_person), reuses: trimmed(figures.reuses) } :
+      null,
     dependsOn,
     targetRelease: trimmed(fields.target_release),
   };
 }
 
-function readRequirement(file) {
+// The spec that names a requirement in covers, pinned to the version it was written for. A requirement holds no link
+// to its spec (adr_req_trail_0007).
+function specOf(specs, requirementId) {
+  const spec = specs.find((s) => s.covers && s.covers.id === requirementId);
+  return spec ? { id: spec.id, version: spec.covers.version } : null;
+}
+
+function readRequirement(file, specs) {
   const { fields, body } = readMarkdown(file);
   return {
     id: fields.id,
@@ -103,7 +150,7 @@ function readRequirement(file) {
     statement: trimmed(fields.statement),
     rationale: trimmed(fields.rationale),
     acceptance: (fields.acceptance || []).map(shared.parseCriterion),
-    spec: null, // filled from the covers of the specs in readProject (adr_req_trail_0007)
+    spec: specOf(specs, fields.id),
     manualTest: section(body, "Manual test"),
   };
 }
@@ -124,13 +171,8 @@ function readSpec(file) {
 // and metrics.yml.
 function readProject(folder) {
   const project = YAML.parse(readText(path.join(folder, "project.yml"))) || {};
-  const requirements = listFiles(path.join(folder, "requirements"), ".md").map(readRequirement);
   const specs = listFiles(path.join(folder, "specs"), ".md").map(readSpec);
-  // A requirement holds no link to its spec: the spec names it in covers, pinned to the version it was written for.
-  requirements.forEach((r) => {
-    const spec = specs.find((s) => s.covers && s.covers.id === r.id);
-    r.spec = spec ? { id: spec.id, version: spec.covers.version } : null;
-  });
+  const requirements = listFiles(path.join(folder, "requirements"), ".md").map((file) => readRequirement(file, specs));
   return {
     name: project.name,
     features: listFiles(path.join(folder, "features"), ".md").map((file) => readFeature(file, folder)),
@@ -179,59 +221,29 @@ function orderProblems(project) {
   return problems;
 }
 
-// The figures of the planner on concept.html that the feature files do not hold, keyed by feature ID: the kind of
-// work, the range of the estimate, the agent hours, what needs a person and what a work package reuses. They must
-// fit the features of their project; on a copy of the repository without that project there is nothing to compare
-// (req_req_trail_0181, req_req_trail_0185). Returns one message per problem.
+// The planner on concept.html shows the features of the project that planner_milestones names. Each of them needs its
+// planner figures, which readFeature checks, and each milestone waits for features of that project. On a copy of the
+// repository without that project there is nothing to compare (req_req_trail_0181, req_req_trail_0185). Returns one
+// message per problem.
 function plannerProblems(projects) {
-  const where = "concept/concept.html, planner_figures: ";
-  const block = /<script type="application\/json" id="planner_figures">([\s\S]*?)<\/script>/;
+  const where = "concept/concept.html, planner_milestones: ";
+  const block = /<script type="application\/json" id="planner_milestones">([\s\S]*?)<\/script>/;
   const match = block.exec(readText(conceptPage));
   if (!match) return [where + "the script block is missing."];
-  let figures;
+  let plan;
   try {
-    figures = JSON.parse(match[1]);
+    plan = JSON.parse(match[1]);
   } catch (error) {
     return [where + "not valid JSON: " + error.message];
   }
-  if (typeof figures.project !== "string") return [where + "project must name the project that the planner shows."];
-  const project = projects.find((candidate) => candidate.name === figures.project);
+  if (typeof plan.project !== "string") return [where + "project must name the project that the planner shows."];
+  const project = projects.find((candidate) => candidate.name === plan.project);
   if (!project) return [];
-  const packages = figures.work_packages || {};
   const ids = project.features.map((feature) => feature.id);
-  const problems = [];
-  Object.keys(packages).filter((id) => !ids.includes(id)).forEach((id) => {
-    problems.push(where + id + " is not a feature of " + project.name + ".");
-  });
-  for (const feature of project.features) {
-    const entry = packages[feature.id];
-    if (!entry) {
-      problems.push(where + "no figures for " + feature.id + ".");
-      continue;
-    }
-    const known = ["kind", "low", "high", "agent_hours", "person", "reuses"];
-    const unknown = Object.keys(entry).filter((key) => !known.includes(key));
-    if (unknown.length) problems.push(where + feature.id + " has unknown keys: " + unknown.join(", ") + ".");
-    if (!plannerKinds.includes(entry.kind)) problems.push(where + feature.id + ": kind must be code or setup.");
-    if (!(typeof entry.low === "number" && typeof entry.high === "number" && entry.low <= feature.estimate &&
-      feature.estimate <= entry.high)) {
-      problems.push(where + feature.id + ": low and high must enclose the estimate " + feature.estimate + ".");
-    }
-    if (!(Number.isInteger(entry.agent_hours) && entry.agent_hours > 0)) {
-      problems.push(where + feature.id + ": agent_hours must be a whole number of hours above 0.");
-    }
-    if (typeof entry.person !== "string" || !entry.person.trim()) {
-      problems.push(where + feature.id + ": person must say what needs a person, or Reviews only.");
-    }
-    if (typeof entry.reuses !== "string" || !entry.reuses.trim()) {
-      problems.push(where + feature.id + ": reuses is empty.");
-    }
-    if (!feature.scope.every((item) => typeof item === "string")) {
-      problems.push("projects/" + project.name + "/features/" + feature.id + ".md: every scope item must be text; " +
-        "quote an item that holds a colon.");
-    }
-  }
-  for (const milestone of figures.milestones || []) {
+  const problems = project.features.filter((feature) => !feature.plannerFigures).map((feature) =>
+    "projects/" + project.name + "/features/" + feature.id + ".md: planner_figures is missing; the planner on " +
+    "concept/concept.html shows every feature of " + project.name + " (req_req_trail_0185).");
+  for (const milestone of plan.milestones || []) {
     (milestone.after || []).filter((id) => !ids.includes(id)).forEach((id) => {
       problems.push(where + "the milestone " + milestone.name + " waits for " + id + ", which is not a feature.");
     });
@@ -324,8 +336,8 @@ function conceptPages(projects) {
       const start = current.indexOf(generatedStart);
       const end = current.indexOf(generatedEnd);
       if (start < 0 || end < start) {
-        throw new Error(feature.concept + ": the section requirements_to_specs needs the comments " + generatedStart +
-          " and " + generatedEnd);
+        throw new FileError(feature.concept + ": the section requirements_to_specs needs the comments " +
+          generatedStart + " and " + generatedEnd);
       }
       const updated = current.slice(0, start) + requirementsToSpecs(project, feature.id) +
         current.slice(end + generatedEnd.length);
@@ -357,7 +369,14 @@ function build() {
 }
 
 function main() {
-  const result = build();
+  let result;
+  try {
+    result = build();
+  } catch (error) {
+    if (!(error instanceof FileError)) throw error;
+    console.error(error.message);
+    process.exit(1);
+  }
   if (result.problems.length) {
     result.problems.forEach((problem) => console.error(problem));
     process.exit(1);

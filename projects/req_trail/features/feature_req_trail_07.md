@@ -17,10 +17,16 @@ metric:
   target: 1
   direction: at_most
 estimate: 0.5
+planner_figures:
+  kind: setup
+  low: 0.25
+  high: 0.75
+  agent_hours: 3
+  needs_person: Create the project board and its token
+  reuses: GitHub Projects
 depends_on:
   - feature_req_trail_02
 target_release: "1.0"
 ---
 
-Built in work package 7. It holds 3 requirements. The baseline is an estimate; the value review after
-the release measures it.
+Built in work package 7. The baseline is an estimate; the value review after the release measures it.

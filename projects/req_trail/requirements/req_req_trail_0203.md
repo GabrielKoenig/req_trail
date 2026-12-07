@@ -17,6 +17,6 @@ statement: >
 rationale: >
   A person decides G3, so the agent prepares the evidence and stops at the pull request.
 acceptance:
-  - "Static: .claude/skills/req-trail-acceptance/SKILL.md links templates/acceptance.md and contains no gh pr review command."
+  - "Static: .claude/skills/req-trail-acceptance/SKILL.md links templates/acceptance.md, sets disable-model-invocation: true and contains no gh pr review command."
   - "Integration: on a test repo, an agent run with the skill opens a pull request with the record, and that pull request has no review by the account that opened it."
 ---

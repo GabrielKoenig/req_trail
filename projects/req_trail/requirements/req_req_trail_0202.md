@@ -17,6 +17,6 @@ statement: >
 rationale: >
   Seams decided once on the concept page let every spec of the feature plan its tests against the same boundaries.
 acceptance:
-  - "Static: .claude/skills/req-trail-spec/SKILL.md links templates/feature_concept.html, templates/spec.md and templates/adr.md."
+  - "Static: .claude/skills/req-trail-spec/SKILL.md links templates/feature_concept.html, templates/spec.md and templates/adr.md, and sets disable-model-invocation: true."
   - "Integration: on a copy of the repository, an agent run with the skill on a made-up feature of recipe_box writes a concept page whose section tests names the seams, and specs that validate passes."
 ---

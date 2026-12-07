@@ -18,6 +18,6 @@ rationale: >
   Files written from the templates pass validate the first time, so the G1 review is about content and not about
   format.
 acceptance:
-  - "Static: .claude/skills/req-trail-requirements/SKILL.md links templates/feature.md and templates/requirement.md."
+  - "Static: .claude/skills/req-trail-requirements/SKILL.md links templates/feature.md and templates/requirement.md, and sets disable-model-invocation: true."
   - "Integration: on a copy of the repository, an agent run with the skill on a made-up request of recipe_box writes files that validate and npm run check_concept_data pass."
 ---

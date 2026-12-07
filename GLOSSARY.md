@@ -41,10 +41,10 @@ The one sentence that says why a requirement exists.
 _Rules_: `req_req_trail_0010`, `req_req_trail_0033`
 
 **Constraint**:
-A requirement that limits how the system may be built, such as a language or a platform. A decision that holds for the
-whole project is a constraint, and the spec that covers it links the ADR that records the decision.
+A requirement that limits how the system may be built, such as a language, a platform or another decision that holds
+for the whole project.
 _Avoid_: principle, policy
-_Rules_: `req_req_trail_0207`
+_Rules_: `req_req_trail_0218`
 
 **Acceptance criterion**:
 One check of a requirement that can be done on its own, starting with its test kind.
@@ -61,14 +61,12 @@ _Avoid_: design doc, technical specification, plan
 _Rules_: `req_req_trail_0178`, `req_req_trail_0149`, `req_req_trail_0218`
 
 **Decision**:
-A choice that is hard to reverse, surprising without context and the result of a real trade-off, recorded in an ADR.
-A smaller choice is part of the architecture of its spec.
+A choice that is hard to reverse, surprising without context and the result of a real trade-off, which an ADR records.
 _Rules_: `req_req_trail_0206`, `req_req_trail_0207`
 
 **ADR**:
 An architecture decision record: one file in the folder `adr/` of a project with one decision, its context, what
-was rejected and its consequences. Once on `main` it never changes, and a later ADR that names it under `supersedes`
-replaces it.
+was rejected and its consequences.
 _Avoid_: decision file, decision log
 _Rules_: `req_req_trail_0217`, `req_req_trail_0218`, `req_req_trail_0219`, `req_req_trail_0220`
 
@@ -195,7 +193,7 @@ _Rules_: `req_req_trail_0163`
 ### Versions and links
 
 **Version**:
-A whole number on a requirement or spec that stays 1 until its gate and then rises with each substantive change.
+The whole number on a requirement or spec that counts its substantive changes since its gate.
 _Avoid_: revision
 _Rules_: `req_req_trail_0155`, `req_req_trail_0175`
 
@@ -229,8 +227,8 @@ _Avoid_: dashboard, portal
 _Rules_: `req_req_trail_0061`, `req_req_trail_0062`
 
 **Planner figures**:
-The block on the concept page with what the feature files do not hold: the range, the agent hours, what needs a
-person, the kind of work and what is reused.
+The figures of a work package that the planner on the concept page shows beside its estimate: the kind of work, the
+range, the agent hours, what needs a person and what is reused. They are the key `planner_figures` of its feature file.
 _Rules_: `req_req_trail_0185`
 
 **Agent skill**:
