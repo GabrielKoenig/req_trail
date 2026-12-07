@@ -40,6 +40,15 @@ next number that no file has ever held; validate fails a pull request that adds 
 A merged ADR stays as it is. When a decision changes, write a new ADR that names the old one under `supersedes`
 (`req_req_trail_0219`); the index then shows the old one as superseded (`req_req_trail_0220`).
 
+Where the ADR format of the plugin's domain-modeling skill says otherwise, this repo's form holds:
+
+| The plugin's ADR format | In this repo |
+|---|---|
+| `docs/adr/0001-slug.md` | `projects/<project>/adr/adr_<project>_0001.md` |
+| an optional status line: proposed, accepted, superseded by ADR-NNNN | no status line; the index derives the status from Git (`req_req_trail_0220`), and validate fails any other key (`req_req_trail_0217`) |
+| mark the old ADR as superseded by the new one | the new ADR names the old one under `supersedes`, and the old file stays unchanged (`req_req_trail_0219`) |
+| read the ADRs in the area you are touching | read the ADRs that the section Decisions of the specs you touch links |
+
 ## Flag conflicts
 
 If your output contradicts a requirement or a recorded decision, say so and name its ID, instead of silently
