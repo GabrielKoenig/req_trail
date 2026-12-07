@@ -18,6 +18,4 @@ rationale: >
   Project repos that call the engine's workflows get every fix from one place instead of from copies.
 acceptance:
   - "Integration: the test project repo runs all three through uses: lines that end in @v1."
-links:
-  spec: null
 ---

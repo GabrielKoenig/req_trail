@@ -18,6 +18,4 @@ rationale: >
 acceptance:
   - "Static: contributing.md has a table with the rows G0, G1, G2, Build and G3, and each row names at least one skill."
   - "Static: every skill that the table names is a folder under .claude/skills/ or a skill of a plugin that .claude/settings.json enables."
-links:
-  spec: null
 ---

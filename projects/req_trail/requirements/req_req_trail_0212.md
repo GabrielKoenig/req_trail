@@ -20,6 +20,4 @@ rationale: >
 acceptance:
   - "Unit: requirements/req_recipe_box_0001.md passes, while features/req_recipe_box_0001.md and requirements/feature_recipe_box_01/req_recipe_box_0001.md fail."
   - "Unit: a file notes.md at the top of the project folder fails."
-links:
-  spec: null
 ---

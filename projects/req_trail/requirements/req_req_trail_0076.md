@@ -17,6 +17,4 @@ rationale: >
   Building against a requirement that has not passed G1 risks work on something that may still change.
 acceptance:
   - "Unit: a requirement In review gives a warning, and the check still passes."
-links:
-  spec: null
 ---

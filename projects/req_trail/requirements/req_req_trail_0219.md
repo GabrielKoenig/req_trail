@@ -21,8 +21,6 @@ acceptance:
   - "Unit: a pull request that deletes adr_recipe_box_0001 fails."
   - "Unit: the same edit with the label editorial passes."
   - "Unit: a pull request that adds adr_recipe_box_0002 with supersedes: [adr_recipe_box_0001] passes."
-links:
-  spec: null
 ---
 
 As for requirements and specs (req_req_trail_0155), an editorial change such as a typo keeps the meaning, and the label

@@ -17,8 +17,6 @@ rationale: >
   A finding that is only noted gets lost, while a fix or a request issue can be tracked.
 acceptance:
   - "Manual: every finding in the pilot's tracking issue links a merged pull request or a request issue."
-links:
-  spec: null
 ---
 
 ## Manual test

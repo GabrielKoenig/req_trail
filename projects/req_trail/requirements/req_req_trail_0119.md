@@ -17,6 +17,4 @@ rationale: >
   A short caller workflow is easy to review and holds no logic that could drift from the engine.
 acceptance:
   - "Static: every workflow file in the project template has 15 lines or fewer."
-links:
-  spec: null
 ---

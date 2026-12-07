@@ -24,8 +24,6 @@ acceptance:
   - "Unit: a pull request that changes the statement of a requirement that has not passed G1 and keeps version 1 passes without the label editorial."
   - "Unit: a pull request that changes the text of spec_recipe_box_0002 and keeps version 2 fails and names the file."
   - "Unit: a pull request that changes the text of a spec that has not passed G2 and keeps version 1 passes without the label editorial."
-links:
-  spec: null
 ---
 
 The label `editorial` joins `labels.yml` when work package 2 creates it. The reviewer at G1 or G2 checks that a

@@ -18,8 +18,6 @@ rationale: >
 acceptance:
   - "Unit: a request body with a yes to a privacy question gets the label review_privacy."
   - "Unit: a request body with six no answers gets neither label."
-links:
-  spec: null
 ---
 
 The labels are named review_privacy and review_security, as in labels.yml.

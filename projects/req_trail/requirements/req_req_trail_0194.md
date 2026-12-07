@@ -20,8 +20,6 @@ rationale: >
 acceptance:
   - "Integration: on the test repo, a pull request that adds a workflow using pull_request_target cannot be merged."
   - "Static: the repo has no zizmor configuration that turns off a rule and no zizmor ignore comment."
-links:
-  spec: null
 ---
 
 Reuse before building: zizmor is an open-source security linter for GitHub Actions. The spec of work package 5 records

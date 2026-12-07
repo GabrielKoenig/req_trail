@@ -22,8 +22,6 @@ acceptance:
   - "Unit: a merged code pull request with implements: req_recipe_box_0003@1 is suspect once req_recipe_box_0003 is at version 2."
   - "Unit: a requirement whose depends_on pins req_recipe_box_0003@1 is suspect once req_recipe_box_0003 is at version 2."
   - "Unit: spec_recipe_box_0001, which links adr_recipe_box_0001, is suspect once adr_recipe_box_0002 supersedes it, and linking adr_recipe_box_0002 instead clears the mark."
-links:
-  spec: null
 ---
 
 Code pull requests become suspect, not tests: a test carries no version, while a code pull request pins one in its

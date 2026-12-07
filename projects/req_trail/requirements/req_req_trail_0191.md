@@ -22,8 +22,6 @@ acceptance:
   - "Unit: the same pull request without Closes #25 fails, and the message names #25."
   - "Unit: a pull request that adds req_recipe_box_0003 and req_recipe_box_0004, both with source #25, passes with one Closes #25."
   - "Unit: a pull request that adds a requirement whose source is docs/user/tools.md passes without a closing keyword."
-links:
-  spec: null
 ---
 
 One request leads to one G1 pull request, which may carry several requirements. A change request closes its issue the

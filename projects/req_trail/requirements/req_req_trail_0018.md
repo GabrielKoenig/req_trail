@@ -17,6 +17,4 @@ rationale: >
   A row without its version cannot show that the requirement changed after the work started.
 acceptance:
   - "Static: the first cell of the requirement row in the work issue template reads req_<project>_<nnnn>@<version>."
-links:
-  spec: null
 ---

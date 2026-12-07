@@ -1,5 +1,6 @@
 ---
-# One file per requirement, at projects/<project>/requirements/<id>.md. No status: the index derives it.
+# One file per requirement, at projects/<project>/requirements/<id>.md. No status and no link to its spec: the index
+# derives the status, and the spec links the requirement in its covers.
 id: req_<project>_<nnnn>
 title: <short name>
 feature: feature_<project>_<nn>
@@ -18,8 +19,6 @@ rationale: >                  # one sentence on why the requirement exists; it t
   <the problem it solves or the need behind it>
 acceptance:                   # each starts with its test kind: Unit, Integration, Smoke, Static or Manual
   - "Unit: <one criterion that can be checked on its own>"
-links:
-  spec: null                  # pinned, for example spec_<project>_<nnnn>@1
 ---
 
 <Optional notes: examples, what changed in each version. Not part of the requirement and not exported. A Manual

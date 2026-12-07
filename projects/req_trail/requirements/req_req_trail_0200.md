@@ -20,6 +20,4 @@ rationale: >
 acceptance:
   - "Static: no entry of GLOSSARY.md has more than two sentences between its term and its _Avoid_ or _Rules_ line."
   - "Static: every ID of the form req_<project>_<nnnn> in GLOSSARY.md has a requirement file."
-links:
-  spec: null
 ---

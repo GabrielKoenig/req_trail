@@ -22,8 +22,6 @@ acceptance:
   - "Unit: a spec that covers req_recipe_box_0001, which spec_recipe_box_0001 already covers, fails and names both specs."
   - "Unit: a spec that covers a requirement of another feature fails."
   - "Unit: the specs of recipe_box pass."
-links:
-  spec: null
 ---
 
 `covers` holds one pinned ID, such as `covers: req_recipe_box_0003@2`. A requirement that has passed G1 and has no

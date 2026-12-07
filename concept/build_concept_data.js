@@ -87,7 +87,6 @@ function readFeature(file, folder) {
 
 function readRequirement(file) {
   const { fields, body } = readMarkdown(file);
-  const links = fields.links || {};
   return {
     id: fields.id,
     title: trimmed(fields.title),
@@ -104,7 +103,7 @@ function readRequirement(file) {
     statement: trimmed(fields.statement),
     rationale: trimmed(fields.rationale),
     acceptance: (fields.acceptance || []).map(shared.parseCriterion),
-    spec: links.spec ? parsePin(links.spec) : null,
+    spec: null, // filled from the covers of the specs in readProject (adr_req_trail_0007)
     manualTest: section(body, "Manual test"),
   };
 }
@@ -125,11 +124,18 @@ function readSpec(file) {
 // and metrics.yml.
 function readProject(folder) {
   const project = YAML.parse(readText(path.join(folder, "project.yml"))) || {};
+  const requirements = listFiles(path.join(folder, "requirements"), ".md").map(readRequirement);
+  const specs = listFiles(path.join(folder, "specs"), ".md").map(readSpec);
+  // A requirement holds no link to its spec: the spec names it in covers, pinned to the version it was written for.
+  requirements.forEach((r) => {
+    const spec = specs.find((s) => s.covers && s.covers.id === r.id);
+    r.spec = spec ? { id: spec.id, version: spec.covers.version } : null;
+  });
   return {
     name: project.name,
     features: listFiles(path.join(folder, "features"), ".md").map((file) => readFeature(file, folder)),
-    requirements: listFiles(path.join(folder, "requirements"), ".md").map(readRequirement),
-    specs: listFiles(path.join(folder, "specs"), ".md").map(readSpec),
+    requirements,
+    specs,
   };
 }
 

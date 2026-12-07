@@ -23,8 +23,6 @@ acceptance:
   - "Unit: an ADR with the line status: accepted fails, and the message says that the index derives the status."
   - "Unit: an ADR whose supersedes names an ADR that does not exist in its project fails."
   - "Unit: an ADR with the sections Context, Decision and Rejected and no section Consequences passes."
-links:
-  spec: null
 ---
 
 The form follows the ADR format of the plugin's domain-modeling skill, with Rejected required and no status

@@ -18,8 +18,6 @@ rationale: >
   A label that one workflow sets and another reads has to be spelled the same in every repo.
 acceptance:
   - "Static: labels.yml holds exactly these twelve labels, each with a description."
-links:
-  spec: null
 ---
 
 The list holds every label the engine sets or reads, not only the triage decisions. The requirement belongs to

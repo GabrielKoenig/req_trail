@@ -17,6 +17,4 @@ rationale: >
   An error that names the file, the field and the rule can be fixed without asking a maintainer.
 acceptance:
   - "Unit: a requirement with priority: urgent makes validate exit with code 1 and print the file, the field priority and the allowed values."
-links:
-  spec: null
 ---

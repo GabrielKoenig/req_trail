@@ -17,6 +17,4 @@ rationale: >
   Two files with one ID would make every link to that ID ambiguous.
 acceptance:
   - "Unit: two requirement files with id req_recipe_box_0001 make validate fail and name both files."
-links:
-  spec: null
 ---

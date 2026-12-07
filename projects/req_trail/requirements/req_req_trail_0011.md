@@ -18,6 +18,4 @@ rationale: >
   A request that states only a solution hides the problem, and the owner cannot judge it at G0.
 acceptance:
   - "Static: .github/ISSUE_TEMPLATE/request.yml has these five fields, each marked required."
-links:
-  spec: null
 ---

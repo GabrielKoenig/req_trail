@@ -18,6 +18,4 @@ rationale: >
   Without a template, every author invents a slightly different format and the checks reject it.
 acceptance:
   - "Static: templates/ holds exactly these seven files."
-links:
-  spec: null
 ---

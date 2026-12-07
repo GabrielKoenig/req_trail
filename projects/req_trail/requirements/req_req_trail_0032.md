@@ -21,6 +21,4 @@ acceptance:
   - "Unit: a non_functional requirement with category: speed fails and lists the allowed categories."
   - "Unit: a functional requirement with category: security fails."
   - "Unit: a functional requirement with an empty category passes."
-links:
-  spec: null
 ---

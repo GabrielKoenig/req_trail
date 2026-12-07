@@ -21,8 +21,6 @@ acceptance:
   - "Static: the planner script of concept/concept.html holds no title, scope, estimate or dependency of a work package."
   - "Integration: npm run check_concept_data fails when planner_figures lacks a feature of projects/req_trail or names one that does not exist."
   - "Manual: in concept/concept.html, every work package in the table comes after the work packages it needs, and its stage is one more than the highest stage among them."
-links:
-  spec: null
 ---
 
 The figures that the feature files do not hold stay on the page in `planner_figures`, keyed by feature ID: the kind

@@ -18,6 +18,4 @@ rationale: >
   A new project then works with the same agent setup as reqTrail itself, without copying files by hand.
 acceptance:
   - "Integration: a repo created from the project template holds these files, and each skill file equals the one of the engine release that the template pins."
-links:
-  spec: null
 ---

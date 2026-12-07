@@ -17,6 +17,4 @@ rationale: >
   One spelling for every name lets people and scripts find a file without guessing its case or separator.
 acceptance:
   - "Static: every tracked path part that does not match ^[a-z0-9_]+(\\.[a-z0-9_]+)*$ is listed as a tool exception in CLAUDE.md."
-links:
-  spec: null
 ---

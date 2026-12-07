@@ -17,6 +17,4 @@ rationale: >
   CLAUDE.md only points to the rules, so a pointer to a missing requirement leaves the agent without the rule.
 acceptance:
   - "Static: every ID of the form req_<project>_<nnnn> in CLAUDE.md and contributing.md has a file under projects/<project>/requirements/."
-links:
-  spec: null
 ---

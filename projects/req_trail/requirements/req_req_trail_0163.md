@@ -20,8 +20,6 @@ acceptance:
   - "Unit: with gates_after at commit c2, a requirement merged only in c1 shows Draft."
   - "Unit: a pull request merged after c2 that changes that requirement makes it Approved."
   - "Unit: in a project without gates_after, every merge counts."
-links:
-  spec: null
 ---
 
 reqTrail sets `gates_after` to the last commit that reached main without a pull request.

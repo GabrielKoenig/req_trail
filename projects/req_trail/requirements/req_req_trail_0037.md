@@ -17,6 +17,4 @@ rationale: >
   An internal domain name reveals details of the organisation that should not appear in a public repo.
 acceptance:
   - "Unit: with internal_domains: [corp.example] in project.yml, a diff that adds wiki.corp.example gives a warning with the file and the line."
-links:
-  spec: null
 ---

@@ -17,6 +17,4 @@ rationale: >
   A failed build must not leave readers with an empty or half-written index.
 acceptance:
   - "Integration: a build_index run that fails on a broken file leaves the published index.json and roles_history.json unchanged."
-links:
-  spec: null
 ---

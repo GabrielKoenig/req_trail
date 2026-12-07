@@ -18,8 +18,6 @@ rationale: >
   A list that loads slowly makes people ask a developer instead of looking it up.
 acceptance:
   - "Integration: with a generated index of 1,000 requirements, the median of 5 loads in headless Chromium on a GitHub-hosted runner shows the list in under 2 seconds."
-links:
-  spec: null
 ---
 
 The load is measured in headless Chromium on a GitHub-hosted runner as the median of 5 loads, not on a mid-range

@@ -17,8 +17,6 @@ rationale: >
   An approved requirement that rests on an unapproved one can change under its feet.
 acceptance:
   - "Unit: an Approved req_recipe_box_0003 that depends on a Draft req_recipe_box_0001 warns, and the check still passes."
-links:
-  spec: null
 ---
 
 It is built in work package 4, because the statuses Approved and Draft come from build_index

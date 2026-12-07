@@ -17,6 +17,4 @@ rationale: >
   A statement without shall often describes background instead of a behaviour.
 acceptance:
   - "Unit: 'The export writes a PDF.' warns."
-links:
-  spec: null
 ---

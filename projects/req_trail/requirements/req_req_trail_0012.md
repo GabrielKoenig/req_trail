@@ -18,6 +18,4 @@ rationale: >
   Asking at intake catches personal data and new permissions before anyone writes a spec.
 acceptance:
   - "Static: request.yml has six yes-or-no questions, each marked privacy or security in its description."
-links:
-  spec: null
 ---

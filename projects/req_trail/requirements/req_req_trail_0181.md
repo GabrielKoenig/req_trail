@@ -20,8 +20,6 @@ rationale: >
 acceptance:
   - "Integration: on a copy without projects/req_trail, validate and npm run check_concept_data pass."
   - "Integration: on that copy, concept.html, roles.html and architecture.html load in headless Chromium without console errors."
-links:
-  spec: null
 ---
 
 On such a copy the tracker on the concept page shows only recipe_box, and the architecture page says that the files

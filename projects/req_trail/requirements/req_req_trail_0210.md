@@ -19,6 +19,4 @@ rationale: >
 acceptance:
   - "Unit: build_index shows Approved, Specified or Verified only for a requirement whose file, spec or acceptance record reached main through a merged pull request."
   - "Unit: a request issue counts as accepted only while it carries the label accepted."
-links:
-  spec: null
 ---

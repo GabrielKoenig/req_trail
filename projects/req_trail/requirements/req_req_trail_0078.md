@@ -18,6 +18,4 @@ rationale: >
   A new dependency or permission scope is a security decision that should rest on a reviewed requirement.
 acceptance:
   - "Unit: a diff that adds an entry to package.json, requirements.txt or a PowerShell module manifest warns when no named requirement has reviews: [security]."
-links:
-  spec: null
 ---

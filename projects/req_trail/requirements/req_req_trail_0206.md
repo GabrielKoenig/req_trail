@@ -17,6 +17,4 @@ rationale: >
   ADRs live in the folder adr/ of their project, and a second folder for them would drift from the first.
 acceptance:
   - "Unit: a pull request that adds docs/adr/0001_example.md fails, and the message names projects/<project>/adr/."
-links:
-  spec: null
 ---

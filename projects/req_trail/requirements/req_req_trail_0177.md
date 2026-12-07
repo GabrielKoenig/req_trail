@@ -22,8 +22,6 @@ acceptance:
   - "Unit: a concept page without the section with the id tests fails and names the missing section."
   - "Unit: a feature with no spec and no concept page passes."
   - "Unit: the concept page of feature_recipe_box_01 passes."
-links:
-  spec: null
 ---
 
 A section is any element with the id, such as `<section id="flow">`, and the page may hold more. The overview

@@ -17,8 +17,6 @@ rationale: >
   A statement that long cannot be one testable sentence, and a warning at 40 words is easy to ignore.
 acceptance:
   - "Unit: a statement of 81 words fails the schema, and one of 80 words passes."
-links:
-  spec: null
 ---
 
 text_check still warns from 41 words (req_req_trail_0128). JSON Schema counts characters, so the word limit

@@ -18,6 +18,4 @@ rationale: >
 acceptance:
   - "Unit: the cell function returns gap for a missing spec of a Specified requirement."
   - "Unit: the cell function returns suspect for a link to an older version."
-links:
-  spec: null
 ---

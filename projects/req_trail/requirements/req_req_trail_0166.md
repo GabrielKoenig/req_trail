@@ -17,8 +17,6 @@ rationale: >
   Code built before its spec passed G2 may follow a plan that the architecture owner never approved.
 acceptance:
   - "Unit: implements: req_recipe_box_0003@2 for an Approved requirement without a merged spec warns, and the check still passes."
-links:
-  spec: null
 ---
 
 It warns during the pilot. A change request after the pilot can turn the warning into a failure.

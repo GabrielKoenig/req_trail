@@ -18,6 +18,4 @@ rationale: >
   must wait for a major version the project chooses.
 acceptance:
   - "Integration: tagging a minor release that adds model/format_2/ makes the release workflow fail."
-links:
-  spec: null
 ---

@@ -22,8 +22,6 @@ acceptance:
   - "Unit: when a second open pull request changes req_recipe_box_0003, its check warns and names the first one, and both checks pass."
   - "Unit: an open spec pull request that covers req_recipe_box_0003@2 gets a warning while a pull request that changes req_recipe_box_0003 is open."
   - "Unit: when index.json cannot be read, the check passes and says that the comparison was skipped."
-links:
-  spec: null
 ---
 
 Only `build_index` decides which pull request touches which requirement (`req_req_trail_0186`), so `text_check` reads

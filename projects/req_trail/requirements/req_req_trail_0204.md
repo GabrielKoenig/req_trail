@@ -20,6 +20,4 @@ rationale: >
 acceptance:
   - "Unit: for a made-up feature with two requirements and their specs, the body starts with the lines implements: req_recipe_box_0001@1 and implements: req_recipe_box_0002@1 and links both specs."
   - "Unit: run twice on unchanged files, the script writes the same body."
-links:
-  spec: null
 ---

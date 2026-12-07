@@ -17,6 +17,4 @@ rationale: >
   The reason for a requirement gets lost in an export unless the file itself holds it.
 acceptance:
   - "Unit: a requirement with an empty rationale fails and names the file."
-links:
-  spec: null
 ---

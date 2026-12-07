@@ -18,6 +18,4 @@ rationale: >
   A reviewer of code should see what the change is meant to do without opening another repo.
 acceptance:
   - "Integration: a pull request with implements: req_recipe_box_0003@2 gets a comment with the status, version 2 and the statement."
-links:
-  spec: null
 ---

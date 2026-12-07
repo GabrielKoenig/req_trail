@@ -18,8 +18,6 @@ rationale: >
 acceptance:
   - "Unit: a note with a `<script>` element, an `onerror=` attribute and a `javascript:` link renders with all three removed."
   - "Unit: an image from another origin in a note is not loaded."
-links:
-  spec: null
 ---
 
 Reuse before building: markdown-it with `html: false` already escapes raw HTML and refuses `javascript:` links, so

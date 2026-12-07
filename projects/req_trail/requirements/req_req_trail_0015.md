@@ -18,6 +18,4 @@ rationale: >
   Reviewers need to see at a glance whether a gate pull request is complete before they approve it.
 acceptance:
   - "Static: .github/pull_request_template.md has both lists as task-list items."
-links:
-  spec: null
 ---

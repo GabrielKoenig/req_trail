@@ -18,8 +18,6 @@ rationale: >
   A change proposal that starts from the current text and version is easier to write and to judge.
 acceptance:
   - "Manual: Propose change on req_recipe_box_0003 opens the form with req_recipe_box_0003@2 and its statement."
-links:
-  spec: null
 ---
 
 ## Manual test

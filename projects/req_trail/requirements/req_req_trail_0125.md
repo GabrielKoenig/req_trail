@@ -18,6 +18,4 @@ rationale: >
 acceptance:
   - "Unit: 'The export shall be fast.' warns on fast."
   - "Unit: a word that a project adds to its own list also warns."
-links:
-  spec: null
 ---

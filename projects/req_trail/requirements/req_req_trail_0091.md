@@ -17,8 +17,6 @@ rationale: >
   People need to see which requirements reached users in which release.
 acceptance:
   - "Manual: the Releases view of the example data shows release 0.4 with its requirements."
-links:
-  spec: null
 ---
 
 ## Manual test

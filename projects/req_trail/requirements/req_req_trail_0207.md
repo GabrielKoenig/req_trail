@@ -19,6 +19,4 @@ rationale: >
 acceptance:
   - "Integration: adding an ADR to projects/req_trail/adr/ without running npm run concept_data makes npm run check_concept_data fail."
   - "Integration: an ADR that another ADR names under supersedes adds no row to the table."
-links:
-  spec: null
 ---

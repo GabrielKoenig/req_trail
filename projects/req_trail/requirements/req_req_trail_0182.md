@@ -19,8 +19,6 @@ rationale: >
 acceptance:
   - "Unit: index.json holds the path projects/recipe_box/concepts/feature_recipe_box_01.html for feature_recipe_box_01 and the concept link of recipe_box."
   - "Manual: the explorer opens the concept of feature_recipe_box_01 from the feature and from req_recipe_box_0003."
-links:
-  spec: null
 ---
 
 ## Manual test

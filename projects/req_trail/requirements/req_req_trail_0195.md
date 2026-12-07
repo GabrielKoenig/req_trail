@@ -21,8 +21,6 @@ acceptance:
   - "Unit: the pull request of a migration from format 1 to 2 that changes project.yml and only the layout of requirements, specs and acceptance records passes, and build_index lists it for no requirement."
   - "Unit: a migration pull request that changes project.yml and only the layout of the requirements passes."
   - "Unit: the same pull request with one statement edited fails, and the message names the requirement."
-links:
-  spec: null
 ---
 
 The branch name `change_request/<project>/format_<version>` (`req_req_trail_0147`) is not enough on its own, because

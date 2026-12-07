@@ -22,8 +22,6 @@ acceptance:
   - "Unit: concept: docs/concept.md fails, because it is not an https link."
   - "Unit: a project without specs and with concept: null passes."
   - "Unit: concept: https://github.com/yourorg/recipe_box/blob/main/docs/concept.md passes."
-links:
-  spec: null
 ---
 
 The overview lives with the project's code, so validate checks the form of the link, not that the page exists.

@@ -17,6 +17,4 @@ rationale: >
   Requests waiting for a G0 decision must be visible, or they wait forever.
 acceptance:
   - "Integration: on the test repo an untriaged request shows, and a request labelled accepted does not."
-links:
-  spec: null
 ---

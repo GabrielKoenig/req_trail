@@ -18,6 +18,4 @@ rationale: >
   Fixed ID formats let the checks and the index recognise each kind of file by its name alone.
 acceptance:
   - "Static: the id of every feature, requirement and spec file under projects/ matches ^(feature_[a-z0-9_]+_[0-9]{2}|req_[a-z0-9_]+_[0-9]{4}|spec_[a-z0-9_]+_[0-9]{4})$, and its project part equals the name of its project folder."
-links:
-  spec: null
 ---

@@ -17,6 +17,4 @@ rationale: >
   A change request without the version and the reason cannot be judged against the text it wants to change.
 acceptance:
   - "Static: .github/ISSUE_TEMPLATE/change_request.yml has these three fields, each marked required."
-links:
-  spec: null
 ---

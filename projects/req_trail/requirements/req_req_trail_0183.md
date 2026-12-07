@@ -21,8 +21,6 @@ acceptance:
   - "Static: templates/feature.md and every projects/*/features/*.md hold depends_on as a list."
   - "Unit: validate fails a feature whose depends_on names a feature that does not exist in its project."
   - "Unit: validate fails two features that depend on each other."
-links:
-  spec: null
 ---
 
 A feature names other features by ID and without a version, because a feature has none. Until work package 3,

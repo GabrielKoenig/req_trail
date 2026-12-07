@@ -22,8 +22,6 @@ acceptance:
   - "Unit: an HTML page with `<title>req_trail roles</title>` fails."
   - "Unit: `projects/req_trail`, `req_req_trail_0001`, `GabrielKoenig/req_trail` and `name: req_trail` pass."
   - "Unit: a sentence that names the repo in a code span, as in the repo `req_trail`, passes."
-links:
-  spec: null
 ---
 
 `CLAUDE.md` points to this rule under Naming. A YAML value that names the project, such as `project: req_trail`, is a

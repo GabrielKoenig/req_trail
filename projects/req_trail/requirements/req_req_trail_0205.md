@@ -18,6 +18,4 @@ rationale: >
   Building starts only after G2, so an issue must never point to a requirement whose spec is not approved.
 acceptance:
   - "Unit: a feature with one requirement whose spec exists only in an open pull request makes the script exit with an error that names that requirement, and no body is written."
-links:
-  spec: null
 ---

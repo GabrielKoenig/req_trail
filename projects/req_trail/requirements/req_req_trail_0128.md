@@ -17,6 +17,4 @@ rationale: >
   Long statements are hard to review and usually hide more than one requirement.
 acceptance:
   - "Unit: a statement of 41 words warns, and one of 40 words does not."
-links:
-  spec: null
 ---

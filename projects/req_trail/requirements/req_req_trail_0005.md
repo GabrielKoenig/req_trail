@@ -19,8 +19,6 @@ rationale: >
 acceptance:
   - "Unit: the status values in the schema of index.json are exactly these seven, in this order."
   - "Unit: the index.json that build_index writes for the fixture project passes the schema of index.json."
-links:
-  spec: null
 ---
 
 The events that set the statuses are in req_req_trail_0046, and Withdrawn in req_req_trail_0153.

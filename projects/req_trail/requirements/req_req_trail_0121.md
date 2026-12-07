@@ -18,6 +18,4 @@ rationale: >
   An upgrade that needs more than a version change will be put off.
 acceptance:
   - "Integration: on the test project repo, changing @v1 to a test major tag is the only change needed to run that version."
-links:
-  spec: null
 ---

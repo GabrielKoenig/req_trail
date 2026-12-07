@@ -21,8 +21,6 @@ acceptance:
   - "Unit: a requirement of feature_recipe_box_02 that depends on req_recipe_box_0001@1 fails while feature_recipe_box_02 has depends_on: []."
   - "Unit: the same requirement passes once feature_recipe_box_02 lists feature_recipe_box_01."
   - "Unit: a requirement of feature_recipe_box_03 that depends on req_recipe_box_0001@1 passes when feature_recipe_box_03 lists only feature_recipe_box_02, which lists feature_recipe_box_01."
-links:
-  spec: null
 ---
 
 A feature may list more than its requirements need, such as a form or a page of another work package that its work

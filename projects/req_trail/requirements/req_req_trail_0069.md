@@ -17,8 +17,6 @@ rationale: >
   Reviewers often check a status on a phone between meetings.
 acceptance:
   - "Manual: at 375 pixels every view is readable and the page does not scroll sideways."
-links:
-  spec: null
 ---
 
 ## Manual test

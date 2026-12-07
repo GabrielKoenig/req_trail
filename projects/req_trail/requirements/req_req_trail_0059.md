@@ -19,6 +19,4 @@ rationale: >
 acceptance:
   - "Integration: a spec that covers a requirement with reviews: [privacy] requests a review from the data protection officer."
   - "Integration: a spec that covers an untagged requirement requests neither."
-links:
-  spec: null
 ---

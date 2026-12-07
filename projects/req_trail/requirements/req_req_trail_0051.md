@@ -22,8 +22,6 @@ acceptance:
   - "Unit: a pull request ready on a Monday, back to draft on Tuesday, ready again on Friday and still open on the Wednesday of the next week has waited 4 working days."
   - "Unit: Saturdays and Sundays do not count."
   - "Unit: req_recipe_box_0003, approved on a Monday without an open spec pull request, is not started at G2 since that Monday, and an Implemented requirement without an acceptance pull request is not started at G3 since the merge of its code."
-links:
-  spec: null
 ---
 
 Time as a draft waits for the author, not for the gatekeeper, so it does not count; the clock adds up the periods

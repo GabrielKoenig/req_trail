@@ -29,7 +29,7 @@ Each gate is a decision with a named gatekeeper (`req_req_trail_0210`). An agent
 | G1 | The feature file, its planner figures and its requirements are written and reviewed | `features/`, `requirements/` | `idea/<project>/<feature>_issue<request>` | grill-with-docs, then req-trail-requirements |
 | G2 | The feature concept with its seams, then one spec per requirement | `concepts/`, `adr/`, `specs/` | `concept/<project>/<feature>_<topic>` | req-trail-spec, which uses research and codebase-design |
 | Build | The work package issue is generated; to-tickets splits it into tickets; each ticket is built on its own branch | code and tests | `dev/<project>/<feature>_issue<ticket>` | to-tickets, then implement for each ticket |
-| G3 | The acceptance record holds the evidence; someone other than the developer opens the pull request | `acceptance/` | `dev/<project>/<feature>_<topic>` | req-trail-acceptance |
+| G3 | The acceptance record holds the evidence; someone other than the developer opens the pull request, or in solo mode the developer, marked solo | `acceptance/` | `dev/<project>/<feature>_<topic>` | req-trail-acceptance |
 
 - **Skills of the plugin `mattpocock-skills`** (grill-me, grill-with-docs, research, codebase-design, to-tickets,
   implement) come with `.claude/settings.json`, pinned to one release (`req_req_trail_0198`). Claude Code offers to

@@ -19,6 +19,4 @@ rationale: >
 acceptance:
   - "Unit: the acceptance schema fails a record without a commit."
   - "Unit: the acceptance schema fails a record without test counts or manual checks."
-links:
-  spec: null
 ---

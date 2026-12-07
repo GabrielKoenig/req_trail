@@ -17,8 +17,6 @@ rationale: >
   A reader has to see how current the statuses are, above all when the latest build failed.
 acceptance:
   - "Unit: an index built at 06:00 UTC on 2026-11-19 from commit a1b2c3d shows that time and that commit on every view."
-links:
-  spec: null
 ---
 
 build_index writes the time and the commit into index.json; the spec at G2 names the fields.

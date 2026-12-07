@@ -22,8 +22,6 @@ acceptance:
   - "Static: no workflow file holds a credential in plain text."
   - "Manual: the security reviewer finds, for each write scope, the step that uses it."
   - "Integration: a project repo created from the template requires the zizmor check and lets Pages deploy only from main."
-links:
-  spec: null
 ---
 
 Reuse before building: zizmor is a required check (`req_req_trail_0194`); the spec at G2 checks whether it, or

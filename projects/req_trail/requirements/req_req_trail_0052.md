@@ -24,8 +24,6 @@ acceptance:
   - "Static: all build runs share one concurrency group that does not cancel a running build."
   - "Integration: on the test repo, a pull request that adds a requirement is in the published index.json within 5 minutes of being opened."
   - "Unit: index.json records the time of the build and the merge, pull request number or nightly run that started it."
-links:
-  spec: null
 ---
 
 The build always runs main's code. A plain `pull_request` job only asks GitHub to start it, because

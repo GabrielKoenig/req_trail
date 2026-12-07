@@ -17,6 +17,4 @@ rationale: >
   A server would have to be run, secured and paid for, while static files on GitHub Pages need none of that.
 acceptance:
   - "Integration: the published folder, served by a plain static file server, shows every main view."
-links:
-  spec: null
 ---

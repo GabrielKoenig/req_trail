@@ -17,8 +17,6 @@ rationale: >
   People need to see who was responsible for a gate on a given date without reading the git history.
 acceptance:
   - "Manual: choosing a date before a role changed hands shows the earlier holder."
-links:
-  spec: null
 ---
 
 ## Manual test

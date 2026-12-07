@@ -17,6 +17,4 @@ rationale: >
   Broken front matter hides every other error, so it has to be reported first and precisely.
 acceptance:
   - "Unit: front matter with an unclosed quote makes validate fail and print the file and the line."
-links:
-  spec: null
 ---

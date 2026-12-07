@@ -17,6 +17,4 @@ rationale: >
   A code repo should not need a secret only to read public data.
 acceptance:
   - "Integration: the workflow runs with no secret set and reads index.json from GitHub Pages."
-links:
-  spec: null
 ---

@@ -25,8 +25,6 @@ acceptance:
   - "Unit: a pull request from a fork that changes req_recipe_box_0003 is not listed."
   - "Unit: a code pull request whose description has implements: req_recipe_box_0003 is listed for it without a gate after the nightly run has read it."
   - "Unit: each entry in index.json holds the number, the gate, the draft state and the waiting time, and no title."
-links:
-  spec: null
 ---
 
 The seven statuses keep describing what is merged on main; this list only adds what is still open. A gate pull request

@@ -17,6 +17,4 @@ rationale: >
   A status typed into a file drifts from what really happened in GitHub, so the index derives it instead.
 acceptance:
   - "Static: no file under templates/ or projects/ has a line that starts with status:."
-links:
-  spec: null
 ---

@@ -17,6 +17,4 @@ rationale: >
   A requirement without an owner has nobody who answers questions about it or decides on changes.
 acceptance:
   - "Unit: a requirement without owner fails and names the field owner."
-links:
-  spec: null
 ---

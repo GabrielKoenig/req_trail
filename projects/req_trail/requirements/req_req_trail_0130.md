@@ -17,6 +17,4 @@ rationale: >
   The Principal Engineer decides at G1, and a text rule only helps the review.
 acceptance:
   - "Unit: a statement that breaks every rule gives warnings and exit code 0."
-links:
-  spec: null
 ---

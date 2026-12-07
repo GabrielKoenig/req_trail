@@ -18,8 +18,6 @@ rationale: >
 acceptance:
   - "Static: projects/recipe_box holds a project file, a feature, a feature concept, a requirement, a spec, an acceptance record and a metrics file."
   - "Manual: the reviewer finds no real person, organisation or system in projects/recipe_box."
-links:
-  spec: null
 ---
 
 ## Manual test

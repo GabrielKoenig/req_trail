@@ -19,8 +19,6 @@ acceptance:
   - "Unit: an amount shows with its unit."
   - "Unit: a linked recipe shows its title."
   - "Unit: only http and https links stay clickable."
-links:
-  spec: spec_recipe_box_0002@2
 ---
 
 Version 2 limited clickable links to http and https.

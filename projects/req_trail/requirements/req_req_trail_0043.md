@@ -17,6 +17,4 @@ rationale: >
   One language keeps the engine maintainable by one team with one toolchain.
 acceptance:
   - "Static: every file under tools/ ends in .js, and the only PowerShell file in the repo is setup/install_prerequisites.ps1."
-links:
-  spec: null
 ---

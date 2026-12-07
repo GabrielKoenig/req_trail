@@ -20,6 +20,4 @@ rationale: >
 acceptance:
   - "Static: .claude/settings.json passes the JSON schema of the Claude Code settings published on schemastore.org."
   - "Static: the marketplace source names the repo mattpocock/skills with a ref of the form v<major>.<minor>.<patch>, and enabledPlugins holds only mattpocock-skills@mattpocock."
-links:
-  spec: null
 ---

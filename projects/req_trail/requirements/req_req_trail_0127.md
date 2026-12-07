@@ -17,6 +17,4 @@ rationale: >
   Two behaviours in one statement cannot pass or fail separately.
 acceptance:
   - "Unit: 'The tool shall export and print the list.' warns."
-links:
-  spec: null
 ---

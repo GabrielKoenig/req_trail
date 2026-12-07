@@ -19,6 +19,4 @@ rationale: >
   code.
 acceptance:
   - "Unit: the requirement schema rejects every key under links other than spec."
-links:
-  spec: null
 ---

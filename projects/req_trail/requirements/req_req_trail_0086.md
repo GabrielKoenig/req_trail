@@ -20,8 +20,6 @@ acceptance:
   - "Unit: a test in the group 'req_recipe_box_0003 ConvertTo-RecipeText' counts for req_recipe_box_0003."
   - "Unit: a test whose names hold no ID counts for no requirement."
   - "Unit: the test names req_recipe_box_00031 and xreq_recipe_box_0003 link to no requirement."
-links:
-  spec: null
 ---
 
 The ID counts only as a whole token, so a test named req_recipe_box_00031 does not count for req_recipe_box_0003.

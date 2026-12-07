@@ -17,6 +17,4 @@ rationale: >
   A bypassed gate must stay visible, or exceptions become the normal way to merge.
 acceptance:
   - "Unit: a merged acceptance pull request with gate_exception shows Verified with the exception mark."
-links:
-  spec: null
 ---

@@ -17,6 +17,4 @@ rationale: >
   Fields filled automatically let the board be sorted and filtered without manual upkeep.
 acceptance:
   - "Integration: a new request issue appears on the board with its project and priority set."
-links:
-  spec: null
 ---

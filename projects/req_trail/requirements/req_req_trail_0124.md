@@ -18,8 +18,6 @@ rationale: >
 acceptance:
   - "Static: the hub workflow uses no secret other than the app's key."
   - "Manual: the app's repository permissions are all read-only."
-links:
-  spec: null
 ---
 
 ## Manual test

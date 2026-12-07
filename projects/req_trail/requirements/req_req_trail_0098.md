@@ -19,8 +19,6 @@ rationale: >
   practice.
 acceptance:
   - "Manual: for every requirement and spec pull request of reqTrail merged after solo_mode was set to false, the approver differs from the author."
-links:
-  spec: null
 ---
 
 reqTrail has one maintainer until the required reviews of work package 5 are on, so it starts in solo mode

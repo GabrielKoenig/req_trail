@@ -19,8 +19,6 @@ rationale: >
 acceptance:
   - "Unit: with solo_mode: true, a requirement pull request merged by its author without a review shows Approved with the mark solo."
   - "Unit: a gate merge with an approval by another person carries no solo mark."
-links:
-  spec: null
 ---
 
 reqTrail runs in solo mode until work package 5 turns on the required reviews; from then on a second reviewer

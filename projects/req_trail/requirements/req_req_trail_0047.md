@@ -17,6 +17,4 @@ rationale: >
   A substantive change has not been specified, built or verified yet, so it cannot keep its old status.
 acceptance:
   - "Unit: a Specified requirement whose version 2 is merged shows Approved."
-links:
-  spec: null
 ---

@@ -19,6 +19,4 @@ rationale: >
 acceptance:
   - "Static: templates/feature.md and every projects/*/features/*.md hold estimate as a number."
   - "Unit: the feature schema fails a feature without estimate."
-links:
-  spec: null
 ---

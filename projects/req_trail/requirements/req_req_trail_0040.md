@@ -18,6 +18,4 @@ rationale: >
 acceptance:
   - "Static: package.json has no build script."
   - "Integration: a fresh clone runs validate after npm ci."
-links:
-  spec: null
 ---

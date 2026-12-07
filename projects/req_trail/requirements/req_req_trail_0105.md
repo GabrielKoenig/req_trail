@@ -18,8 +18,6 @@ rationale: >
   If a newcomer needs help with the basic tasks, other teams will not adopt the process.
 acceptance:
   - "Manual: the co-author does both tasks without asking the maintainers and notes every unclear step as a finding."
-links:
-  spec: null
 ---
 
 ## Manual test

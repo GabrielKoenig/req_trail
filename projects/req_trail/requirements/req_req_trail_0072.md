@@ -17,8 +17,6 @@ rationale: >
   Work spread over several repos is visible as a whole only when it shows in one place.
 acceptance:
   - "Manual: the board's main view lists issues from at least two repos."
-links:
-  spec: null
 ---
 
 ## Manual test

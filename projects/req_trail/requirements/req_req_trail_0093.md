@@ -18,8 +18,6 @@ rationale: >
   The value review needs to know in advance what benefit the feature was meant to bring.
 acceptance:
   - "Unit: the feature schema fails a feature whose metric lacks a baseline, a target or a direction."
-links:
-  spec: null
 ---
 
 The metric is the expected benefit, so the feature file needs no separate field for it: the value review

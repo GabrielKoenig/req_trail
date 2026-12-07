@@ -19,6 +19,4 @@ rationale: >
 acceptance:
   - "Unit: a requirement pull request approved only by a project lead fails."
   - "Unit: a requirement pull request approved by the Principal Engineer passes."
-links:
-  spec: null
 ---

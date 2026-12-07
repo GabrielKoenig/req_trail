@@ -19,8 +19,6 @@ rationale: >
 acceptance:
   - "Static: every feature ID matches feature_<project>_<nn> and every requirement, spec and ADR ID matches req_<project>_<nnnn>, spec_<project>_<nnnn> or adr_<project>_<nnnn>, where <project> is the name of its folder."
   - "Static: the file of measured outcomes is named metrics.yml in templates/ and in every project folder."
-links:
-  spec: null
 ---
 
 adr is the short form the architecture decision record is known by in every ADR tool and in the plugin

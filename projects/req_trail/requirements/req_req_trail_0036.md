@@ -17,6 +17,4 @@ rationale: >
   An e-mail address in a public repo is personal data that cannot be taken back once it is cloned.
 acceptance:
   - "Unit: a diff that adds jane@example.com gives a warning with the file and the line, and validate still passes."
-links:
-  spec: null
 ---

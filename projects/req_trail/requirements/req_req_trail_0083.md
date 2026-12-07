@@ -17,6 +17,4 @@ rationale: >
   The person who posted should see that the request was taken up and where to follow it.
 acceptance:
   - "Integration: the test post gets a reply with the issue link."
-links:
-  spec: null
 ---

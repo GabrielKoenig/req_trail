@@ -17,6 +17,4 @@ rationale: >
   An author should see the same error before pushing as the pull request shows afterwards.
 acceptance:
   - "Integration: npm run validate on a clone and the CI job on the same commit print the same messages and exit with the same code."
-links:
-  spec: null
 ---

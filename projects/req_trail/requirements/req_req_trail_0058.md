@@ -17,6 +17,4 @@ rationale: >
   An approval covers only the commit that was reviewed, not what was pushed after it.
 acceptance:
   - "Integration: an approved pull request that gets one more commit shows no approval."
-links:
-  spec: null
 ---

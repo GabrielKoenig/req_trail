@@ -18,8 +18,6 @@ rationale: >
 acceptance:
   - "Unit: a requirement with priority high fails validate, and one with priority could passes."
   - "Unit: a requirement with reviews [legal] fails validate, and one with reviews [privacy, security] passes."
-links:
-  spec: null
 ---
 
 Type and category have their own requirements, req_req_trail_0031 and req_req_trail_0032. It is built in work package 3

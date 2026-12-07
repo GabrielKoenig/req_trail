@@ -4,7 +4,6 @@ title: Skill req-trail-requirements
 feature: feature_req_trail_20
 version: 1
 covers: req_req_trail_0201@1
-estimate_days: 0.25
 ---
 
 ## Architecture

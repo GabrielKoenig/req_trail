@@ -17,7 +17,5 @@ rationale: >
   A reference to a missing ID is a broken link that nobody notices until someone follows it.
 acceptance:
   - "Unit: depends_on: [req_recipe_box_0099@1] fails when req_recipe_box_0099 does not exist."
-  - "Unit: the same holds for covers, links.spec and requirement."
-links:
-  spec: null
+  - "Unit: the same holds for covers and requirement."
 ---

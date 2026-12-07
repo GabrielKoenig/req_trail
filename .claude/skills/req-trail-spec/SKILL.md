@@ -45,8 +45,9 @@ sections and keys.
    only G2 files (`req_req_trail_0190`).
 
 5. **Check.** Run `npm run concept_data`, which writes the table of requirements to specs, then
-   `npm run check_concept_data`, and validate once the project has it. Add up `estimate_days` of the specs and compare
-   the sum with the feature's estimate. Done when all checks pass and the user has seen the comparison.
+   `npm run check_concept_data`, and validate once the project has it. Check that the specs fit the feature's estimate,
+   which is the only estimate (`adr_req_trail_0013`), and name any part that does not. Done when all checks pass and
+   the user has seen that comparison.
 
 6. **Hand over.** Show the user the seams, the new ADRs and, for each spec, its ID, the requirement it covers and the
    ADRs it links. Propose the branch `concept/<project>/<feature>_<topic>`. Commit and open the pull request after the

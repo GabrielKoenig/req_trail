@@ -17,8 +17,6 @@ rationale: >
   The next estimate is only as good as the record of what the pilot really took.
 acceptance:
   - "Manual: the pilot's tracking issue lists, for every finished work package, the estimate and the hours spent."
-links:
-  spec: null
 ---
 
 ## Manual test

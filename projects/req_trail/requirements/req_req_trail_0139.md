@@ -17,6 +17,4 @@ rationale: >
   The engine can read a file correctly only when it knows which format the file was written in.
 acceptance:
   - "Static: templates/project.yml and every projects/*/project.yml hold format_version as a whole number."
-links:
-  spec: null
 ---

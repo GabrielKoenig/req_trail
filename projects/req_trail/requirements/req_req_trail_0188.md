@@ -20,6 +20,4 @@ acceptance:
   - "Unit: an index built at 13:32 UTC after an event of pull request #41 shows the time in the reader's time zone and pull request #41."
   - "Unit: an index built by the nightly run shows nightly, and one built after a merge shows the merged pull request."
   - "Unit: an index that is 25 hours old shows plain, and one that is 27 hours old shows amber."
-links:
-  spec: null
 ---

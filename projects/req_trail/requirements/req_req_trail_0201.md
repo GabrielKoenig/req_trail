@@ -20,6 +20,4 @@ rationale: >
 acceptance:
   - "Static: .claude/skills/req-trail-requirements/SKILL.md links templates/feature.md and templates/requirement.md."
   - "Integration: on a copy of the repository, an agent run with the skill on a made-up request of recipe_box writes files that validate and npm run check_concept_data pass."
-links:
-  spec: null
 ---

@@ -17,8 +17,6 @@ rationale: >
   A map shows which requirements are affected before someone changes the one they depend on.
 acceptance:
   - "Manual: the map of the example data shows req_recipe_box_0003 pointing to req_recipe_box_0001."
-links:
-  spec: null
 ---
 
 ## Manual test

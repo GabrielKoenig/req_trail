@@ -17,6 +17,4 @@ rationale: >
   A request that is not on the board is easily forgotten at G0.
 acceptance:
   - "Integration: a request opened in a project repo appears on the board within 5 minutes (B6)."
-links:
-  spec: null
 ---

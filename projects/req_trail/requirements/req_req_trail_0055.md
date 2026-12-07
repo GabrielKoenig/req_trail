@@ -22,8 +22,6 @@ acceptance:
   - "Integration: a pull request that changes a feature concept requests a review from the architecture owner."
   - "Integration: a pull request that adds an ADR requests a review from the architecture owner."
   - "Static: for each gate and each path of no gate in gates.yml, CODEOWNERS names the holders of its role on each of its path patterns."
-links:
-  spec: null
 ---
 
 Until the `CODEOWNERS` generator of work package 16 exists, the Static criterion keeps `CODEOWNERS` and `gates.yml` in

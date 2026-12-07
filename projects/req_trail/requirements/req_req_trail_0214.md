@@ -19,6 +19,4 @@ rationale: >
 acceptance:
   - "Unit: a requirement with the criterion 'Manual: the PDF opens without a repair prompt.' and no section Manual test fails and names the file."
   - "Unit: a section Manual test without a line that starts with **Who:** or without one that starts with **Passes when:** fails."
-links:
-  spec: null
 ---

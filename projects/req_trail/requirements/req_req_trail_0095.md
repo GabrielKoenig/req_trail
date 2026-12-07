@@ -20,6 +20,4 @@ acceptance:
   - "Unit: 4 working days shows plain, 5 shows amber and 10 shows red."
   - "Unit: one pull request with req_recipe_box_0003 and req_recipe_box_0004 is one row with 2 requirements, and opening the row lists both."
   - "Unit: an Approved requirement without an open spec pull request is listed as not started at G2 with its working days and no colour, also after 10 working days."
-links:
-  spec: null
 ---

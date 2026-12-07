@@ -24,8 +24,6 @@ acceptance:
   - "Unit: a pull request that closes no issue passes from concept/req_trail/branch_names and fails from branch_names."
   - "Unit: with Closes #31, idea/recipe_box/issue31 passes, and idea/recipe_box/feature_pdf_issue31 fails because a topic may not start with feature_."
   - "Unit: a pull request from dependabot/npm_and_yarn/yaml-2.9.2 passes while dependabot/ is a listed tool prefix, and fails when it is not."
-links:
-  spec: null
 ---
 
 The levels are the phase (`idea`, `concept`, `dev`, `release` or `change_request`), the project and an optional

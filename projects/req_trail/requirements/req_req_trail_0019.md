@@ -17,6 +17,4 @@ rationale: >
   A bug that names the requirement it breaks shows up next to that requirement in the index.
 acceptance:
   - "Static: the bug template holds the line violates:."
-links:
-  spec: null
 ---

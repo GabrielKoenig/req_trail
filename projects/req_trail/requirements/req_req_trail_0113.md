@@ -18,6 +18,4 @@ rationale: >
   Decisions are judged by who held the role at the time, not by who holds it today.
 acceptance:
   - "Unit: two merged changes to roles.yml give two entries with their dates and pull requests."
-links:
-  spec: null
 ---

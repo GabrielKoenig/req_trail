@@ -18,6 +18,4 @@ rationale: >
 acceptance:
   - "Unit: acceptance: [] fails."
   - "Unit: a requirement with one criterion passes."
-links:
-  spec: null
 ---

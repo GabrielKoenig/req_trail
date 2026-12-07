@@ -18,6 +18,4 @@ rationale: >
 acceptance:
   - "Integration: node --test passes in CI."
   - "Static: each file in tools/ has a test file of the same base name in tests/."
-links:
-  spec: null
 ---

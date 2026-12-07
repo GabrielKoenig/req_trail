@@ -18,8 +18,6 @@ rationale: >
   An exception without a stated reason cannot be judged later, and it hides how often the gates were bypassed.
 acceptance:
   - "Manual: each merged pull request with gate_exception names its reason in one sentence."
-links:
-  spec: null
 ---
 
 ## Manual test

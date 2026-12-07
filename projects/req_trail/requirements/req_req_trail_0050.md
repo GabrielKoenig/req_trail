@@ -17,6 +17,4 @@ rationale: >
   People need to see when and why a requirement changed without reading the git history.
 acceptance:
   - "Unit: req_recipe_box_0003 lists version 1 and version 2, each with its merge date and pull request number."
-links:
-  spec: null
 ---

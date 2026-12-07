@@ -19,6 +19,4 @@ rationale: >
 acceptance:
   - "Unit: adr_recipe_box_0002 in an open pull request is proposed, and adr_recipe_box_0001 on main is accepted."
   - "Unit: once adr_recipe_box_0002 with supersedes: [adr_recipe_box_0001] is on main, the index shows adr_recipe_box_0001 as superseded by adr_recipe_box_0002."
-links:
-  spec: null
 ---

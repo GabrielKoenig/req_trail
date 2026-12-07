@@ -22,8 +22,6 @@ acceptance:
   - "Unit: a spec that links adr_recipe_box_0009, which does not exist, fails and names the spec."
   - "Unit: an item whose text differs from the title of the ADR it links fails."
   - "Unit: a spec whose section Decisions says None passes."
-links:
-  spec: null
 ---
 
 A smaller choice that matters to one requirement only is part of the section Architecture of its spec and needs no ADR.

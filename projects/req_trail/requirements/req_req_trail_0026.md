@@ -17,6 +17,4 @@ rationale: >
   A reference to a version that does not exist yet means the author pinned it by mistake.
 acceptance:
   - "Unit: req_recipe_box_0001@2 fails while req_recipe_box_0001 is at version 1."
-links:
-  spec: null
 ---

@@ -24,8 +24,6 @@ acceptance:
   - "Unit: a pull request that raises req_recipe_box_0003 from version 2 to 3 passes."
   - "Unit: a pull request that raises a spec that has not passed G2 from version 1 to 2 fails."
   - "Unit: a pull request that raises spec_recipe_box_0002 from version 2 to 3 passes."
-links:
-  spec: null
 ---
 
 A requirement has passed G1, and a spec G2, when its file reached main in a pull request merged after the commit

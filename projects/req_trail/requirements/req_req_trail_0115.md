@@ -18,6 +18,4 @@ rationale: >
   Merges, test runs and releases in the code repos change statuses even when this repo is quiet.
 acceptance:
   - "Integration: a merge in the test code repo shows in the index after the next nightly run."
-links:
-  spec: null
 ---

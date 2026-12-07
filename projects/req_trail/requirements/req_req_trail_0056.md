@@ -18,6 +18,4 @@ rationale: >
 acceptance:
   - "Integration: on the test repo a requirement pull request without an approval cannot be merged."
   - "Integration: after a holder of the Principal Engineer role approves it, it can be merged."
-links:
-  spec: null
 ---

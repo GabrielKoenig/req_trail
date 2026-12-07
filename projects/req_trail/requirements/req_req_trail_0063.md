@@ -17,6 +17,4 @@ rationale: >
   With dozens of requirements, people find the one they need only by filtering.
 acceptance:
   - "Unit: the filter function returns the expected requirements for each filter alone and for two together."
-links:
-  spec: null
 ---

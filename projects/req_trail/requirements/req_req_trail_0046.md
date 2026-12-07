@@ -23,8 +23,6 @@ acceptance:
   - "Unit: merging version 2 of the spec that covers an Implemented requirement, whose own version stays the same, leaves it Implemented."
   - "Unit: a requirement whose spec is only in an open pull request stays Approved, and shows Specified once that pull request is merged."
   - "Unit: passing test results for a Specified requirement whose implementing code pull request is not merged yet leave it Specified."
-links:
-  spec: null
 ---
 
 The status is the furthest stage reached at the current version. The criteria cover a new version after Verified, a

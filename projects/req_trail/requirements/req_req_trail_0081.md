@@ -18,8 +18,6 @@ rationale: >
   A sponsor asking whether a feature paid off should find the answer without reading YAML.
 acceptance:
   - "Manual: the KPI view of the example data shows feature_recipe_box_01 with all four values."
-links:
-  spec: null
 ---
 
 ## Manual test

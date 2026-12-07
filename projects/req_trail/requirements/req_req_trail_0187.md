@@ -22,6 +22,4 @@ acceptance:
   - "Unit: two requirements in the same pull request show the same chip."
   - "Unit: the detail of req_recipe_box_0003 lists each of its open pull requests with the same fields."
   - "Unit: the filter for open pull requests lists only requirements that have one."
-links:
-  spec: null
 ---

@@ -17,6 +17,4 @@ rationale: >
   Two projects with the same name would produce clashing IDs in the overview index.
 acceptance:
   - "Unit: adding the project recipe_box a second time fails."
-links:
-  spec: null
 ---

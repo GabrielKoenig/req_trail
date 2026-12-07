@@ -17,8 +17,6 @@ rationale: >
   A slow index delays every view and check that depends on it.
 acceptance:
   - "Integration: a generated project with 1,000 requirements and 200 specs builds in under 2 minutes, as the median of 3 runs."
-links:
-  spec: null
 ---
 
 The time is the median of 3 runs, so that one slow runner does not decide it.

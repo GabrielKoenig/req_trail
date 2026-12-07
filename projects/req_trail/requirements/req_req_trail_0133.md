@@ -19,8 +19,6 @@ rationale: >
 acceptance:
   - "Integration: after the AI step the pull request has one new comment and no new commit."
   - "Integration: the AI step passes both when it has findings and when the provider returns an error."
-links:
-  spec: null
 ---
 
 The AI review never fails a pull request, not on findings and not on an error of the provider.

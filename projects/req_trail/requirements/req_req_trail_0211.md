@@ -19,6 +19,4 @@ rationale: >
 acceptance:
   - "Static: concept/architecture.html has twelve sections with the ids goals, constraints, context, strategy, blocks, runtime, deployment, concepts, decisions, quality, risks and glossary, in this order."
   - "Static: the subtitle of each section that holds a diagram names its C4 level."
-links:
-  spec: null
 ---

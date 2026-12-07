@@ -7,7 +7,7 @@ supersedes: []
 
 ## Context
 
-A requirement has the field `links.spec`, while the spec it would point to is written later, at G2.
+A requirement had the field `links.spec`, while the spec it would point to is written later, at G2.
 
 ## Decision
 
@@ -20,4 +20,4 @@ file.
 
 ## Consequences
 
-`links.spec` stays null, and the index takes the link from `covers`.
+The requirement format has no field `links.spec`; the index and the concept pages take the link from `covers`.

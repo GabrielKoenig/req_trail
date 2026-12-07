@@ -20,8 +20,6 @@ acceptance:
   - "Unit: a requirement file added in an open draft pull request is in index.json as Draft, and one in a pull request that is ready for review as In review."
   - "Unit: once that pull request is closed without a merge, the requirement is gone from index.json."
   - "Unit: a requirement file added in an open pull request from a fork is not in index.json."
-links:
-  spec: null
 ---
 
 Pull requests from forks are left out. Everyone who works on a project has write access, so a fork pull request comes

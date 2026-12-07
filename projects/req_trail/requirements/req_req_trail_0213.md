@@ -17,6 +17,4 @@ rationale: >
   Keys and values are names outside code, so they follow the same spelling as every file and ID.
 acceptance:
   - "Unit: a test reads every schema of every format version and fails on a property name or allowed value that does not match ^[a-z0-9]+(_[a-z0-9]+)*$."
-links:
-  spec: null
 ---

@@ -22,8 +22,6 @@ acceptance:
   - "Unit: a table that shows req_recipe_box_0001 without a spec, while spec_recipe_box_0001 covers it, fails."
   - "Unit: a requirement at version 2 whose spec covers version 1 shows as suspect in the generated table."
   - "Unit: the table that npm run concept_data writes passes."
-links:
-  spec: null
 ---
 
 The table stands between the comments `<!-- generated: requirements_to_specs -->` and `<!-- end generated -->`; the

@@ -22,8 +22,6 @@ acceptance:
   - "Static: gates.yml allows idea and change_request for G1, concept for G2 and dev for G3, as the branch rule req_req_trail_0150 says."
   - "Unit: validate fails a gates.yml in which one path pattern belongs to two gates."
   - "Manual: the reviewer finds no list of gate paths in the code of validate, build_index or the branch check."
-links:
-  spec: null
 ---
 
 `GLOSSARY.md` says what a gate is, and `gates.yml` holds its paths. A path of no gate still has a role that

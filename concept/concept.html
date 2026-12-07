@@ -64,7 +64,7 @@
       <div class="fs"><span class="no">1</span><b>Request</b><p>Anyone opens a request with the Request form, or the requirements owner turns a forum post into one. It states the problem, who is affected, how often and the outcome wanted, not a solution. Six yes or no questions tag it for a privacy or security review.</p><div class="lives">Lives in: <code>issue</code> from <code>request.yml</code><br>Gate: G0 at triage</div></div>
       <div class="fs"><span class="no">2</span><b>Requirement</b><p>One testable "shall" sentence per file, with priority, owner and acceptance criteria. A <code>reviews</code> field says whether privacy or security looks at it. ID <code>req_prj_0001</code>.</p><div class="lives">Lives in: <code>requirements/*.md</code><br>Check: schema, unique ID<br>Gate: G1 when merged</div></div>
       <div class="fs"><span class="no">3</span><b>Feature concept</b><p>One HTML page per feature: the user flow, the design and its mockups, the architecture, the test approach, and each requirement with the spec that translates it.</p><div class="lives">Lives in: <code>concepts/*.html</code><br>Check: sections exist, table generated<br>Gate: G2 with the specs</div></div>
-      <div class="fs"><span class="no">4</span><b>Technical spec</b><p>How one requirement is built: interfaces, links to its ADRs, libraries and estimate. Links to that requirement, at a version. Each decision is an ADR of its own that never changes once merged. A tagged requirement adds a short review section.</p><div class="lives">Lives in: <code>specs/*.md</code>, <code>adr/*.md</code><br>Check: every link resolves<br>Gate: G2 when approved</div></div>
+      <div class="fs"><span class="no">4</span><b>Technical spec</b><p>How one requirement is built: interfaces, links to its ADRs, libraries and risks. Links to that requirement, at a version. Each decision is an ADR of its own that never changes once merged. A tagged requirement adds a short review section.</p><div class="lives">Lives in: <code>specs/*.md</code>, <code>adr/*.md</code><br>Check: every link resolves<br>Gate: G2 when approved</div></div>
       <div class="fs"><span class="no">5</span><b>Approve</b><p>G1 to G3 are pull requests that the gatekeeper approves and merges; G0 is a label on the request issue. A workflow tags the baseline at each G2 merge. The data protection officer joins G2 for a request tagged privacy.</p><div class="lives">Lives in: <code>pull request</code>, <code>CODEOWNERS</code>, <code>tag</code></div></div>
       <div class="fs"><span class="no">6</span><b>Build and verify</b><p>The work issue and the pull request name the requirement IDs. Test names carry the ID. A check comments the link, and the CI run's test results attach as evidence.</p><div class="lives">Lives in: code repos<br>Check: tests reference the ID<br>Gate: G3 when verified</div></div>
       <div class="fs"><span class="no">7</span><b>Change</b><p>A new or changed need is a new issue and a pull request. The version rises, unless the fix is editorial.</p><div class="lives">Lives in: <code>change_request.yml</code>, PR diff<br>Check: suspect links</div></div>
@@ -675,7 +675,7 @@ Closes #31</pre>
       </div>
       <div class="lay">Views and queries</div>
       <div class="boxes">
-        <div class="bx new"><b>Explorer page</b>The mockup above, reading <code>index.json</code>, with Edit and Propose change buttons.<small>docs/ on GitHub Pages</small></div>
+        <div class="bx new"><b>Explorer page</b>The mockup above, reading <code>index.json</code>, with Edit and Propose change buttons.<small>explorer/, published on GitHub Pages</small></div>
         <div class="bx ext"><b>GitHub Project board</b>Roadmap and status across all projects; items come from any repo.<small>Projects, custom fields</small></div>
         <div class="bx new"><b>Filters</b>Ad-hoc questions: approved but untested, changed since baseline. A database can follow if filters are not enough (B8).<small>in the explorer, on <code>index.json</code></small></div>
         <div class="bx new"><b>Read-only vault (later)</b>Optional Obsidian or Quartz view of the repo, with links and backlinks.<small>tools/build_vault.js, not in v1</small></div>
@@ -690,6 +690,7 @@ Closes #31</pre>
 <span class="p">│  │  ├─</span> project.yml          <span class="c"># name, format version, code repos, overview concept</span>
 <span class="p">│  │  ├─</span> requirements/req_recipe_box_0001.md
 <span class="p">│  │  ├─</span> specs/spec_recipe_box_0001.md
+<span class="p">│  │  ├─</span> adr/adr_recipe_box_0001.md  <span class="c"># one decision, never changed once merged</span>
 <span class="p">│  │  ├─</span> features/feature_recipe_box_01.md  <span class="c"># origin, scope, estimate, depends_on, metric</span>
 <span class="p">│  │  ├─</span> features/feature_recipe_box_02.md
 <span class="p">│  │  ├─</span> metrics.yml               <span class="c"># measured outcomes</span>
@@ -699,7 +700,8 @@ Closes #31</pre>
 <span class="p">├─</span> .github/  ISSUE_TEMPLATE/  workflows/  CODEOWNERS
 <span class="p">├─</span> model/    format_1/  migrations/  frozen.json  <span class="c"># the formats</span>
 <span class="p">├─</span> tools/    model.js  validate.js  migrate.js  text_check.js  build_index.js
-<span class="p">└─</span> docs/     <span class="c"># generated site</span></pre><p class="note">In the modular setup, <code>model/</code>, <code>tools/</code> and the explorer live in the engine repo <code>req_trail</code>. A project repo keeps <code>projects/</code>, <code>roles.yml</code>, <code>CODEOWNERS</code> and two-line workflows that call the engine.</p></div>
+<span class="p">├─</span> docs/agents/  <span class="c"># how the agent skills read this repo</span>
+<span class="p">└─</span> explorer/     <span class="c"># the explorer, published with the concept pages</span></pre><p class="note">In the modular setup, <code>model/</code>, <code>tools/</code> and the explorer live in the engine repo <code>req_trail</code>. A project repo keeps <code>projects/</code>, <code>roles.yml</code>, <code>CODEOWNERS</code> and two-line workflows that call the engine.</p></div>
       <div class="card"><h3>One requirement file</h3><pre><span class="p">---</span>
 <span class="k">id</span><span class="p">:</span> <span class="s">req_recipe_box_0003</span>
 <span class="k">title</span><span class="p">:</span> <span class="s">Readable ingredient lists</span>
@@ -780,7 +782,7 @@ Closes #31</pre>
         <tr><td><code>priority</code></td><td>Priority</td><td>Must, should or could.</td></tr>
         <tr><td><code>owner</code>, <code>acceptance</code></td><td>Responsible person and acceptance criteria</td><td>One handle, and a list of criteria that can each be checked.</td></tr>
         <tr><td><code>feature</code></td><td>Parent in the hierarchy</td><td>Every requirement belongs to exactly one feature.</td></tr>
-        <tr><td><code>depends_on</code>, <code>links.spec</code></td><td>Relations</td><td>Most tools keep no version on a relation, so the pinned version goes into an attribute.</td></tr>
+        <tr><td><code>depends_on</code>, <code>covers</code></td><td>Relations</td><td>Most tools keep no version on a relation, so the pinned version goes into an attribute.</td></tr>
         <tr><td><code>source</code></td><td>Origin</td><td><code>#&lt;issue&gt;</code> and <code>&lt;owner&gt;/&lt;repo&gt;#&lt;issue&gt;</code> become the issue's full URL, and a path in the repository becomes the URL of that file, so every source is a link.</td></tr>
         <tr><td>Status, last change, author, approvals</td><td>Status and history attributes</td><td>No file stores them; the export takes them from the index and from git.</td></tr>
       </tbody></table></div>

@@ -18,8 +18,6 @@ rationale: >
   export.
 acceptance:
   - "Static: no rationale under projects/ holds more than one sentence end, counted as a full stop, question mark or exclamation mark followed by a space or by the end of the text."
-links:
-  spec: null
 ---
 
 validate checks that a statement is plain text (req_req_trail_0034) and that a rationale is there (req_req_trail_0033).

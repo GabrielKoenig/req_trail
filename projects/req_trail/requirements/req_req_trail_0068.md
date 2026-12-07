@@ -17,8 +17,6 @@ rationale: >
   A link to one requirement is what people paste into issues, chats and meetings.
 acceptance:
   - "Manual: the explorer address followed by #req_recipe_box_0003 opens that requirement."
-links:
-  spec: null
 ---
 
 ## Manual test

@@ -17,6 +17,4 @@ rationale: >
   Every view, check and report reads one generated index instead of parsing the files again.
 acceptance:
   - "Unit: on projects/recipe_box the index holds feature_recipe_box_01, req_recipe_box_0001, req_recipe_box_0003, spec_recipe_box_0001 and spec_recipe_box_0002 with all their fields."
-links:
-  spec: null
 ---

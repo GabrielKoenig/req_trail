@@ -18,8 +18,6 @@ rationale: >
   Code repos keep their own language and test tool, so reqTrail must not depend on any one of them.
 acceptance:
   - "Unit: the reader of test results accepts a JUnit XML report and rejects a report in another format with a message that names JUnit XML."
-links:
-  spec: null
 ---
 
 The engine's own tests run with node --test (req_req_trail_0042).

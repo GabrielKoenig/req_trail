@@ -17,6 +17,4 @@ rationale: >
   A reviewer should see whether the tests for a requirement pass before approving the code.
 acceptance:
   - "Integration: after a failing run the comment shows req_recipe_box_0003 as failed, with a link to the run."
-links:
-  spec: null
 ---

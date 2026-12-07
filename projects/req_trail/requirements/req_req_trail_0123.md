@@ -17,6 +17,4 @@ rationale: >
   Leads with several project repos need one overview instead of one explorer per repo.
 acceptance:
   - "Integration: with two registered test repos the overview lists the requirements of both."
-links:
-  spec: null
 ---

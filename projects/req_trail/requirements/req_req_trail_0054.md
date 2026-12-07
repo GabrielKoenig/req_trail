@@ -17,6 +17,4 @@ rationale: >
   A check that is not required can be ignored, and then the format is no longer guaranteed.
 acceptance:
   - "Integration: on the test repo a pull request with a schema error cannot be merged."
-links:
-  spec: null
 ---

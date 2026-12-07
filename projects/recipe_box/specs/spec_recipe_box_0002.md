@@ -4,7 +4,6 @@ title: Ingredient text conversion
 feature: feature_recipe_box_01
 version: 2
 covers: req_recipe_box_0003@2
-estimate_days: 1.5
 ---
 
 ## Architecture

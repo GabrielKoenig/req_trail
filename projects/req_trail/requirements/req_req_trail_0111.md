@@ -18,6 +18,4 @@ rationale: >
   Anyone with write access can set a label, so the G0 decision needs a guard.
 acceptance:
   - "Integration: a developer sets accepted on a test request; the label is gone within 5 minutes and a comment explains why."
-links:
-  spec: null
 ---

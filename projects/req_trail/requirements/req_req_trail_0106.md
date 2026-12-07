@@ -18,8 +18,6 @@ rationale: >
   A new team should be able to start without a maintainer at hand.
 acceptance:
   - "Manual: a person new to the engine adds a project and a requirement on a test repo with the runbook alone."
-links:
-  spec: null
 ---
 
 A workflow sets the baselines (req_req_trail_0171), so the runbook explains how to use one, not how to set it.

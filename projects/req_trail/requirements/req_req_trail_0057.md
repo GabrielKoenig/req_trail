@@ -17,6 +17,4 @@ rationale: >
   A direct push to main skips every gate and leaves no review behind.
 acceptance:
   - "Integration: a direct push to main on the test repo is rejected, also for an admin (B4)."
-links:
-  spec: null
 ---

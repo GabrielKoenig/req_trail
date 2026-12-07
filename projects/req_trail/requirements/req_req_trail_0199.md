@@ -19,6 +19,4 @@ rationale: >
 acceptance:
   - "Static: CLAUDE.md has the heading Agent skills, and both files it names exist."
   - "Static: docs/agents/domain.md names GLOSSARY.md as the glossary and projects/<project>/adr/ as the place for decisions, and says that there is no docs/adr/."
-links:
-  spec: null
 ---

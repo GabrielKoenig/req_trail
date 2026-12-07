@@ -19,8 +19,6 @@ acceptance:
   - "Unit: a pull request with requirement files fails from concept/recipe_box/feature_recipe_box_01_issue31, because gates.yml allows only idea and change_request for their gate G1."
   - "Unit: the same files pass from idea/recipe_box/feature_recipe_box_01_issue31 and from change_request/recipe_box/feature_recipe_box_01_issue31."
   - "Unit: a pull request that changes only files that gates.yml does not list passes from every listed phase."
-links:
-  spec: null
 ---
 
 Files that `gates.yml` does not list, such as code or the concept pages of this repo, allow every phase. The branch

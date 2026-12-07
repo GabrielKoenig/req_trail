@@ -18,6 +18,4 @@ rationale: >
   With one master in Git, review, history and blame come with it and there is no second copy to keep in step.
 acceptance:
   - "Static: no workflow and no tool except migrate and the propose_change workflow writes a file under projects/."
-links:
-  spec: null
 ---

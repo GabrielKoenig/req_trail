@@ -18,6 +18,4 @@ rationale: >
   JUnit XML is the one report format that test tools in most languages can write.
 acceptance:
   - "Unit: a Pester report and a pytest report, each with tests for req_recipe_box_0003, give the right counts."
-links:
-  spec: null
 ---

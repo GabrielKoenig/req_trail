@@ -17,6 +17,4 @@ rationale: >
   The index can link code to a requirement only when the work issue names it in a fixed form.
 acceptance:
   - "Static: the work issue template holds the lines implements: and feature:."
-links:
-  spec: null
 ---

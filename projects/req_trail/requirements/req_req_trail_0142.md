@@ -17,6 +17,4 @@ rationale: >
   Guessing the format of a project written for a newer engine could silently misread its files.
 acceptance:
   - "Unit: a project.yml with format_version: 99 makes validate fail and name the project and the versions the engine knows."
-links:
-  spec: null
 ---

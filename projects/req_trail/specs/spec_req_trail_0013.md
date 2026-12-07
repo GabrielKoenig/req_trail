@@ -4,7 +4,6 @@ title: ADR form in validate
 feature: feature_req_trail_20
 version: 1
 covers: req_req_trail_0217@1
-estimate_days: 0.25
 ---
 
 ## Architecture

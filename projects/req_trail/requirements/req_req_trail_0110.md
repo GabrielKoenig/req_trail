@@ -19,6 +19,4 @@ rationale: >
 acceptance:
   - "Unit: a change of the project lead approved only by the project lead fails."
   - "Unit: a change to the own project lead of a feature, approved by the project lead of its project, passes."
-links:
-  spec: null
 ---

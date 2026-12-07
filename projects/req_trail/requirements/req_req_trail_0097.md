@@ -19,8 +19,6 @@ rationale: >
   it.
 acceptance:
   - "Manual: in the explorer, every must requirement of a finished work package shows Verified and links the merged pull request of each of its three gates."
-links:
-  spec: null
 ---
 
 A gate pull request may carry several files, such as all requirements of a work package or its feature

@@ -19,6 +19,4 @@ rationale: >
 acceptance:
   - "Static: .claude/skills/req-trail-spec/SKILL.md links templates/feature_concept.html, templates/spec.md and templates/adr.md."
   - "Integration: on a copy of the repository, an agent run with the skill on a made-up feature of recipe_box writes a concept page whose section tests names the seams, and specs that validate passes."
-links:
-  spec: null
 ---

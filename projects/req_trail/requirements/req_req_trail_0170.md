@@ -18,8 +18,6 @@ rationale: >
   A row copies the sentence of its version, so a row at an old version shows a sentence that no longer holds.
 acceptance:
   - "Integration: a work issue with the row req_recipe_box_0003@1, while req_recipe_box_0003 is at version 2, gets a comment that names the row and version 2."
-links:
-  spec: null
 ---
 
 Review item A7 chose to copy the sentence into the work issue; this check keeps the copy honest.
