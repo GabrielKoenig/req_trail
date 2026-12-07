@@ -25,7 +25,7 @@ acceptance:
 ---
 
 `GLOSSARY.md` says what a gate is, and `gates.yml` holds its paths. A path of no gate still has a role that
-approves it, such as the requirements owner for `metrics.yml`, so `CODEOWNERS` can be generated from this file alone.
+approves it, such as the Principal Engineer for `metrics.yml`, so `CODEOWNERS` can be generated from this file alone.
 Files that `gates.yml` does not list, such as code or the concept pages of this repo, belong to no gate.
 
 ## Manual test

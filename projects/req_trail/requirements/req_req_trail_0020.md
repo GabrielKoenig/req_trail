@@ -16,6 +16,6 @@ statement: >
 rationale: >
   A schema states each file format in a form that a machine can check on every pull request.
 acceptance:
-  - "Static: model/format_1/ holds six files ending in .schema.json: project, feature, requirement, spec, acceptance and metrics."
+  - "Static: model/format_1/ holds one file ending in .schema.json per object type: project, feature, requirement, spec, adr, acceptance and metrics."
   - "Unit: every file in projects/recipe_box and projects/req_trail passes the schema of its project's format version."
 ---

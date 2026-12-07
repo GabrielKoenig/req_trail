@@ -18,5 +18,5 @@ rationale: >
   Links typed into a requirement go stale with every refactoring, while lines and names in the code repo move with the
   code.
 acceptance:
-  - "Unit: the requirement schema rejects every key under links other than spec."
+  - "Unit: a requirement with a key links fails the requirement schema."
 ---
