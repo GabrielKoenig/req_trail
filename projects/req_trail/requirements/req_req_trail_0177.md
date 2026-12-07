@@ -10,7 +10,7 @@ category: ""
 depends_on: []
 reviews: []
 reviews_reason: "Reads files of the repository; no personal data or credentials."
-source: "conventions.md#concepts"
+source: "concept/architecture.html#concepts"
 statement: >
   validate shall fail a pull request in which a feature that has a spec has no page `concepts/<feature id>.html`,
   or the page lacks a section with one of the ids flow, design, architecture, tests and requirements_to_specs.

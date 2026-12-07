@@ -10,7 +10,7 @@ category: ""
 depends_on: [req_req_trail_0177@1]
 reviews: []
 reviews_reason: "Reads files of the repository; no personal data or credentials."
-source: "conventions.md#concepts"
+source: "concept/architecture.html#concepts"
 statement: >
   validate shall fail a pull request in which the section requirements_to_specs of a feature concept differs from
   the table that the engine generates from the requirement and spec files.

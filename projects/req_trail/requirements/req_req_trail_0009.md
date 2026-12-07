@@ -12,14 +12,15 @@ reviews: []
 reviews_reason: "Defines file formats only; no personal data, credentials or permissions."
 source: "concept/concept.html#estimate"
 statement: >
-  The conventions shall show the allowed values of priority, type, category and reviews.
+  The schemas shall allow only must, should and could as priority, and only privacy and security in reviews.
 rationale: >
   A field with free values cannot be filtered, checked or mapped to the values of another tool.
 acceptance:
-  - "Static: conventions.md has a table with one row each for priority, type, category and reviews."
-  - "Unit: the values in that table equal the enums of the schemas of the current format version."
+  - "Unit: a requirement with priority high fails validate, and one with priority could passes."
+  - "Unit: a requirement with reviews [legal] fails validate, and one with reviews [privacy, security] passes."
 links:
   spec: null
 ---
 
-It is built in work package 3, because its test compares the table with the schemas (req_req_trail_0141).
+Type and category have their own requirements, req_req_trail_0031 and req_req_trail_0032. It is built in work package 3
+with the schemas (req_req_trail_0141).

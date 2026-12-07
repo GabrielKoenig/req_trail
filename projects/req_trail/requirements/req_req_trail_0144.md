@@ -5,7 +5,7 @@ feature: feature_req_trail_17
 owner: "@GabrielKoenig"
 version: 1
 priority: must
-type: functional
+type: constraint
 category: ""
 depends_on: [req_req_trail_0143@1]
 reviews: []

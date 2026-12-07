@@ -10,7 +10,7 @@ category: ""
 depends_on: []
 reviews: []
 reviews_reason: "Reads files of the repository; no personal data or credentials."
-source: "conventions.md#concepts"
+source: "concept/architecture.html#concepts"
 statement: >
   validate shall fail a pull request in which a spec does not cover exactly one requirement of its own feature, or
   two specs cover the same requirement.

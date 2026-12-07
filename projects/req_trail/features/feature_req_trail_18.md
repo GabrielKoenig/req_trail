@@ -27,3 +27,7 @@ target_release: "1.0"
 
 Built in work package 18. It holds 12 requirements. The baseline is an estimate; the value review after
 the release measures it.
+
+An idea to weigh in its spec: the checklists of github/spec-kit test the quality of a requirement's text, such as
+whether it is complete, clear and measurable, the way unit tests test code. That is close to the checkable acceptance
+criteria of `req_req_trail_0129`, and was found while choosing the agent skills of `feature_req_trail_20`.

@@ -25,5 +25,5 @@ links:
   spec: null
 ---
 
-The branch follows the scheme in `CLAUDE.md`, and the pull request body closes the change request issue with `Closes
+The branch follows the scheme of `req_req_trail_0150`, and the pull request body closes the change request issue with `Closes
 #<number>`.

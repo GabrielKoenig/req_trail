@@ -10,7 +10,7 @@ category: ""
 depends_on: []
 reviews: []
 reviews_reason: "Shows only what index.json holds; the concepts are files of the repository or links in project.yml."
-source: "conventions.md#concepts"
+source: "concept/architecture.html#concepts"
 statement: >
   The explorer shall link each feature to its feature concept and each project to the overview concept named in
   project.yml.

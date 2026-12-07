@@ -6,12 +6,13 @@ goal: >
   Anyone can add a project, feature, requirement, spec or acceptance record from a template without inventing
   the format.
 scope:
-  - Conventions for names, IDs, versions, statuses and gates
+  - Rules for names, IDs and versions
   - The format version of a project
   - One template per file type
   - A made-up example project
+  - Files as the only master, and the structure of the overview concept
 non_scope:
-  - Checks that enforce the conventions (feature_req_trail_03)
+  - Checks that enforce these rules (feature_req_trail_03)
   - Hats and CODEOWNERS (feature_req_trail_16)
 origin: ["concept/concept.html#estimate"]
 metric:
@@ -25,5 +26,5 @@ depends_on: []
 target_release: "1.0"
 ---
 
-Built in work package 1. It holds 10 requirements. The baseline is an estimate; the value review after
+Built in work package 1. It holds 11 requirements. The baseline is an estimate; the value review after
 the release measures it.

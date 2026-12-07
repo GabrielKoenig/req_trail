@@ -24,5 +24,5 @@ links:
   spec: null
 ---
 
-The branch follows the scheme in `CLAUDE.md`. A migration changes merged files, so its phase is `change_request`, and
+The branch follows the scheme of `req_req_trail_0150`. A migration changes merged files, so its phase is `change_request`, and
 it names no feature.

@@ -12,20 +12,13 @@ reviews: []
 reviews_reason: "Defines file formats only; no personal data, credentials or permissions."
 source: "concept/concept.html#estimate"
 statement: >
-  The conventions shall state that an ID is never reused and never renamed.
+  An ID shall never be renamed, and never be reused after the file that held it is deleted.
 rationale: >
   Code, tests and pull requests point to IDs, so a reused or renamed ID would silently break the trail.
 acceptance:
-  - "Manual: the reviewer finds the rule in the section IDs of conventions.md."
+  - "Static: after the commit in gates_after, git log --diff-filter=R -- projects/ lists no rename of a feature, requirement or spec file."
 links:
   spec: null
 ---
 
-## Manual test
-
-**Who:** the reviewer of the pull request that builds it, who did not write it.
-
-1. Open conventions.md.
-2. Read the section IDs.
-
-**Passes when:** One sentence says that an ID is never reused and never renamed.
+validate checks the reuse of a deleted ID (req_req_trail_0154).

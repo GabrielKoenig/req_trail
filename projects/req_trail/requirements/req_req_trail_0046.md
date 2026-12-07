@@ -12,7 +12,9 @@ reviews: []
 reviews_reason: "Reads repository files and pull request events; handles appear only as GitHub already shows them."
 source: "concept/concept.html#estimate"
 statement: >
-  build_index shall derive each requirement's status from the GitHub events listed in conventions.md.
+  build_index shall derive each requirement's status from GitHub events: a draft pull request gives Draft, a pull
+  request ready for review In review, its merge Approved, the merge of its spec Specified, the merge of a pull request
+  that implements it Implemented, and the merge of its acceptance record Verified.
 rationale: >
   Only the events of the gates in GitHub show where a requirement really stands.
 acceptance:

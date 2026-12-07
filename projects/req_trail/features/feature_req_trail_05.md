@@ -26,5 +26,5 @@ depends_on:
 target_release: "1.0"
 ---
 
-Built in work package 5. It holds 14 requirements. The baseline is an estimate; the value review after
+Built in work package 5. It holds 15 requirements. The baseline is an estimate; the value review after
 the release measures it.

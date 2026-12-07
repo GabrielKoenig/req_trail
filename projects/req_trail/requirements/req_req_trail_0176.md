@@ -26,5 +26,5 @@ links:
   spec: null
 ---
 
-The rule is in `CLAUDE.md` under Naming. A YAML value that names the project, such as `project: req_trail`, is a
+`CLAUDE.md` points to this rule under Naming. A YAML value that names the project, such as `project: req_trail`, is a
 name, not prose, and passes.

@@ -26,8 +26,9 @@ depends_on:
   - feature_req_trail_06
   - feature_req_trail_08
   - feature_req_trail_16
+  - feature_req_trail_20
 target_release: "1.0"
 ---
 
-Built in work package 17. It holds 17 requirements. The baseline is an estimate; the value review after
+Built in work package 17. It holds 18 requirements. The baseline is an estimate; the value review after
 the release measures it.

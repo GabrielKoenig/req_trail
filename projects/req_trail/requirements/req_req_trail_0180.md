@@ -10,7 +10,7 @@ category: ""
 depends_on: []
 reviews: []
 reviews_reason: "Reads files of the repository; no personal data or credentials."
-source: "conventions.md#concepts"
+source: "concept/architecture.html#concepts"
 statement: >
   validate shall fail a pull request in which a project that has a spec has no `concept` in project.yml, or
   `concept` is not an https link.

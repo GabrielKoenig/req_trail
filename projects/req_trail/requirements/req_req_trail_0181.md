@@ -10,7 +10,7 @@ category: ""
 depends_on: []
 reviews: []
 reviews_reason: "Runs the checks on a copy of the repository; no personal data or credentials."
-source: "conventions.md#layout"
+source: "concept/architecture.html#concepts"
 statement: >
   CI shall fail a pull request after which validate, the concept data check or a concept page fails on a copy of
   the repository without projects/req_trail.

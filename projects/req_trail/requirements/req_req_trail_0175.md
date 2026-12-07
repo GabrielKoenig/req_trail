@@ -10,7 +10,7 @@ category: ""
 depends_on: [req_req_trail_0163@1]
 reviews: []
 reviews_reason: "Reads the files of the pull request and of main; no personal data or credentials."
-source: "conventions.md#versions-and-pinned-references"
+source: "concept/architecture.html#concepts"
 statement: >
   validate shall fail a pull request in which a requirement that has not passed G1, or a spec that has not passed
   G2, is not at version 1, or either rises by more than one version after its gate.

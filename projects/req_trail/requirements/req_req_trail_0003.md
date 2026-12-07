@@ -12,12 +12,12 @@ reviews: []
 reviews_reason: "Defines file formats only; no personal data, credentials or permissions."
 source: "concept/concept.html#estimate"
 statement: >
-  The conventions shall define the ID formats feature_<project>_<nn>, req_<project>_<nnnn> and
-  spec_<project>_<nnnn>.
+  Every ID shall have the form `feature_<project>_<nn>`, `req_<project>_<nnnn>` or `spec_<project>_<nnnn>`, where
+  `<project>` is the name of the project folder that holds the file.
 rationale: >
   Fixed ID formats let the checks and the index recognise each kind of file by its name alone.
 acceptance:
-  - "Static: conventions.md contains all three formats."
+  - "Static: the id of every feature, requirement and spec file under projects/ matches ^(feature_[a-z0-9_]+_[0-9]{2}|req_[a-z0-9_]+_[0-9]{4}|spec_[a-z0-9_]+_[0-9]{4})$, and its project part equals the name of its project folder."
 links:
   spec: null
 ---
