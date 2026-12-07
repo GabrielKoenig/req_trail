@@ -1,0 +1,87 @@
+# Publishes reqTrail's GitHub Pages site from main. For now the site holds the concept pages from concept/, the logos
+# they load from logo/, and an index.html at the root that leads to concept/concept.html.
+#
+# A repo has one Pages site, and each deployment replaces all of it. The explorer and index.json of work package 6
+# (req_req_trail_0061, req_req_trail_0157) therefore go into the site folder of this workflow, next to concept/, and
+# are not deployed by a second workflow.
+#
+# Rules it follows: the github-pages environment accepts deployments only from main (req_req_trail_0193, a setting of
+# the repo); every job declares its token permissions and asks for no more than it uses (req_req_trail_0159); zizmor
+# passes with nothing turned off (req_req_trail_0194).
+#
+# Libraries considered: GitHub's official Pages actions, pinned to a commit. actions/configure-pages is left out: it
+# reads the Pages metadata and configures static site generators, and this site has none, so it would only add a
+# permission.
+name: publish_pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions: {}
+
+# One deployment at a time; a running one is never cancelled, so a deploy cannot stop halfway.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Build the site
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read # to check out the repo
+    steps:
+      - name: Check out
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      # The folders are copied whole, so a page added to concept/ is published without a list to keep up to date.
+      - name: Put the pages into the site folder
+        run: |
+          site="$RUNNER_TEMP/site"
+          mkdir "$site"
+          cp -R concept logo "$site/"
+          cat > "$site/index.html" <<'EOF'
+          <!doctype html>
+          <html lang="en">
+          <head>
+          <meta charset="utf-8">
+          <meta name="viewport" content="width=device-width,initial-scale=1">
+          <meta http-equiv="refresh" content="0; url=concept/concept.html">
+          <title>reqTrail</title>
+          <link rel="canonical" href="concept/concept.html">
+          <link rel="icon" type="image/svg+xml" href="logo/logo_on_dark.svg">
+          </head>
+          <body>
+          <p>The concept of reqTrail is on <a href="concept/concept.html">concept/concept.html</a>.</p>
+          </body>
+          </html>
+          EOF
+
+      - name: Upload the site
+        uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+        with:
+          path: ${{ runner.temp }}/site
+
+  deploy:
+    name: Deploy to Pages
+    needs: build
+    # The environment rule is what stops a branch from publishing (req_req_trail_0193); this condition only keeps a
+    # manual run on a branch from trying.
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write # to deploy to Pages
+      id-token: write # to prove to Pages that the deployment comes from this workflow run
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy
+        id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
