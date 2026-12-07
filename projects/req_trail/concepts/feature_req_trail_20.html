@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Working with agent skills concept</title>
+<style>
+/* Implementation concept of feature_req_trail_20. The examples use the made-up project recipe_box. */
+:root{--paper:#ffffff;--ink:#1d1d1f;--muted:#6b6b70;--rule:#d9d9de;--accent:#8a5a00;--desk:#f4f4f6;--bad:#b3261e}
+@media (prefers-color-scheme:dark){:root{--paper:#1c1c1f;--ink:#ececf0;--muted:#a0a0a8;--rule:#3a3a40;--accent:#f0b90b;--desk:#121214;--bad:#ff8a80}}
+body{margin:0;background:var(--desk);color:var(--ink);font:15px/1.55 "Segoe UI",system-ui,sans-serif}
+main{max-width:880px;margin:0 auto;padding:24px 16px 48px}
+.id{font-family:ui-monospace,Consolas,monospace;color:var(--muted);font-size:13px}
+h1{font-size:26px;margin:4px 0 6px}
+section{background:var(--paper);border:1px solid var(--rule);border-radius:10px;padding:18px 20px;margin:16px 0;overflow-x:auto}
+h2{font-size:17px;margin:0 0 10px;color:var(--accent)}
+h3{font-size:15px;margin:16px 0 6px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+code,pre{font-family:ui-monospace,Consolas,monospace;font-size:.92em}
+small{color:var(--muted)}
+.suspect{color:var(--bad);font-weight:600}
+svg{max-width:100%;height:auto}
+svg .box{fill:var(--desk);stroke:var(--accent);stroke-width:1.5}
+svg .ext{fill:var(--desk);stroke:var(--muted);stroke-width:1.5;stroke-dasharray:5 4}
+svg text{fill:var(--ink);font:13px "Segoe UI",system-ui,sans-serif}
+svg .arrow{stroke:var(--muted);stroke-width:1.5;fill:none;marker-end:url(#head)}
+/* The issue as GitHub shows it: a card with a title and a body. */
+.issue{border:1px solid var(--rule);border-radius:8px;max-width:640px;margin:8px 0}
+.issue .title{padding:10px 14px;border-bottom:1px solid var(--rule);font-weight:600}
+.issue pre{margin:0;padding:12px 14px;white-space:pre-wrap}
+.error{color:var(--bad)}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <div class="id">feature_req_trail_20 &middot; implementation concept</div>
+  <h1>Working with agent skills</h1>
+  <p>A maintainer moves a request through the gates with an AI coding agent, which writes the files in the format the
+  checks expect, while a person still decides every gate.</p>
+</header>
+
+<section id="flow">
+  <h2>User flow</h2>
+  <table>
+    <thead><tr><th>Step</th><th>Who does what</th><th>Skill</th></tr></thead>
+    <tbody>
+      <tr><td>G0</td><td>Someone files a request issue. The requirements owner sharpens it if needed and sets the label
+        <code>accepted</code>.</td><td>grill-me, optional</td></tr>
+      <tr><td>G1</td><td>The maintainer settles the words of the request with the agent, then lets it write the
+        feature file, its planner figures and the requirements. The agent runs the checks and, after the maintainer's
+        yes, opens the G1 pull request, which closes the request. The Principal Engineer reviews and merges.</td>
+        <td>grill-with-docs, then req-trail-requirements</td></tr>
+      <tr><td>G2</td><td>The agent writes the feature concept page with its seams, then one spec per requirement, and
+        opens the G2 pull request. The architecture owner reviews and merges.</td><td>req-trail-spec</td></tr>
+      <tr><td>Build</td><td>The maintainer runs <code>node tools/work_package_issue.js feature_recipe_box_01</code>,
+        reads the body it prints and creates the work package issue from it. The agent splits that issue into tickets
+        with native blocking edges, and builds each ticket on its own dev branch and pull request.</td>
+        <td>to-tickets, then implement</td></tr>
+      <tr><td>G3</td><td>Someone other than the developer lets the agent collect the evidence into the acceptance
+        record and open the G3 pull request. The owner approves and merges.</td><td>req-trail-acceptance</td></tr>
+    </tbody>
+  </table>
+  <p>The maintainer sees the agent's files in the diff of each pull request, and the checks of the pull request say
+  whether their format is right. The agent never approves or merges.</p>
+</section>
+
+<section id="design">
+  <h2>Design and mockups</h2>
+  <h3>The work package issue</h3>
+  <p>The body that <code>work_package_issue.js</code> prints for the made-up feature <code>feature_recipe_box_01</code>.
+  The implements lines come first, so every ticket that to-tickets cuts from it can start with the same lines.</p>
+  <div class="issue" role="img" aria-label="Mockup of the work package issue: two implements lines, the feature line and links to the two specs">
+    <div class="title">Work package: PDF export (feature_recipe_box_01)</div>
+    <pre>implements: req_recipe_box_0001@1
+implements: req_recipe_box_0003@2
+
+feature: feature_recipe_box_01 PDF export
+
+## Specs
+- spec_recipe_box_0001 PDF export pipeline, covers req_recipe_box_0001@1
+- spec_recipe_box_0002 Ingredient text conversion, covers req_recipe_box_0003@2</pre>
+  </div>
+  <p>When a requirement of the feature has no spec on <code>main</code>, the script prints nothing to its output and
+  stops:</p>
+  <pre class="error">work_package_issue: req_recipe_box_0003 has no spec on origin/main; no issue body was written.</pre>
+  <h3>A glossary entry</h3>
+  <p>Each entry of <code>GLOSSARY.md</code> says what a word is in one or two sentences, the words to avoid, and the
+  requirements that hold its rules.</p>
+  <pre>**Ticket**:
+A sub-issue of a work package issue, built by one dev branch and its pull request.
+_Avoid_: task, story</pre>
+</section>
+
+<section id="architecture">
+  <h2>Architecture</h2>
+  <svg viewBox="0 0 840 290" role="img" aria-label="Data flow: the agent with its skills reads the templates, schemas, glossary and agent docs and writes files into a pull request, where validate, the agent docs check and the concept data check run before a person decides. The work package issue script reads the files on main and writes the issue body for GitHub Issues, where to-tickets cuts tickets.">
+    <defs><marker id="head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#6b6b70"/></marker></defs>
+    <rect class="box" x="10" y="20" width="190" height="54" rx="8"/><text x="105" y="43" text-anchor="middle">Templates and schemas</text><text x="105" y="61" text-anchor="middle">the format</text>
+    <rect class="box" x="10" y="110" width="190" height="54" rx="8"/><text x="105" y="133" text-anchor="middle">GLOSSARY.md, docs/agents/</text><text x="105" y="151" text-anchor="middle">words and pointers</text>
+    <rect class="box" x="10" y="220" width="190" height="54" rx="8"/><text x="105" y="243" text-anchor="middle">Files on main</text><text x="105" y="261" text-anchor="middle">requirements and specs</text>
+    <rect class="ext" x="250" y="65" width="180" height="54" rx="8"/><text x="340" y="88" text-anchor="middle">Agent with skills</text><text x="340" y="106" text-anchor="middle">writes files</text>
+    <rect class="box" x="250" y="220" width="180" height="54" rx="8"/><text x="340" y="243" text-anchor="middle">work_package_issue.js</text><text x="340" y="261" text-anchor="middle">issue body from main</text>
+    <rect class="box" x="480" y="10" width="170" height="50" rx="8"/><text x="565" y="31" text-anchor="middle">validate</text><text x="565" y="49" text-anchor="middle">format, no docs/adr/</text>
+    <rect class="box" x="480" y="75" width="170" height="50" rx="8"/><text x="565" y="96" text-anchor="middle">agent_docs_check.js</text><text x="565" y="114" text-anchor="middle">guide, glossary, pointers</text>
+    <rect class="box" x="480" y="140" width="170" height="50" rx="8"/><text x="565" y="161" text-anchor="middle">check_concept_data</text><text x="565" y="179" text-anchor="middle">section 9 from specs</text>
+    <rect class="ext" x="690" y="75" width="140" height="50" rx="8"/><text x="760" y="96" text-anchor="middle">Pull request</text><text x="760" y="114" text-anchor="middle">a person decides</text>
+    <rect class="ext" x="480" y="220" width="170" height="54" rx="8"/><text x="565" y="243" text-anchor="middle">GitHub Issues</text><text x="565" y="261" text-anchor="middle">tickets by to-tickets</text>
+    <path class="arrow" d="M200 47L248 82"/><path class="arrow" d="M200 137L248 102"/>
+    <path class="arrow" d="M430 82L478 40"/><path class="arrow" d="M430 92H478"/><path class="arrow" d="M430 102L478 160"/>
+    <path class="arrow" d="M650 35L688 88"/><path class="arrow" d="M650 100H688"/><path class="arrow" d="M650 165L688 112"/>
+    <path class="arrow" d="M200 247H248"/><path class="arrow" d="M430 247H478"/>
+  </svg>
+  <p>The agent and its skills sit outside the engine: Claude Code loads the plugin <code>mattpocock-skills</code>,
+  pinned in <code>.claude/settings.json</code>, and the three reqTrail skills in <code>.claude/skills/</code>. The skills
+  point to the templates and the requirements and copy neither. Everything the agent writes reaches <code>main</code>
+  only through a pull request, where the same checks run as for a person.</p>
+  <p>The engine gains two tools under <code>tools/</code>, in JavaScript like every other tool:
+  <code>work_package_issue.js</code> prints the body of a work package issue from the files on <code>main</code>, and
+  <code>agent_docs_check.js</code> checks the guide, the glossary, the agent docs and the settings. validate learns one
+  rule, no <code>docs/adr/</code>, and <code>build_concept_data.js</code> writes the decisions table of
+  <code>concept/architecture.html</code> from the specs of the constraints. Both tools read the project through the
+  loader of work package 3, so they see the files as validate does.</p>
+</section>
+
+<section id="tests">
+  <h2>Test approach</h2>
+  <p>Six seams, each a place where a test gives made-up input or reads the output:</p>
+  <table>
+    <thead><tr><th>Seam</th><th>What a test replaces or watches</th><th>Criteria</th></tr></thead>
+    <tbody>
+      <tr><td>Project folder</td><td>The loader reads a made-up project under <code>tests/fixtures/</code> instead of
+        <code>projects/</code>.</td><td>Unit: <code>req_req_trail_0204</code></td></tr>
+      <tr><td>Git ref</td><td><code>work_package_issue.js</code> lists the files of a ref through one function; a test
+        repo holds one spec only on a branch.</td><td>Unit: <code>req_req_trail_0205</code></td></tr>
+      <tr><td>Pull request diff</td><td>validate gets the added and changed paths as a list; a test passes one with
+        <code>docs/adr/0001_example.md</code>.</td><td>Unit: <code>req_req_trail_0206</code></td></tr>
+      <tr><td>Documents</td><td><code>agent_docs_check.js</code> parses the Markdown and JSON files it is given; CI
+        runs it on the repo, its own tests on made-up documents.</td><td>Static: <code>req_req_trail_0197</code>,
+        <code>req_req_trail_0198</code>, <code>req_req_trail_0199</code>, <code>req_req_trail_0200</code>,
+        <code>req_req_trail_0208</code>, and the Static criteria of the three skills</td></tr>
+      <tr><td>Concept data</td><td><code>npm run check_concept_data</code> compares the generated table with the page;
+        a fixture spec of a constraint changes its decisions.</td><td>Integration: <code>req_req_trail_0207</code></td></tr>
+      <tr><td>Agent run</td><td>A temporary copy of the repository, or a test repo for G3, where an agent runs one skill
+        on made-up <code>recipe_box</code> input; the checks of the copy decide.</td><td>Integration:
+        <code>req_req_trail_0201</code>, <code>req_req_trail_0202</code>, <code>req_req_trail_0203</code></td></tr>
+    </tbody>
+  </table>
+  <p>Unit, Static and the concept data test run in CI with <code>node --test</code>, and their names carry the
+  requirement ID. The agent runs need a model and an account, so they run outside CI, and their evidence is a test
+  record in the acceptance record.</p>
+</section>
+
+<section id="requirements_to_specs">
+  <h2>Requirements to specs</h2>
+  <!-- generated: requirements_to_specs -->
+  <table>
+    <thead><tr><th>Requirement</th><th>Spec that translates it</th></tr></thead>
+    <tbody>
+      <tr><td><a href="../requirements/req_req_trail_0197.md"><code>req_req_trail_0197</code></a> version 1<br>Guide names a skill per gate<br><small>contributing.md shall name the agent skill to use at each gate from G0 to G3 and for the build between G2 and G3.</small></td><td><a href="../specs/spec_req_trail_0001.md"><code>spec_req_trail_0001</code></a> version 1<br>Skill table in the guide<br><small><code>agent_docs_check.js</code> reads <code>contributing.md</code> with markdown-it, finds the table whose first column holds G0, G1, G2, Build and G3, and collects the skill names in its last column. A name passes when <code>.claude/skills/&lt;name&gt;/SKILL.md</code> exists, or when the <code>skills</code> list in <code>.claude-plugin/plugin.json</code> of the marketplace repo, at the ref that <code>.claude/settings.json</code> pins, holds it.</small></td></tr>
+      <tr><td><a href="../requirements/req_req_trail_0198.md"><code>req_req_trail_0198</code></a> version 1<br>Agent skills from a pinned marketplace<br><small><code>.claude/settings.json</code> shall declare the marketplace mattpocock/skills pinned to a release tag, and enable from it only the plugin mattpocock-skills.</small></td><td><a href="../specs/spec_req_trail_0002.md"><code>spec_req_trail_0002</code></a> version 1<br>Pinned marketplace in the settings<br><small><code>.claude/settings.json</code> declares the marketplace <code>mattpocock</code>, source <code>github</code>, repo <code>mattpocock/skills</code>, ref <code>v1.3.2</code>, and enables only <code>mattpocock-skills@mattpocock</code>. <code>agent_docs_check.js</code> validates the file with Ajv against a copy of the Claude Code settings schema in <code>tests/schemas/</code>, then checks the form of the ref and the list of enabled plugins.</small></td></tr>
+      <tr><td><a href="../requirements/req_req_trail_0199.md"><code>req_req_trail_0199</code></a> version 1<br>Agent skills section in CLAUDE.md<br><small>CLAUDE.md shall hold a section Agent skills that points to docs/agents/issue_tracker.md and docs/agents/domain.md, and domain.md shall name the section Decisions of a spec as the only place for decisions.</small></td><td><a href="../specs/spec_req_trail_0003.md"><code>spec_req_trail_0003</code></a> version 1<br>Agent skills section and domain doc<br><small><code>agent_docs_check.js</code> finds the heading Agent skills in <code>CLAUDE.md</code>, collects the paths in its code spans and checks that each exists. In <code>docs/agents/domain.md</code> it looks for <code>GLOSSARY.md</code>, the section Decisions of a spec and <code>docs/adr/</code>.</small></td></tr>
+      <tr><td><a href="../requirements/req_req_trail_0200.md"><code>req_req_trail_0200</code></a> version 1<br>Short glossary entries<br><small>Every term in GLOSSARY.md shall be explained in at most two sentences, and every requirement ID that it names shall exist.</small></td><td><a href="../specs/spec_req_trail_0004.md"><code>spec_req_trail_0004</code></a> version 1<br>Glossary check<br><small><code>agent_docs_check.js</code> splits <code>GLOSSARY.md</code> into entries at each line <code>**&lt;term&gt;**:</code>, counts the sentence ends in the lines between the term and its <code>_Avoid_</code> or <code>_Rules_</code> line, and checks every <code>req_&lt;project&gt;_&lt;nnnn&gt;</code> it names against the requirement files, read through the loader of work package 3.</small></td></tr>
+      <tr><td><a href="../requirements/req_req_trail_0201.md"><code>req_req_trail_0201</code></a> version 1<br>Skill for the feature and its requirements<br><small>The skill req-trail-requirements shall write, from an accepted request, the feature file, its planner figures and one requirement file per testable sentence, filled from the templates.</small></td><td><a href="../specs/spec_req_trail_0005.md"><code>spec_req_trail_0005</code></a> version 1<br>Skill req-trail-requirements<br><small><code>.claude/skills/req-trail-requirements/SKILL.md</code> is a skill that the maintainer starts by name. Its seven steps lead from reading the accepted request to handing over the G1 pull request; each ends on a check the agent can see. It links the templates and names the requirements whose rules it applies.</small></td></tr>
+      <tr><td><a href="../requirements/req_req_trail_0202.md"><code>req_req_trail_0202</code></a> version 1<br>Skill for the feature concept and the specs<br><small>The skill req-trail-spec shall write the feature concept page with its test seams first, and then one spec per requirement of the feature, filled from the templates.</small></td><td><a href="../specs/spec_req_trail_0006.md"><code>spec_req_trail_0006</code></a> version 1<br>Skill req-trail-spec<br><small><code>.claude/skills/req-trail-spec/SKILL.md</code> is a skill that the maintainer starts by name. Its six steps read what G1 approved, research the parts, write the feature concept page with its seams using codebase-design, write one spec per requirement, run the checks and hand over the G2 pull request.</small></td></tr>
+      <tr><td><a href="../requirements/req_req_trail_0203.md"><code>req_req_trail_0203</code></a> version 1<br>Skill for the acceptance record<br><small>The skill req-trail-acceptance shall write the acceptance record of a requirement from its CI run, or from a test record where no CI run exists, and open the G3 pull request without approving it.</small></td><td><a href="../specs/spec_req_trail_0007.md"><code>spec_req_trail_0007</code></a> version 1<br>Skill req-trail-acceptance<br><small><code>.claude/skills/req-trail-acceptance/SKILL.md</code> is a skill that the maintainer starts by name. Its six steps check that the requirement is ready, check who opens the pull request (<code>req_req_trail_0109</code>), collect the evidence per criterion as a CI run or a test record, write the acceptance record, run the checks, and open the G3 pull request with a review requested from the gatekeeper.</small></td></tr>
+      <tr><td><a href="../requirements/req_req_trail_0204.md"><code>req_req_trail_0204</code></a> version 1<br>Work package issue from the files<br><small>A script shall write the body of the work package issue of a feature from the files on main: one pinned implements line per requirement first, then the feature and a link to the spec of each requirement.</small></td><td><a href="../specs/spec_req_trail_0008.md"><code>spec_req_trail_0008</code></a> version 1<br>Work package issue body<br><small><code>tools/work_package_issue.js</code> loads the project as it is at a Git ref, through the loader of work package 3, collects the requirements of the feature with their current versions and the spec that covers each, and prints the body: one <code>implements:</code> line per requirement, pinned and sorted by ID, then the feature line and the list of specs with links. The maintainer creates the issue from it with <code>gh issue create --body-file</code>.</small></td></tr>
+      <tr><td><a href="../requirements/req_req_trail_0205.md"><code>req_req_trail_0205</code></a> version 1<br>No work package issue before its specs<br><small>The script of the work package issue shall stop and name the requirement when a requirement of the feature has no spec on main.</small></td><td><a href="../specs/spec_req_trail_0009.md"><code>spec_req_trail_0009</code></a> version 1<br>No issue body before the specs<br><small>Before it prints, <code>work_package_issue.js</code> checks that a spec at the ref covers every requirement of the feature. It lists every requirement without one on standard error, prints nothing to standard output and exits with 1. A spec that covers an older version of its requirement passes with a warning that the link is suspect.</small></td></tr>
+      <tr><td><a href="../requirements/req_req_trail_0206.md"><code>req_req_trail_0206</code></a> version 1<br>No separate decision records<br><small>validate shall fail a pull request that adds a file under docs/adr/.</small></td><td><a href="../specs/spec_req_trail_0010.md"><code>spec_req_trail_0010</code></a> version 1<br>No docs/adr/ in validate<br><small>validate gets the paths that a pull request adds. A path under <code>docs/adr/</code> fails with a message that names the section Decisions of a spec and <code>req_req_trail_0206</code>.</small></td></tr>
+      <tr><td><a href="../requirements/req_req_trail_0207.md"><code>req_req_trail_0207</code></a> version 1<br>Architecture decisions from the specs<br><small>The concept data script shall generate the decisions table of concept/architecture.html from the section Decisions of each spec that covers a constraint requirement.</small></td><td><a href="../specs/spec_req_trail_0011.md"><code>spec_req_trail_0011</code></a> version 1<br>Decisions table from the constraint specs<br><small><code>build_concept_data.js</code> reads the section Decisions of every spec whose <code>covers</code> names a requirement of type constraint, and writes the rows of the decisions table of <code>concept/architecture.html</code> between <code>&lt;!-- generated: decisions --&gt;</code> and <code>&lt;!-- end generated --&gt;</code>. <code>npm run check_concept_data</code> fails when the table differs.</small></td></tr>
+      <tr><td><a href="../requirements/req_req_trail_0208.md"><code>req_req_trail_0208</code></a> version 1<br>Pointers in CLAUDE.md resolve<br><small>Every requirement ID that CLAUDE.md or contributing.md names shall have a requirement file.</small></td><td><a href="../specs/spec_req_trail_0012.md"><code>spec_req_trail_0012</code></a> version 1<br>Pointers in CLAUDE.md<br><small><code>agent_docs_check.js</code> collects every <code>req_&lt;project&gt;_&lt;nnnn&gt;</code> in <code>CLAUDE.md</code> and <code>contributing.md</code> and checks each against the requirement files, read through the loader of work package 3.</small></td></tr>
+    </tbody>
+  </table>
+  <!-- end generated -->
+</section>
+</main>
+</body>
+</html>
