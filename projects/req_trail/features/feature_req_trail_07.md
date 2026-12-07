@@ -16,7 +16,7 @@ metric:
   baseline: 4
   target: 1
   direction: at_most
-estimate: 1
+estimate: 0.5
 depends_on:
   - feature_req_trail_02
 target_release: "1.0"

@@ -174,8 +174,8 @@ function orderProblems(project) {
 }
 
 // The figures of the planner on concept.html that the feature files do not hold, keyed by feature ID: the kind of
-// work, the range of the estimate, the effort with an AI assistant and what a work package reuses. They must fit the
-// features of their project; on a copy of the repository without that project there is nothing to compare
+// work, the range of the estimate, the agent hours, what needs a person and what a work package reuses. They must
+// fit the features of their project; on a copy of the repository without that project there is nothing to compare
 // (req_req_trail_0181, req_req_trail_0185). Returns one message per problem.
 function plannerProblems(projects) {
   const where = "concept/concept.html, planner_figures: ";
@@ -203,7 +203,7 @@ function plannerProblems(projects) {
       problems.push(where + "no figures for " + feature.id + ".");
       continue;
     }
-    const known = ["kind", "low", "high", "with_assistant", "reuses"];
+    const known = ["kind", "low", "high", "agent_hours", "person", "reuses"];
     const unknown = Object.keys(entry).filter((key) => !known.includes(key));
     if (unknown.length) problems.push(where + feature.id + " has unknown keys: " + unknown.join(", ") + ".");
     if (!plannerKinds.includes(entry.kind)) problems.push(where + feature.id + ": kind must be code or setup.");
@@ -211,11 +211,18 @@ function plannerProblems(projects) {
       feature.estimate <= entry.high)) {
       problems.push(where + feature.id + ": low and high must enclose the estimate " + feature.estimate + ".");
     }
-    if (!(typeof entry.with_assistant === "number" && entry.with_assistant > 0)) {
-      problems.push(where + feature.id + ": with_assistant must be a number of person-days above 0.");
+    if (!(Number.isInteger(entry.agent_hours) && entry.agent_hours > 0)) {
+      problems.push(where + feature.id + ": agent_hours must be a whole number of hours above 0.");
+    }
+    if (typeof entry.person !== "string" || !entry.person.trim()) {
+      problems.push(where + feature.id + ": person must say what needs a person, or Reviews only.");
     }
     if (typeof entry.reuses !== "string" || !entry.reuses.trim()) {
       problems.push(where + feature.id + ": reuses is empty.");
+    }
+    if (!feature.scope.every((item) => typeof item === "string")) {
+      problems.push("projects/" + project.name + "/features/" + feature.id + ".md: every scope item must be text; " +
+        "quote an item that holds a colon.");
     }
   }
   for (const milestone of figures.milestones || []) {

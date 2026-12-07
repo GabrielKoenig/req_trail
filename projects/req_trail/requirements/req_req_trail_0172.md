@@ -12,7 +12,8 @@ reviews: []
 reviews_reason: "Defines a field of the feature file; no personal data or credentials."
 source: "concept/concept.html#gates"
 statement: >
-  Every feature file shall hold the estimated effort of the feature in person-days.
+  Every feature file shall hold the estimated time of people for the feature in person-days, with agents doing the
+  writing, the code and the tests.
 rationale: >
   The Ready list at G1 asks for an estimate, and the KPI view sets the effort spent against it.
 acceptance:

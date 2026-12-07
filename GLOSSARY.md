@@ -220,8 +220,8 @@ _Avoid_: dashboard, portal
 _Rules_: `req_req_trail_0061`, `req_req_trail_0062`
 
 **Planner figures**:
-The block on the concept page with what the feature files do not hold: the range, the effort with an assistant, the kind
-of work and what is reused.
+The block on the concept page with what the feature files do not hold: the range, the agent hours, what needs a
+person, the kind of work and what is reused.
 _Rules_: `req_req_trail_0185`
 
 **Agent skill**:

@@ -21,7 +21,7 @@ metric:
   baseline: 30
   target: 10
   direction: at_most
-estimate: 1
+estimate: 0.75
 depends_on: []
 target_release: "1.0"
 ---

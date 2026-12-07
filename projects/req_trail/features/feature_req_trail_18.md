@@ -18,7 +18,7 @@ metric:
   baseline: 3
   target: 2
   direction: at_most
-estimate: 2.25
+estimate: 0.75
 depends_on:
   - feature_req_trail_03
   - feature_req_trail_04

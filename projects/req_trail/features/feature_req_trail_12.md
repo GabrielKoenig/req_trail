@@ -17,7 +17,7 @@ metric:
   baseline: 60
   target: 5
   direction: at_most
-estimate: 1
+estimate: 0.5
 depends_on:
   - feature_req_trail_06
   - feature_req_trail_11

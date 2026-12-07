@@ -10,7 +10,7 @@ scope:
   - validate on every pull request
   - Ready and Done checks in gate_check
   - "Engine-wide constraints: Node.js, no build step, tests"
-  - gates.yml: which files belong to which gate
+  - "gates.yml: which files belong to which gate"
 non_scope:
   - Text quality (feature_req_trail_18)
   - Role checks (feature_req_trail_16)
@@ -21,7 +21,7 @@ metric:
   baseline: 5
   target: 0
   direction: at_most
-estimate: 3.75
+estimate: 2.25
 depends_on:
   - feature_req_trail_01
   - feature_req_trail_02

@@ -44,8 +44,8 @@
     <div class="kpis">
       <div class="kpi"><div class="n">7</div><div class="l">linked artifact types: request, requirement, feature, feature concept, spec, change, KPI</div></div>
       <div class="kpi"><div class="n">1 page</div><div class="l">throwaway demo below: static, example data, nothing installed</div></div>
-      <div class="kpi hl"><div class="n" id="k-days">&hellip;</div><div class="l" id="k-weeks">working pilot, dev-days</div></div>
-      <div class="kpi"><div class="n" id="k-code">&hellip;</div><div class="l">of the effort is custom code; the rest is GitHub setup and a pilot</div></div>
+      <div class="kpi hl"><div class="n" id="k-days">&hellip;</div><div class="l" id="k-weeks">working pilot, person-days</div></div>
+      <div class="kpi"><div class="n" id="k-agent">&hellip;</div><div class="l">of agent sessions that write, build and test while people review</div></div>
     </div>
   </div>
 
@@ -824,26 +824,28 @@ Closes #31</pre>
     <div class="verdict">
       <svg><use href="#logo"/></svg>
       <div>
-        <p><b>Yes, and it is not a heavy build.</b> About <b id="v-days">&hellip;</b> dev-days (<span id="v-range"></span>) to a working pilot on one project: <b id="v-w1"></b> weeks for one developer, <b id="v-w2"></b> weeks for two. That is effort in full-time weeks, not calendar time: gates wait for people, and the team has its daily work. At two days a week each, multiply the weeks by 2.5.</p>
-        <p><b>With an AI assistant</b> writing the code and the documents, the human effort drops to about <b class="v-ai">&hellip;</b> person-days (roughly 12 to 22): <b class="v-ai-w">&hellip;</b> weeks for one person full time. The AI's own time is a few days of sessions; review, GitHub settings, trials with real accounts and the pilot stay with people.</p>
+        <p><b>Yes, and the people's part is small.</b> Agents write the files, the code and the tests. People decide at the gates, review the pull requests, run the manual tests and do what needs an account with rights. That is about <b id="v-days">&hellip;</b> person-days (<span id="v-range"></span>) to a working pilot on one project: <b id="v-w1"></b> weeks for one person, <b id="v-w2"></b> weeks for two, with about <b class="v-agent">&hellip;</b> hours of agent sessions alongside. These are full-time weeks, not calendar time: gates wait for people, and the team has its daily work. At two days a week each, multiply the weeks by 2.5.</p>
+        <p><b>Reading is the bottleneck, not writing.</b> Each requirement takes about 18 minutes of a person's reading across G1, G2, its pull request and G3. An agent never approves, holds no secret and creates no account, so settings, second accounts and secrets stay with people.</p>
         <p>The tooling is the smaller risk. The real effort is the habit: writing one clear sentence per requirement and reviewing changes in pull requests. The pilot, reqTrail taking its own requirements through its own gates (WP14), tests that habit before other projects join.</p>
       </div>
     </div>
     <div class="tw"><table class="t" id="wpTable"></table></div>
     <p class="note">Each work package is a feature of reqTrail's own project, read from its feature file: title, scope, estimate and <code>depends_on</code>. Its number is the feature's ID, which never changes, so the number is not its place in the order. <b>Stage</b> says when a work package can start: one stage after the last work package it needs. Work packages of the same stage can run side by side.</p>
-    <div class="card" style="margin-top:16px"><h3>With an AI assistant: about <span class="v-ai">&hellip;</span> person-days</h3><ul>
-      <li><b>Writing shrinks most.</b> The skeleton, the forms and the runbook (WP1, WP2, WP15): the AI writes, a person reviews.</li>
-      <li><b>Code with clear rules shrinks too, but needs real tests.</b> Validator, index builder, explorer, views, text checks and the Edit buttons (WP3, WP4, WP6, WP9, WP12, WP13, WP18, WP19). The demo on this page already is much of the explorer; most of the remaining time goes into testing against GitHub.</li>
-      <li><b>GitHub settings, other people and the pilot barely shrink.</b> Review rules, community intake, roles, the modular setup and the pilot (WP5, WP10, WP14, WP16, WP17) wait for settings, test accounts, an admin and the owners' decisions. The open points B3 to B7 can only be settled by trying them.</li>
-      <li><b>Review stays human.</b> The gates need an approver other than the author, so a person reads every pull request. That is the bottleneck, not the writing.</li>
-      <li><b>Calendar time drops less than effort.</b> About <span class="v-ai-w">&hellip;</span> weeks for one person full time; waiting at the gates comes on top.</li>
-      <li><b>Measure it.</b> Record per work package the AI's time, the human time including review, and the calendar days next to this estimate. Work package 1 is the first data point; estimate again after work package 3.</li>
+    <div class="card" style="margin-top:16px"><h3>Where a person is needed: about <span class="v-total-n">&hellip;</span> person-days</h3><ul>
+      <li><b>Steering, one hour per work package.</b> Start the agent, answer its questions, decide the open points.</li>
+      <li><b>G1, 15 minutes per feature file and 4 per requirement:</b> is it clear, buildable and testable?</li>
+      <li><b>G2, 30 minutes per feature concept and 6 per spec.</b></li>
+      <li><b>Pull request review, 5 minutes per requirement,</b> after the agent's own code review and a green CI run.</li>
+      <li><b>G3, 3 minutes per requirement</b> to check the evidence, and 15 minutes for each Manual or Smoke criterion, which a person runs.</li>
+      <li><b>Hands-on work</b> that needs an account with rights, named per work package in the column A person for: settings, second accounts, secrets and the automation tool. The open points B3 to B7 can only be settled by trying them.</li>
+      <li><b>Agent hours:</b> 90 minutes per work package, 8 per requirement for its spec and acceptance record, 8 per Unit or Static criterion and 20 per Integration or Smoke criterion, which waits for GitHub runs.</li>
+      <li><b>Measure it.</b> Record per work package the agent hours, the time of people and the calendar days next to this estimate. Work package 1 is the first data point; estimate again after work package 3.</li>
     </ul></div>
     <div class="gantt">
       <div class="gh"><b>Schedule</b><span class="crumb" id="gSum"></span>
-        <div class="sp"><button class="pill" data-dev="1" aria-pressed="false">1 developer</button><button class="pill" data-dev="2" aria-pressed="true">2 developers</button></div></div>
+        <div class="sp"><button class="pill" data-dev="1" aria-pressed="false">1 person</button><button class="pill" data-dev="2" aria-pressed="true">2 people</button></div></div>
       <div class="gscroll"><div class="gin" id="gantt"></div></div>
-      <div class="note">Gold bars are custom code, blue bars are GitHub setup and pilot work. Diamonds mark milestones. Days are working days; a developer is assumed to work on this full time.</div>
+      <div class="note">Gold bars are custom code, blue bars are GitHub setup and pilot work. Diamonds mark milestones. Days are working days of people who work on this full time. A work package takes its person-days or its agent hours at eight a day, whichever is longer, because the person reviews while the agent works.</div>
     </div>
     <div class="two">
       <div class="card"><h3>Assumptions</h3><ul>
@@ -900,7 +902,7 @@ Closes #31</pre>
       <li class="rvi"><input type="checkbox" class="rvc" id="rvc-B6" data-rv="B6"><div class="rvb"><div class="rvh"><span class="rvid">B6</span><span class="tagx o">Review round</span></div><label for="rvc-B6">Adding issues to the board automatically on Free</label><p>On Free a project allows only a few auto-add workflows, each aimed at one repo, while the board needs issues from several repos. Read in search results only.</p><p class="rvr"><i>How to check:</i> Try it. Fallback: the issue form or a small workflow adds the issue to the board.</p></div></li>
       <li class="rvi"><input type="checkbox" class="rvc" id="rvc-B7" data-rv="B7"><div class="rvb"><div class="rvh"><span class="rvid">B7</span><span class="tagx o">Review round</span></div><label for="rvc-B7">Reading test runs of another repo</label><p>Not checked whether the index workflow can download the test run artifacts of a code repo with its own token. The way back from the code repos and the evidence at G3 depend on it.</p><p class="rvr"><i>How to check:</i> Try it. If it fails, the tester copies the result summary into the acceptance record by hand.</p></div></li>
       <li class="rvi"><input type="checkbox" class="rvc" id="rvc-B8" data-rv="B8"><div class="rvb"><div class="rvh"><span class="rvid">B8</span><span class="tagx gr">Author</span></div><label for="rvc-B8">Is <code>index.json</code> enough without a database?</label><p>Version 1 has no <code>index.sqlite</code>: the explorer's filters answer the ad-hoc questions, such as approved but untested. Not tried with a few hundred requirements.</p><p class="rvr"><i>How to check:</i> Load an index with 500 made-up requirements in the explorer and time the filters. If they are too slow or too limited, the index builder adds an SQLite file later.</p></div></li>
-      <li class="rvi"><input type="checkbox" class="rvc" id="rvc-B9" data-rv="B9"><div class="rvb"><div class="rvh"><span class="rvid">B9</span><span class="tagx o">Review round</span></div><label for="rvc-B9">The effort figure and the demo data</label><p>About <span class="v-total-n">&hellip;</span> dev-days (range <span class="v-range-n">&hellip;</span>) without AI, and about <span class="v-ai-n">&hellip;</span> person-days (roughly 12 to 22) with an AI assistant, are estimates. Baselines, test runs, review results and waiting times in the demo are made up.</p><p class="rvr"><i>How to check:</i> Treat both as a starting point. Record the actual time per work package, and estimate again after work package 3.</p></div></li>
+      <li class="rvi"><input type="checkbox" class="rvc" id="rvc-B9" data-rv="B9"><div class="rvb"><div class="rvh"><span class="rvid">B9</span><span class="tagx o">Review round</span></div><label for="rvc-B9">The effort figure and the demo data</label><p>About <span class="v-total-n">&hellip;</span> person-days of people's time (range <span class="v-range-n">&hellip;</span>) and about <span class="v-agent">&hellip;</span> agent hours are estimates. Baselines, test runs, review results and waiting times in the demo are made up.</p><p class="rvr"><i>How to check:</i> Treat both as a starting point. Record the agent hours and the time of people per work package, and estimate again after work package 3.</p></div></li>
       <li class="rvi"><input type="checkbox" class="rvc" id="rvc-B10" data-rv="B10"><div class="rvb"><div class="rvh"><span class="rvid">B10</span><span class="tagx o">Review round</span></div><label for="rvc-B10">Does a pull request that touches two owner lists need both?</label><p>A required code-owner review asks for an owner of the changed files. Whether one owner per list is required is not clear from the documentation. No gate depends on it.</p><p class="rvr"><i>How to check:</i> Try it in a test repo with a pull request that touches specs and requirements.</p></div></li>
       <li class="rvi"><input type="checkbox" class="rvc" id="rvc-B11" data-rv="B11"><div class="rvb"><div class="rvh"><span class="rvid">B11</span><span class="tagx gr">Author</span></div><label for="rvc-B11">The wording of the six privacy and security questions</label><p>They decide when the data protection officer is asked.</p><p class="rvr"><i>How to check:</i> Let the data protection officer read them and say whether they are the right six, or whether one is missing.</p></div></li>
       <li class="rvi"><input type="checkbox" class="rvc" id="rvc-B12" data-rv="B12"><div class="rvb"><div class="rvh"><span class="rvid">B12</span><span class="tagx gr">Author</span></div><label for="rvc-B12">GitHub's web editor on a protected branch</label><p>The Edit button relies on GitHub offering a new branch and a pull request when <code>main</code> is protected, and a fork for people without write access. Read in the documentation, not tried.</p><p class="rvr"><i>How to check:</i> Try it with a second account on a test repo: once with write access, once without.</p></div></li>
@@ -1056,7 +1058,7 @@ Closes #31</pre>
     var st=featStats(kfeat),f=st.f,fid=kfeat;
     var tiles=[
       {l:"Progress",v:Math.round(st.progP)+"%",s:st.verified+" of "+st.n+" verified, weighted by status",c:"b",bar:st.progP},
-      {l:"Effort vs progress",v:st.gapPP===null?"n/a":(st.gapPP>0?"+":"")+Math.round(st.gapPP)+" pp",s:st.burn===null?(f.est?"estimate "+f.est+" dev-days, no effort recorded":"no estimate"):"effort used "+Math.round(st.burn)+"% ("+f.act+" of "+f.est+" dev-days)",c:st.gapPP===null?"":lowBetter(st.gapPP,10,25)},
+      {l:"Effort vs progress",v:st.gapPP===null?"n/a":(st.gapPP>0?"+":"")+Math.round(st.gapPP)+" pp",s:st.burn===null?(f.est?"estimate "+f.est+" person-days, no effort recorded":"no estimate"):"effort used "+Math.round(st.burn)+"% ("+f.act+" of "+f.est+" person-days)",c:st.gapPP===null?"":lowBetter(st.gapPP,10,25)},
       {l:"Trace coverage",v:Math.round(st.cov)+"%",s:st.ok+" of "+st.app+" links in place",c:highBetter(st.cov,80,50),bar:st.cov},
       {l:"Gaps",v:st.gaps,s:"missing where the status requires it",c:lowBetter(st.gaps,0,2)},
       {l:"Suspect links",v:st.susp,s:"reviewed against an older version",c:lowBetter(st.susp,0,2)},
@@ -1076,7 +1078,7 @@ Closes #31</pre>
       return'<div class="kt '+(t.c||"")+'"><span class="l">'+t.l+'</span><span class="n">'+t.v+'</span><small>'+t.s+'</small>'+(t.bar!==undefined?'<div class="bl '+(t.c==="b"?"":t.c)+'"><i style="width:'+Math.max(0,Math.min(100,t.bar))+'%;'+(t.c==="b"?"background:var(--blue07)":"")+'"></i></div>':"")+(r?'<div style="margin-top:6px">'+tag(r[0],r[1])+'</div>':"")+'</div>';
     }).join("")+'</div>';
     var burnW=st.burn===null?0:Math.min(100,st.burn);
-    var effort='<div class="pnl"><h4>Progress and effort</h4><div class="lblrow"><span>Progress (weighted by status)</span><b>'+Math.round(st.progP)+'%</b></div><div class="stack"><i style="width:'+st.progP+'%;background:var(--blue07)"></i></div><div class="lblrow"><span>'+(f.est?(f.act!==null?'Effort used ('+f.act+' of '+f.est+' dev-days)':'Effort used (none recorded; estimate '+f.est+' dev-days)'):'Effort used (no estimate in the feature file)')+'</span><b>'+(st.burn===null?"n/a":Math.round(st.burn)+"%")+'</b></div><div class="stack"><i style="width:'+burnW+'%;background:'+(tiles[1].c==="r"?"var(--red)":tiles[1].c==="y"?"var(--yellow)":"var(--green)")+'"></i></div><p class="crumb" style="margin:10px 0 0">Effort running ahead of progress is the earliest warning that the estimate was too low or the scope grew. Status weights: Draft 0, In review 0.15, Approved 0.3, Specified 0.45, Implemented 0.7, Verified 1.</p></div>';
+    var effort='<div class="pnl"><h4>Progress and effort</h4><div class="lblrow"><span>Progress (weighted by status)</span><b>'+Math.round(st.progP)+'%</b></div><div class="stack"><i style="width:'+st.progP+'%;background:var(--blue07)"></i></div><div class="lblrow"><span>'+(f.est?(f.act!==null?'Effort used ('+f.act+' of '+f.est+' person-days)':'Effort used (none recorded; estimate '+f.est+' person-days)'):'Effort used (no estimate in the feature file)')+'</span><b>'+(st.burn===null?"n/a":Math.round(st.burn)+"%")+'</b></div><div class="stack"><i style="width:'+burnW+'%;background:'+(tiles[1].c==="r"?"var(--red)":tiles[1].c==="y"?"var(--yellow)":"var(--green)")+'"></i></div><p class="crumb" style="margin:10px 0 0">Effort running ahead of progress is the earliest warning that the estimate was too low or the scope grew. Status weights: Draft 0, In review 0.15, Approved 0.3, Specified 0.45, Implemented 0.7, Verified 1.</p></div>';
     var reqs='<div class="pnl"><h4>Requirements in this feature</h4><ul class="lst">'+st.rs.map(function(r){return'<li><span><b>'+r.id+'</b> '+esc(r.title)+'<br>'+tag(STCLS[r.status],r.status)+' '+tag("gr","v"+r.ver)+'</span><button class="btn" data-open="'+r.id+'">Open</button></li>'}).join("")+'</ul></div>';
     var oH='<div class="pnl" style="margin-top:12px"><h4>Outcome KPIs (measured, entered by hand)</h4>'+(outs.length?'<div class="tw" style="background:var(--g01)"><table class="mt"><thead><tr><th>KPI</th><th>Baseline</th><th>Target</th><th>Actual</th><th>Against target</th><th>Rating</th><th>Requirement</th></tr></thead><tbody>'+outs.map(function(o){
       var c=outcomeRag(o),sc=Math.max(o.target,o.actual)*1.25;
@@ -1754,32 +1756,32 @@ Closes #31</pre>
 </script>
 
 <!-- Planner figures that the feature files do not hold, keyed by feature ID: the kind of work, the range of the
-     estimate, the effort with an AI assistant and what a work package reuses, plus the milestones.
+     estimate, the agent hours, what needs a person and what a work package reuses, plus the milestones.
      npm run check_concept_data compares them with the features of the project (req_req_trail_0185). -->
 <script type="application/json" id="planner_figures">
 {
 "project": "req_trail",
 "work_packages": {
-"feature_req_trail_01": {"kind":"setup","low":0.75,"high":1.5,"with_assistant":0.25,"reuses":"Markdown with YAML front matter"},
-"feature_req_trail_02": {"kind":"setup","low":0.75,"high":1.75,"with_assistant":0.5,"reuses":"Ticket structure of the issue template"},
-"feature_req_trail_03": {"kind":"code","low":3,"high":5,"with_assistant":1.25,"reuses":"-"},
-"feature_req_trail_04": {"kind":"code","low":2.5,"high":4,"with_assistant":1.25,"reuses":"Validator parser from WP3"},
-"feature_req_trail_05": {"kind":"code","low":1.5,"high":3,"with_assistant":1.5,"reuses":"CODEOWNERS and branch protection of GitHub"},
-"feature_req_trail_06": {"kind":"code","low":3,"high":4.5,"with_assistant":1.25,"reuses":"Styles and mock of this page"},
-"feature_req_trail_07": {"kind":"setup","low":0.75,"high":1.5,"with_assistant":0.5,"reuses":"GitHub Projects"},
-"feature_req_trail_08": {"kind":"code","low":1,"high":2.5,"with_assistant":0.75,"reuses":"An existing pipeline check"},
-"feature_req_trail_09": {"kind":"code","low":1.25,"high":2.75,"with_assistant":0.5,"reuses":"Index from WP4, explorer from WP6"},
-"feature_req_trail_10": {"kind":"setup","low":0.75,"high":2,"with_assistant":0.75,"reuses":"Request form from WP2, an automation tool"},
-"feature_req_trail_11": {"kind":"code","low":1,"high":2.5,"with_assistant":0.75,"reuses":"JUnit XML, run artifacts of GitHub Actions"},
-"feature_req_trail_12": {"kind":"code","low":0.75,"high":1.5,"with_assistant":0.5,"reuses":"Release tags in Git, implements lines from WP8"},
-"feature_req_trail_13": {"kind":"code","low":0.75,"high":1.5,"with_assistant":0.5,"reuses":"Index from WP4"},
-"feature_req_trail_14": {"kind":"setup","low":2,"high":5,"with_assistant":2.5,"reuses":"The engine's own repo"},
-"feature_req_trail_15": {"kind":"setup","low":0.75,"high":1.5,"with_assistant":0.25,"reuses":"Templates from WP1, the guide and the glossary from WP20"},
-"feature_req_trail_16": {"kind":"code","low":3,"high":6,"with_assistant":2,"reuses":"Index from WP4, review rules from WP5"},
-"feature_req_trail_17": {"kind":"setup","low":2,"high":3.5,"with_assistant":1.25,"reuses":"Reusable workflows from WP5 and WP8"},
-"feature_req_trail_18": {"kind":"code","low":1.5,"high":3,"with_assistant":0.75,"reuses":"Validator from WP3, index from WP4"},
-"feature_req_trail_19": {"kind":"code","low":1,"high":2.5,"with_assistant":0.5,"reuses":"Explorer from WP6, forms from WP2"},
-"feature_req_trail_20": {"kind":"setup","low":2,"high":4.5,"with_assistant":1,"reuses":"Agent skills of the mattpocock marketplace, templates from WP1, validator from WP3"}
+"feature_req_trail_01": {"kind":"setup","low":0.5,"high":1.25,"agent_hours":5,"person":"Reviews only","reuses":"Markdown with YAML front matter"},
+"feature_req_trail_02": {"kind":"setup","low":0.5,"high":1.25,"agent_hours":5,"person":"Try the forms from a second GitHub account","reuses":"Ticket structure of the issue template"},
+"feature_req_trail_03": {"kind":"code","low":1.5,"high":3.5,"agent_hours":24,"person":"Reviews only","reuses":"-"},
+"feature_req_trail_04": {"kind":"code","low":0.75,"high":1.5,"agent_hours":13,"person":"Reviews only","reuses":"Validator parser from WP3"},
+"feature_req_trail_05": {"kind":"code","low":0.75,"high":2.0,"agent_hours":12,"person":"Branch protection, rulesets and required checks; an approval from a second account","reuses":"CODEOWNERS and branch protection of GitHub"},
+"feature_req_trail_06": {"kind":"code","low":0.75,"high":2.0,"agent_hours":9,"person":"Pages settings; the manual checks in two browsers","reuses":"Styles and mock of this page"},
+"feature_req_trail_07": {"kind":"setup","low":0.25,"high":0.75,"agent_hours":3,"person":"Create the project board and its token","reuses":"GitHub Projects"},
+"feature_req_trail_08": {"kind":"code","low":0.5,"high":1.25,"agent_hours":5,"person":"A test code repo and its token","reuses":"An existing pipeline check"},
+"feature_req_trail_09": {"kind":"code","low":0.25,"high":0.5,"agent_hours":3,"person":"Reviews only","reuses":"Index from WP4, explorer from WP6"},
+"feature_req_trail_10": {"kind":"setup","low":0.5,"high":1.25,"agent_hours":3,"person":"The intake identity, the automation tool, the OAuth app approval and the forum spike","reuses":"Request form from WP2, an automation tool"},
+"feature_req_trail_11": {"kind":"code","low":0.25,"high":0.75,"agent_hours":4,"person":"Reviews only","reuses":"JUnit XML, run artifacts of GitHub Actions"},
+"feature_req_trail_12": {"kind":"code","low":0.25,"high":0.75,"agent_hours":4,"person":"Hold the first value review","reuses":"Release tags in Git, implements lines from WP8"},
+"feature_req_trail_13": {"kind":"code","low":0.25,"high":0.5,"agent_hours":3,"person":"Reviews only","reuses":"Index from WP4"},
+"feature_req_trail_14": {"kind":"setup","low":0.75,"high":2.0,"agent_hours":4,"person":"Take one change through all gates again and decide the findings","reuses":"The engine's own repo"},
+"feature_req_trail_15": {"kind":"setup","low":0.25,"high":0.75,"agent_hours":2,"person":"Follow the runbook as a new maintainer would","reuses":"Templates from WP1, the guide and the glossary from WP20"},
+"feature_req_trail_16": {"kind":"code","low":0.75,"high":1.5,"agent_hours":6,"person":"Real handles with consent in roles.yml; approvals from second accounts and the admin","reuses":"Index from WP4, review rules from WP5"},
+"feature_req_trail_17": {"kind":"setup","low":0.75,"high":2.0,"agent_hours":11,"person":"Create the engine and template repos and the organisation settings","reuses":"Reusable workflows from WP5 and WP8"},
+"feature_req_trail_18": {"kind":"code","low":0.5,"high":1.25,"agent_hours":7,"person":"Store the key of the AI review as a secret","reuses":"Validator from WP3, index from WP4"},
+"feature_req_trail_19": {"kind":"code","low":0.25,"high":0.75,"agent_hours":4,"person":"Edit a file from the explorer with a real account","reuses":"Explorer from WP6, forms from WP2"},
+"feature_req_trail_20": {"kind":"setup","low":0.5,"high":1.25,"agent_hours":7,"person":"Trust the folder, install the plugin and run each skill once","reuses":"Agent skills of the mattpocock marketplace, templates from WP1, validator from WP3"}
 },
 "milestones": [
 {"name":"M1 Checks run on every PR","after":["feature_req_trail_03","feature_req_trail_05"]},
@@ -1802,11 +1804,11 @@ Closes #31</pre>
   function wp(id){return"WP"+featureNumber(id)}
   var WP=(project?project.features:[]).map(function(f){
     var g=figures.work_packages[f.id]||{},d=f.estimate||0;
-    return{id:wp(f.id),featureId:f.id,title:f.title,kind:g.kind||"code",low:g.low!=null?g.low:d,days:d,high:g.high!=null?g.high:d,withAssistant:g.with_assistant!=null?g.with_assistant:d,needs:f.dependsOn.map(wp),scope:f.scope.join("; "),reuses:g.reuses||"-"};
+    return{id:wp(f.id),featureId:f.id,title:f.title,kind:g.kind||"code",low:g.low!=null?g.low:d,days:d,high:g.high!=null?g.high:d,agentHours:g.agent_hours||0,person:g.person||"-",needs:f.dependsOn.map(wp),scope:f.scope.join("; "),reuses:g.reuses||"-"};
   });
   if(!WP.length){
     var none="The feature files in projects/"+figures.project+" are missing, so there is nothing to plan.";
-    E("k-days").textContent="-";E("k-weeks").textContent=none;E("k-code").textContent="-";
+    E("k-days").textContent="-";E("k-weeks").textContent=none;E("k-agent").textContent="-";
     E("wpTable").innerHTML="<tbody><tr><td>"+esc(none)+"</td></tr></tbody>";E("gantt").textContent=none;
     return;
   }
@@ -1819,7 +1821,7 @@ Closes #31</pre>
     w.stage=1+w.needs.reduce(function(a,id){return byId[id]?Math.max(a,stageOf(byId[id],trail.concat(w.id))):a},0);
     return w.stage;
   }
-  WP.forEach(function(w){stageOf(w,[])});
+  WP.forEach(function(w){stageOf(w,[]);w.span=Math.max(w.days,w.agentHours/8)});
   WP.sort(function(a,b){return a.stage-b.stage||featureNumber(a.featureId)-featureNumber(b.featureId)});
   var MS=(figures.milestones||[]).map(function(m){return{name:m.name,after:m.after.map(wp).filter(function(id){return byId[id]})}});
   function sum(f){return WP.reduce(function(a,w){return a+f(w)},0)}
@@ -1828,25 +1830,25 @@ Closes #31</pre>
     WP.forEach(function(w){
       var dep=w.needs.reduce(function(a,id){return out[id]?Math.max(a,out[id].end):a},0),best=0,bs=1e9;
       free.forEach(function(f,li){var s=Math.max(f,dep);if(s<bs){bs=s;best=li}});
-      out[w.id]={start:bs,end:bs+w.days,lane:best};free[best]=bs+w.days;
+      out[w.id]={start:bs,end:bs+w.span,lane:best};free[best]=bs+w.span;
     });
     return out;
   }
   function end(sch){return Object.keys(sch).reduce(function(a,k){return Math.max(a,sch[k].end)},0)}
   function oneDecimal(x){return (Math.round(x*10)/10).toFixed(1)}
   function twoDecimals(x){return String(Math.round(x*100)/100).replace(/\.0+$/,"")}
-  var total=sum(function(w){return w.days}),lo=sum(function(w){return w.low}),hi=sum(function(w){return w.high}),code=sum(function(w){return w.kind==="code"?w.days:0}),assistantTotal=sum(function(w){return w.withAssistant});
+  var total=sum(function(w){return w.days}),lo=sum(function(w){return w.low}),hi=sum(function(w){return w.high}),agentTotal=sum(function(w){return w.agentHours});
   var s1=schedule(1),s2=schedule(2),w1=end(s1)/5,w2=end(s2)/5;
-  E("k-days").textContent=twoDecimals(total)+" dev-days";
-  E("k-weeks").textContent="working pilot: "+oneDecimal(w1)+" weeks for one developer, "+oneDecimal(w2)+" for two; about "+twoDecimals(assistantTotal)+" person-days with an AI assistant";[].forEach.call(document.querySelectorAll(".v-ai"),function(e){e.textContent="~"+twoDecimals(assistantTotal)});[].forEach.call(document.querySelectorAll(".v-ai-w"),function(e){e.textContent=oneDecimal(assistantTotal/5)});
-  E("k-code").textContent=Math.round(100*code/total)+"%";
-  [].forEach.call(document.querySelectorAll(".v-total-n"),function(e){e.textContent=Math.round(total)});[].forEach.call(document.querySelectorAll(".v-range-n"),function(e){e.textContent=Math.round(lo)+" to "+Math.round(hi)});[].forEach.call(document.querySelectorAll(".v-ai-n"),function(e){e.textContent=Math.round(assistantTotal)});
+  E("k-days").textContent=twoDecimals(total)+" person-days";
+  E("k-weeks").textContent="working pilot: "+oneDecimal(w1)+" weeks for one person, "+oneDecimal(w2)+" for two, with agents doing the writing, code and tests";
+  E("k-agent").textContent=Math.round(agentTotal)+" h";
+  [].forEach.call(document.querySelectorAll(".v-agent"),function(e){e.textContent=Math.round(agentTotal)});[].forEach.call(document.querySelectorAll(".v-total-n"),function(e){e.textContent=twoDecimals(total)});[].forEach.call(document.querySelectorAll(".v-range-n"),function(e){e.textContent=twoDecimals(lo)+" to "+twoDecimals(hi)});
   E("v-days").textContent="~"+twoDecimals(total);E("v-range").textContent=twoDecimals(lo)+" to "+twoDecimals(hi);E("v-w1").textContent=oneDecimal(w1);E("v-w2").textContent=oneDecimal(w2);
 
   var rows=WP.map(function(w){
-    return '<tr><td class="d">'+w.stage+'</td><td title="'+w.featureId+'">'+w.id+'</td><td>'+esc(w.title)+'</td><td>'+(w.needs.length?w.needs.join(", "):"-")+'</td><td>'+esc(w.scope)+'</td><td>'+esc(w.reuses)+'</td><td><span class="tagx '+(w.kind==="code"?"o":"v")+'">'+(w.kind==="code"?"custom code":"setup")+'</span></td><td class="d">'+twoDecimals(w.days)+'</td><td class="d">'+twoDecimals(w.low)+' to '+twoDecimals(w.high)+'</td><td class="d">'+twoDecimals(w.withAssistant)+'</td></tr>';
+    return '<tr><td class="d">'+w.stage+'</td><td title="'+w.featureId+'">'+w.id+'</td><td>'+esc(w.title)+'</td><td>'+(w.needs.length?w.needs.join(", "):"-")+'</td><td>'+esc(w.scope)+'</td><td>'+esc(w.reuses)+'</td><td><span class="tagx '+(w.kind==="code"?"o":"v")+'">'+(w.kind==="code"?"custom code":"setup")+'</span></td><td>'+esc(w.person)+'</td><td class="d">'+twoDecimals(w.days)+'</td><td class="d">'+twoDecimals(w.low)+' to '+twoDecimals(w.high)+'</td><td class="d">'+w.agentHours+'</td></tr>';
   }).join("");
-  E("wpTable").innerHTML='<thead><tr><th class="d">Stage</th><th>#</th><th>Work package</th><th>Needs</th><th>Scope</th><th>Reuses</th><th>Type</th><th class="d">Days</th><th class="d">Range</th><th class="d">With AI</th></tr></thead><tbody>'+rows+'</tbody><tfoot><tr><td colspan="7">Shippable v1 (the throwaway demo above is not counted)</td><td class="d">'+twoDecimals(total)+'</td><td class="d">'+twoDecimals(lo)+' to '+twoDecimals(hi)+'</td><td class="d">'+twoDecimals(assistantTotal)+'</td></tr></tfoot>';
+  E("wpTable").innerHTML='<thead><tr><th class="d">Stage</th><th>#</th><th>Work package</th><th>Needs</th><th>Scope</th><th>Reuses</th><th>Type</th><th>A person for</th><th class="d">Person-days</th><th class="d">Range</th><th class="d">Agent hours</th></tr></thead><tbody>'+rows+'</tbody><tfoot><tr><td colspan="8">Shippable v1 (the throwaway demo above is not counted)</td><td class="d">'+twoDecimals(total)+'</td><td class="d">'+twoDecimals(lo)+' to '+twoDecimals(hi)+'</td><td class="d">'+Math.round(agentTotal)+'</td></tr></tfoot>';
 
   function gantt(n){
     var sch=n===1?s1:s2,T=Math.ceil(end(sch)),pct=100/T;
@@ -1855,14 +1857,14 @@ Closes #31</pre>
     h+='</div></div>';
     WP.forEach(function(w){
       var x=sch[w.id];
-      h+='<div class="grw"><div class="nm" title="'+esc(w.title)+'">'+w.id+' '+esc(w.title)+'</div><div class="tr" style="--w:'+pct+'%"><div class="bar'+(w.kind==="code"?"":" b2")+'" style="left:'+(x.start*pct)+'%;width:'+(w.days*pct)+'%" title="'+w.id+', stage '+w.stage+', day '+twoDecimals(x.start)+' to '+twoDecimals(x.end)+', developer '+"AB"[x.lane]+'">'+(n===2?"Dev "+"AB"[x.lane]:twoDecimals(w.days)+" d")+'</div></div></div>';
+      h+='<div class="grw"><div class="nm" title="'+esc(w.title)+'">'+w.id+' '+esc(w.title)+'</div><div class="tr" style="--w:'+pct+'%"><div class="bar'+(w.kind==="code"?"":" b2")+'" style="left:'+(x.start*pct)+'%;width:'+(w.span*pct)+'%" title="'+w.id+', stage '+w.stage+', day '+twoDecimals(x.start)+' to '+twoDecimals(x.end)+', person '+"AB"[x.lane]+', '+twoDecimals(w.days)+' person-days, '+w.agentHours+' agent hours">'+(n===2?"Person "+"AB"[x.lane]:twoDecimals(w.span)+" d")+'</div></div></div>';
     });
     MS.forEach(function(m){
       var at=m.after.reduce(function(a,id){return Math.max(a,sch[id].end)},0);
       h+='<div class="grw"><div class="nm" title="'+esc(m.name)+'">'+esc(m.name)+'</div><div class="tr" style="--w:'+pct+'%"><span class="ms" style="left:'+(at*pct)+'%" title="day '+twoDecimals(at)+'"></span></div></div>';
     });
     E("gantt").innerHTML=h;
-    E("gSum").textContent=n+" developer"+(n>1?"s":"")+": "+twoDecimals(end(sch))+" working days, "+oneDecimal(end(sch)/5)+" weeks";
+    E("gSum").textContent=(n>1?n+" people":"1 person")+": "+twoDecimals(end(sch))+" working days, "+oneDecimal(end(sch)/5)+" weeks";
     document.querySelectorAll(".pill[data-dev]").forEach(function(b){b.setAttribute("aria-pressed",String(+b.dataset.dev===n))});
   }
   document.querySelectorAll(".pill[data-dev]").forEach(function(b){b.addEventListener("click",function(){gantt(+b.dataset.dev)})});

@@ -26,7 +26,7 @@ links:
 ---
 
 The figures that the feature files do not hold stay on the page in `planner_figures`, keyed by feature ID: the kind
-of work, the range of the estimate, the effort with an AI assistant and what a work package reuses.
+of work, the range of the estimate, the agent hours, what needs a person and what a work package reuses.
 `npm run check_concept_data` also fails when a range does not enclose the estimate of its feature.
 
 ## Manual test
