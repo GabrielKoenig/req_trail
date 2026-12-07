@@ -12,7 +12,8 @@ estimate_days: 0.125
 `.claude/settings.json` declares the marketplace `mattpocock`, source `github`, repo `mattpocock/skills`, ref
 `v1.3.2`, and enables only `mattpocock-skills@mattpocock`. `agent_docs_check.js` validates the file with Ajv against a
 copy of the Claude Code settings schema in `tests/schemas/`, then checks the form of the ref and the list of enabled
-plugins.
+plugins. The copy of the schema names its source and the date it was taken, and it is refreshed when the pin changes,
+since the published schema has no version to fetch.
 
 ## Interfaces
 
@@ -21,26 +22,8 @@ reaches the maintainers through a pull request that changes `ref`.
 
 ## Decisions
 
-### ADR 1: The plugin's own marketplace, pinned to a tag
-
-Install from the marketplace `mattpocock/skills` itself, pinned to a release tag.
-
-- Rejected: its copy in the official plugin directory, at version 1.2.3, which still writes CONTEXT.md instead of
-  GLOSSARY.md and has no implement-spec; copying the skills into `.claude/skills/`, a copy that drifts and hides its
-  origin; no ref, which hands every new release to every maintainer unreviewed.
-
-### ADR 2: A dated copy of the settings schema
-
-Keep a copy of the settings schema in `tests/schemas/` with its source and the date it was taken, and refresh it when
-the pin changes.
-
-- Rejected: fetching it in every run, since the published schema has no version.
-
-### ADR 3: reqTrail owns the process
-
-The plugin's skills help inside a gate step and own no files of their own.
-
-- Rejected: github/spec-kit, whose own phases and folders would run a second process beside the gates.
+- [adr_req_trail_0001](../adr/adr_req_trail_0001.md): reqTrail owns the process
+- [adr_req_trail_0002](../adr/adr_req_trail_0002.md): The plugin from its own marketplace, pinned to a tag
 
 ## Libraries considered
 

@@ -11,7 +11,8 @@ estimate_days: 0.25
 
 Before it prints, `work_package_issue.js` checks that a spec at the ref covers every requirement of the feature. It
 lists every requirement without one on standard error, prints nothing to standard output and exits with 1. A spec that
-covers an older version of its requirement passes with a warning that the link is suspect.
+covers an older version of its requirement passes with a warning that the link is suspect. It lists every gap before it
+stops, so one run shows them all. A spec in an open pull request does not count, because building starts only after G2.
 
 ## Interfaces
 
@@ -20,17 +21,7 @@ origin/main`.
 
 ## Decisions
 
-### ADR 1: All gaps in one run
-
-The script lists every requirement without a spec before it stops.
-
-- Rejected: stopping at the first gap, which needs one run per gap.
-
-### ADR 2: Only merged specs count
-
-A spec in an open pull request does not count, because building starts after G2.
-
-- Rejected: counting specs in open pull requests, which would let the build start before G2.
+None.
 
 ## Libraries considered
 

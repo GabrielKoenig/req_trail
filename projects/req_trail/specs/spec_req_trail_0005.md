@@ -11,7 +11,8 @@ estimate_days: 0.25
 
 `.claude/skills/req-trail-requirements/SKILL.md` is a skill that the maintainer starts by name. Its seven steps lead
 from reading the accepted request to handing over the G1 pull request; each ends on a check the agent can see. It
-links the templates and names the requirements whose rules it applies.
+links the templates and names the requirements whose rules it applies. It names the templates and the requirement IDs
+instead of listing the fields, so the schemas stay the one list of fields (`req_req_trail_0141`).
 
 ## Interfaces
 
@@ -20,25 +21,9 @@ It reads the request issue as `docs/agents/issue_tracker.md` says, writes `featu
 
 ## Decisions
 
-### ADR 1: Started by the maintainer
-
-The skill is started by the maintainer (`disable-model-invocation: true`): each gate step is a deliberate start, and the
-skill costs no context while unused.
-
-- Rejected: a skill the agent may start on its own.
-
-### ADR 2: Pointers to the templates
-
-The skill points to the templates and the requirement IDs.
-
-- Rejected: listing the fields in the skill, a second list beside the schemas (`req_req_trail_0141`).
-
-### ADR 3: Planner figures in the G1 pull request
-
-The planner figures travel in the G1 pull request as a named exception, until the conflict between `req_req_trail_0185`
-and `req_req_trail_0190` is settled.
-
-- Rejected: a pull request of no gate for one entry of the planner, which splits the G1 review of a feature in two.
+- [adr_req_trail_0005](../adr/adr_req_trail_0005.md): The reqTrail skills start only by name
+- [adr_req_trail_0006](../adr/adr_req_trail_0006.md): Planner figures travel in the G1 pull request
+- [adr_req_trail_0008](../adr/adr_req_trail_0008.md): Agents never approve a gate
 
 ## Libraries considered
 

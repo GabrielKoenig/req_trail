@@ -12,7 +12,8 @@ estimate_days: 0.25
 `.claude/skills/req-trail-acceptance/SKILL.md` is a skill that the maintainer starts by name. Its six steps check that
 the requirement is ready, check who opens the pull request (`req_req_trail_0109`), collect the evidence per criterion
 as a CI run or a test record, write the acceptance record, run the checks, and open the G3 pull request with a review
-requested from the gatekeeper.
+requested from the gatekeeper. The evidence is stored in the record itself (`req_req_trail_0112`), since links to CI
+runs expire.
 
 ## Interfaces
 
@@ -21,17 +22,8 @@ It reads the requirement, its spec, the implementing pull requests and their CI 
 
 ## Decisions
 
-### ADR 1: The agent stops at the pull request
-
-The agent ends at an open pull request with a review requested, since G3 is a person's decision.
-
-- Rejected: an agent that approves.
-
-### ADR 2: Evidence stored in the record
-
-The evidence is stored in the record (`req_req_trail_0112`).
-
-- Rejected: links to CI runs, which expire.
+- [adr_req_trail_0005](../adr/adr_req_trail_0005.md): The reqTrail skills start only by name
+- [adr_req_trail_0008](../adr/adr_req_trail_0008.md): Agents never approve a gate
 
 ## Libraries considered
 

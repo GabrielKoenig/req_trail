@@ -10,7 +10,8 @@ estimate_days: 1.5
 ## Architecture
 
 `ConvertTo-RecipeText` turns amounts, units, links and notes into plain text for the PDF. `Get-SafeUrl` lets only
-http and https links through; any other link is printed as text.
+http and https links through; any other link is printed as text. It reads the scheme with `System.Uri`, so a
+`javascript:` link never becomes clickable when the recipe is opened.
 
 ## Interfaces
 
@@ -18,11 +19,7 @@ http and https links through; any other link is printed as text.
 
 ## Decisions
 
-### ADR 1: Only http and https links are clickable
-
-Version 2 follows `req_recipe_box_0003@2`: a link is clickable only when `System.Uri` reads its scheme as http or https.
-
-- Rejected: every scheme, which would let a `javascript:` link run when the recipe is opened.
+None.
 
 ## Libraries considered
 

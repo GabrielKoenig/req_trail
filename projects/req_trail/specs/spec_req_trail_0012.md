@@ -10,7 +10,8 @@ estimate_days: 0.125
 ## Architecture
 
 `agent_docs_check.js` collects every `req_<project>_<nnnn>` in `CLAUDE.md` and `contributing.md` and checks each
-against the requirement files, read through the loader of work package 3.
+against the requirement files, read through the loader of work package 3. It follows the IDs, not the words around them,
+so the text of a rule stays in its requirement.
 
 ## Interfaces
 
@@ -18,11 +19,7 @@ No new interface: the check is part of `node tools/agent_docs_check.js`.
 
 ## Decisions
 
-### ADR 1: The check follows the IDs
-
-The check follows the IDs, not the words around them.
-
-- Rejected: copying the text of the rules into `CLAUDE.md`, a second home that drifts from the requirements.
+None.
 
 ## Libraries considered
 

@@ -10,7 +10,7 @@ Each kind of content has one home:
 |---|---|
 | Words | `GLOSSARY.md` at the root |
 | Rules | the requirements in `projects/<project>/requirements/`, enforced by schemas and checks |
-| Decisions | the section Decisions of the specs in `projects/<project>/specs/` |
+| Decisions | the ADRs in `projects/<project>/adr/`, linked from the section Decisions of the specs in `projects/<project>/specs/` |
 | The why | the overview concept in `concept/` and the feature concepts in `projects/<project>/concepts/` |
 
 Read the glossary first. A glossary entry names the requirements that hold its rules under _Rules_; read those before
@@ -25,16 +25,20 @@ When a term you need is missing, that is a signal: either you are inventing lang
 glossary has a gap. Add the term in the glossary's format: the term in bold, one or two sentences on what it is, then the
 optional lines _Avoid_ and _Rules_. A rule belongs in a requirement, never in the glossary (`req_req_trail_0200`).
 
-## Record decisions in specs
+## Record decisions as ADRs
 
-This repo records every decision as an ADR in the section Decisions of the spec it belongs to, in the form of
-`templates/spec.md`: a heading `ADR <n>: <title>`, a short text and a line Rejected (`req_req_trail_0217`). A
-decision that holds for the whole project becomes a constraint requirement, and the spec that covers it holds the
-ADR; section 9 of `concept/architecture.html` is generated from those specs (`req_req_trail_0207`).
+This repo records each decision as an ADR of its own in `projects/<project>/adr/`, written from `templates/adr.md`:
+front matter with the ID, title, feature and `supersedes`, then the sections Context, Decision and Rejected
+(`req_req_trail_0217`). Every spec that follows a decision links its ADR in its section Decisions
+(`req_req_trail_0218`), and section 9 of `concept/architecture.html` is generated from the ADRs (`req_req_trail_0207`).
 
-When a skill such as domain-modeling offers to write an ADR, write it into the spec, and keep the skill's three
-tests: hard to reverse, surprising without context, the result of a real trade-off. There is no `docs/adr/`:
-validate fails a pull request that adds one (`req_req_trail_0206`).
+When a skill such as domain-modeling offers to write an ADR, keep the skill's three tests: hard to reverse, surprising
+without context, the result of a real trade-off. Write it to `projects/<project>/adr/adr_<project>_<nnnn>.md`, with the
+next number that no file has ever held; validate fails a pull request that adds a file under `docs/adr/`
+(`req_req_trail_0206`). A smaller choice goes into the section Architecture of its spec.
+
+A merged ADR stays as it is. When a decision changes, write a new ADR that names the old one under `supersedes`
+(`req_req_trail_0219`); the index then shows the old one as superseded (`req_req_trail_0220`).
 
 ## Flag conflicts
 

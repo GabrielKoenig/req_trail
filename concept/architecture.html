@@ -212,7 +212,7 @@
   <section id="decisions">
     <div class="eyebrow">9 &middot; Architecture decisions</div>
     <h2>What was decided, and what was rejected</h2>
-    <p class="sub">This table is moving into the specs: once a constraint has its spec, its rows are generated from the section Decisions of that spec, and a decision is recorded only there (<code>req_req_trail_0207</code>).</p>
+    <p class="sub">This table is moving into the ADRs: each decision becomes an ADR of its own in <code>projects/req_trail/adr/</code>, the rows are then generated from the ADRs that no later ADR supersedes, and a decision is recorded only there (<code>req_req_trail_0207</code>).</p>
     <div class="tw"><table class="mt">
       <thead><tr><th>Decision</th><th>Rejected</th><th>Why</th><th>Where</th></tr></thead>
       <tbody>
@@ -229,7 +229,7 @@
         <tr><td>Code names in each language's style</td><td>snake case inside code</td><td>Code reads like its libraries, and the usual linters check it without our own rules</td><td><code>req_req_trail_0151</code></td></tr>
         <tr><td>This page follows arc42, diagrams follow C4</td><td>a structure of our own</td><td>Reuse before building; reviewers know both</td><td><code>req_req_trail_0211</code></td></tr>
         <tr><td>Agent skills of the plugin <code>mattpocock-skills</code>, pinned in <code>.claude/settings.json</code>, plus three reqTrail skills that fill the templates</td><td>github/spec-kit, BMAD-METHOD and other agent processes with files of their own; the plugin's copy in the official directory; no pin</td><td>reqTrail keeps the process and the files; a skill helps inside one gate step, and a new version arrives by pull request</td><td><code>req_req_trail_0198</code>, <code>req_req_trail_0201</code></td></tr>
-        <tr><td>Each kind of content has one home: words in <code>GLOSSARY.md</code>, rules in requirements, the why in the concept pages, decisions in the section Decisions of a spec</td><td><code>conventions.md</code> beside the requirements; decision records in <code>docs/adr/</code>; the term table of section 12</td><td>Two places for one meaning drift apart; a check can only enforce a rule that has one home</td><td><code>req_req_trail_0200</code>, <code>req_req_trail_0206</code>, <code>req_req_trail_0207</code></td></tr>
+        <tr><td>Each kind of content has one home: words in <code>GLOSSARY.md</code>, rules in requirements, the why in the concept pages, decisions in ADRs in <code>projects/&lt;project&gt;/adr/</code></td><td><code>conventions.md</code> beside the requirements; decisions inside the specs or in <code>docs/adr/</code>; the term table of section 12</td><td>Two places for one meaning drift apart; a check can only enforce a rule that has one home</td><td><code>req_req_trail_0200</code>, <code>req_req_trail_0206</code>, <code>req_req_trail_0207</code></td></tr>
       </tbody>
     </table></div>
   </section>

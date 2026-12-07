@@ -16,8 +16,8 @@ behind the rules. The rules themselves are requirements in `projects/req_trail/r
   wide use, an organisation or more than one maintainer behind it, and a licence compatible with MIT; a library that
   misses one needs a reason.
 - **One home per kind of content.** Words go in `GLOSSARY.md`, rules in requirements, the why in the concept pages,
-  and decisions as ADRs in the section Decisions of a spec. A decision that holds for the whole project is a constraint
-  requirement whose spec records it.
+  and decisions as ADRs in `projects/<project>/adr/`, linked from the specs. A decision that holds for the
+  whole project is a constraint requirement whose spec links its ADR.
 
 ## From request to verified
 
@@ -27,7 +27,7 @@ Each gate is a decision with a named gatekeeper (`req_req_trail_0210`). An agent
 |---|---|---|---|---|
 | G0 | Someone files a request issue; the requirements owner sets the label `accepted` | none | none | grill-me, to sharpen the request (optional) |
 | G1 | The feature file, its planner figures and its requirements are written and reviewed | `features/`, `requirements/` | `idea/<project>/<feature>_issue<request>` | grill-with-docs, then req-trail-requirements |
-| G2 | The feature concept with its seams, then one spec per requirement | `concepts/`, `specs/` | `concept/<project>/<feature>_<topic>` | req-trail-spec, which uses research and codebase-design |
+| G2 | The feature concept with its seams, then one spec per requirement | `concepts/`, `adr/`, `specs/` | `concept/<project>/<feature>_<topic>` | req-trail-spec, which uses research and codebase-design |
 | Build | The work package issue is generated; to-tickets splits it into tickets; each ticket is built on its own branch | code and tests | `dev/<project>/<feature>_issue<ticket>` | to-tickets, then implement for each ticket |
 | G3 | The acceptance record holds the evidence; someone other than the developer opens the pull request | `acceptance/` | `dev/<project>/<feature>_<topic>` | req-trail-acceptance |
 
@@ -43,7 +43,8 @@ Each gate is a decision with a named gatekeeper (`req_req_trail_0210`). An agent
 - **A G1 pull request closes its request** with `Closes #<issue>` (`req_req_trail_0191`).
 - **Versions.** A requirement keeps version 1 until G1, and a spec until G2 (`req_req_trail_0175`). After that, a
   substantive change raises it by one; an editorial change keeps it and carries the label `editorial`
-  (`req_req_trail_0155`).
+  (`req_req_trail_0155`). An ADR has no version: once merged it never changes, and a later ADR supersedes it
+  (`req_req_trail_0219`).
 
 ## Branches
 

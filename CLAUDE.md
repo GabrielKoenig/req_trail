@@ -2,7 +2,7 @@
 
 This file only points. Each kind of content has one home: rules are requirements in
 `projects/req_trail/requirements/`, enforced by schemas and checks; words are in `GLOSSARY.md`; the why is in the
-concept pages; decisions are in the section Decisions of a spec. A new rule becomes a requirement, with a pointer here.
+concept pages; decisions are ADRs in `projects/<project>/adr/`. A new rule becomes a requirement, with a pointer here.
 
 @contributing.md
 @GLOSSARY.md
@@ -13,10 +13,12 @@ concept pages; decisions are in the section Decisions of a spec. A new rule beco
   `req_req_trail_0008`, `req_req_trail_0150`, `req_req_trail_0151` and `req_req_trail_0176`.
 - **Before building a tool, parser, format or check**: read `req_req_trail_0149`, and record the search in the
   section Libraries considered of the spec.
-- **Before writing a feature, requirement, feature concept or spec**: start from its template in `templates/`, and read
-  `req_req_trail_0167`, `req_req_trail_0173` and `req_req_trail_0214`.
+- **Before writing a feature, requirement, feature concept, spec or ADR**: start from its template in `templates/`,
+  and read `req_req_trail_0167`, `req_req_trail_0173` and `req_req_trail_0214`.
 - **Before changing a requirement or spec that has passed its gate**: read `req_req_trail_0155` and
   `req_req_trail_0175`.
+- **When a decision changes**: write a new ADR that names the old one under `supersedes`, and leave the old file as
+  it is (`req_req_trail_0219`).
 - **After changing a file in `projects/`**: run `npm run concept_data`, and commit the files it writes with the change.
 - **Before committing**: the branch follows `req_req_trail_0150`; rename a branch the session started on with
   `git branch -m` before the first commit.
@@ -47,5 +49,5 @@ GitHub Issues of this repo, through `gh`; tickets are sub-issues of a work packa
 
 ### Domain docs
 
-Single context: `GLOSSARY.md` at the root, decisions in the section Decisions of a spec, no `docs/adr/`. See
+Single context: `GLOSSARY.md` at the root, decisions as ADRs in `projects/<project>/adr/`, no `docs/adr/`. See
 `docs/agents/domain.md`.

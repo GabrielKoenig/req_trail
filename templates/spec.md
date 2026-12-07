@@ -19,15 +19,12 @@ estimate_days: <best guess>
 
 ## Decisions
 
-<One ADR per decision that is hard to reverse, would surprise a reader without context and came from a real
-trade-off, numbered from 1. Write None when there is no such decision; the spec of a constraint always has one.>
+<The ADRs this spec follows, each a link followed by its title, or None. An ADR records a decision that is hard to
+reverse, would surprise a reader without context and came from a real trade-off; write it from templates/adr.md
+into projects/<project>/adr/. The spec of a constraint always links one. A smaller choice belongs in the
+architecture above.>
 
-### ADR 1: <the decision, in a few words>
-
-<One to three sentences: the context, what was decided and why.>
-
-- Rejected: <each alternative, and why not>
-- Consequences: <only when they are not obvious; leave the line out otherwise>
+- [adr_<project>_<nnnn>](../adr/adr_<project>_<nnnn>.md): <the title of the ADR>
 
 ## Libraries considered
 

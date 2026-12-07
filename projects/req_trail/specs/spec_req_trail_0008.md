@@ -12,7 +12,10 @@ estimate_days: 0.5
 `tools/work_package_issue.js` loads the project as it is at a Git ref, through the loader of work package 3, collects
 the requirements of the feature with their current versions and the spec that covers each, and prints the body: one
 `implements:` line per requirement, pinned and sorted by ID, then the feature line and the list of specs with links.
-The maintainer creates the issue from it with `gh issue create --body-file`.
+The maintainer creates the issue from it with `gh issue create --body-file`. Creating the issue stays a person's step; a
+workflow may take it over with the board of work package 7. The script reads the files at the ref with `git ls-tree` and
+`git show`, so local edits never leak into the issue, and it sorts the lines by ID and writes no dates, so the same
+files always give the same body.
 
 ## Interfaces
 
@@ -21,23 +24,7 @@ standard output with exit code 0; problems go to standard error with exit code 1
 
 ## Decisions
 
-### ADR 1: A person creates the issue
-
-The script prints the body, and a person creates the issue, so every write to GitHub stays a person's step.
-
-- Rejected: a workflow that creates the issue when the last spec merges; it may follow with the board of work package 7.
-
-### ADR 2: Files read at the ref
-
-The script reads the files at the ref with `git ls-tree` and `git show`, so local edits never leak into the issue.
-
-- Rejected: reading the working tree.
-
-### ADR 3: The same files give the same body
-
-The lines are sorted by ID, and the body holds no dates.
-
-- Rejected: a date in the body, which would make every run differ.
+None.
 
 ## Libraries considered
 

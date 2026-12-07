@@ -10,7 +10,7 @@ estimate_days: 0.125
 ## Architecture
 
 `agent_docs_check.js` finds the heading Agent skills in `CLAUDE.md`, collects the paths in its code spans and checks
-that each exists. In `docs/agents/domain.md` it looks for `GLOSSARY.md`, the section Decisions of a spec and
+that each exists. In `docs/agents/domain.md` it looks for `GLOSSARY.md`, `projects/<project>/adr/` and
 `docs/adr/`.
 
 ## Interfaces
@@ -20,17 +20,7 @@ The skills of the plugin read the section Agent skills of `CLAUDE.md` to find `d
 
 ## Decisions
 
-### ADR 1: Setup files written by hand
-
-The files that the plugin's setup skill would write are written by hand, with snake case names and decisions in specs.
-
-- Rejected: running setup-matt-pocock-skills, which writes `issue-tracker.md` and a layout with `docs/adr/`.
-
-### ADR 2: File names follow this repo
-
-The skills find the files through the section, so their names follow this repo.
-
-- Rejected: the plugin's file names as a tool exception.
+- [adr_req_trail_0003](../adr/adr_req_trail_0003.md): The plugin's setup files written by hand
 
 ## Libraries considered
 

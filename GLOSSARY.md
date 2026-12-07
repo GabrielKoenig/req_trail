@@ -42,7 +42,7 @@ _Rules_: `req_req_trail_0010`, `req_req_trail_0033`
 
 **Constraint**:
 A requirement that limits how the system may be built, such as a language or a platform. A decision that holds for the
-whole project is a constraint, and the spec that covers it records the decision.
+whole project is a constraint, and the spec that covers it links the ADR that records the decision.
 _Avoid_: principle, policy
 _Rules_: `req_req_trail_0207`
 
@@ -56,15 +56,21 @@ How an acceptance criterion is checked: Unit, Integration, Smoke, Static or Manu
 _Rules_: `req_req_trail_0167`, `req_req_trail_0214`
 
 **Spec**:
-How one requirement is built: its architecture, interfaces, decisions, libraries considered and risks.
+How one requirement is built: its architecture, interfaces, the ADRs it follows, libraries considered and risks.
 _Avoid_: design doc, technical specification, plan
-_Rules_: `req_req_trail_0178`, `req_req_trail_0149`
+_Rules_: `req_req_trail_0178`, `req_req_trail_0149`, `req_req_trail_0218`
 
 **Decision**:
-A choice recorded as an ADR (architecture decision record) in the section Decisions of a spec: its context, what
-was decided and why, and what was rejected.
-_Avoid_: decision file
-_Rules_: `req_req_trail_0206`, `req_req_trail_0207`, `req_req_trail_0217`
+A choice that is hard to reverse, surprising without context and the result of a real trade-off, recorded in an ADR.
+A smaller choice is part of the architecture of its spec.
+_Rules_: `req_req_trail_0206`, `req_req_trail_0207`
+
+**ADR**:
+An architecture decision record: one file in the folder `adr/` of a project with one decision, its context, what
+was rejected and its consequences. Once on `main` it never changes, and a later ADR that names it under `supersedes`
+replaces it.
+_Avoid_: decision file, decision log
+_Rules_: `req_req_trail_0217`, `req_req_trail_0218`, `req_req_trail_0219`, `req_req_trail_0220`
 
 **Overview concept**:
 The pages that say what a whole project is for, its context and its architecture, along arc42. For reqTrail it is the
@@ -203,7 +209,7 @@ A reference with the version it was made against, such as `req_recipe_box_0001@1
 _Rules_: `req_req_trail_0027`
 
 **Suspect link**:
-A pinned reference whose target has a newer version and waits for a confirmation.
+A pinned reference whose target has a newer version, or a link to a superseded ADR, that waits for a confirmation.
 _Rules_: `req_req_trail_0048`
 
 ### Engine and views

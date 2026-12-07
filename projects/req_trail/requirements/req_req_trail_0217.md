@@ -1,31 +1,32 @@
 ---
 id: req_req_trail_0217
-title: Decisions as ADRs in the spec
+title: The form of an ADR
 feature: feature_req_trail_20
 owner: "@GabrielKoenig"
 version: 1
-priority: should
+priority: must
 type: functional
 category: ""
-depends_on: [req_req_trail_0206@1]
+depends_on: []
 reviews: []
-reviews_reason: "Text in the repository; no personal data, credentials or permissions."
+reviews_reason: "Text and settings in the repository; no personal data, credentials or permissions."
 source: "projects/req_trail/features/feature_req_trail_20.md"
 statement: >
-  validate shall fail a spec whose section Decisions is neither None nor a series of ADRs, each with a heading ADR
-  with its number and title, a text and a line Rejected.
+  validate shall fail an ADR whose ID does not match its file name, whose front matter holds a key other than id, title,
+  feature and supersedes, or whose body lacks the sections Context, Decision and Rejected with at least one rejected
+  alternative.
 rationale: >
-  One form lets a reader find each choice, its reason and what was rejected, and lets the overview list the
-  decisions without a second copy.
+  One form lets a reader, the overview and the index find the same parts in every decision.
 acceptance:
-  - "Static: templates/spec.md shows the section Decisions as an ADR with a heading, a text and a line Rejected."
-  - "Unit: validate fails a spec with an ADR that has no line Rejected, and the message names the spec and the ADR."
-  - "Unit: validate fails a spec whose section Decisions holds a list item outside an ADR."
-  - "Unit: validate passes a spec whose section Decisions says None."
+  - "Static: templates/adr.md shows the keys id, title, feature and supersedes and the sections Context, Decision, Rejected and Consequences."
+  - "Unit: an ADR without a section Rejected fails, and the message names the file."
+  - "Unit: an ADR with the line status: accepted fails, and the message says that the index derives the status."
+  - "Unit: an ADR whose supersedes names an ADR that does not exist in its project fails."
+  - "Unit: an ADR with the sections Context, Decision and Rejected and no section Consequences passes."
 links:
   spec: null
 ---
 
-The form follows the ADR format of the plugin's domain-modeling skill, with Rejected required and no status: the
-spec's version and its G2 merge say whether a decision holds. A decision earns an ADR when it is hard to reverse,
-surprising without context and the result of a real trade-off; the check sees only the form.
+The form follows the ADR format of the plugin's domain-modeling skill, with Rejected required and no status
+(adr_req_trail_0011, adr_req_trail_0012). A decision earns an ADR when it is hard to reverse, surprising without context
+and the result of a real trade-off; the check sees only the form.
